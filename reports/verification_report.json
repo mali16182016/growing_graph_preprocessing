@@ -1,0 +1,307 @@
+{
+  "status": "PASS",
+  "processed_root": "E:\\Projects_Python\\immersed_tunnel\\growing_graph_preprocessing\\processed",
+  "datasets": [
+    {
+      "dataset_name": "evoxxltraffic",
+      "status": "PASS",
+      "T": 525888,
+      "N": 240,
+      "frequency": "5min",
+      "interval_seconds": 300,
+      "max_arrival_idx": 420768,
+      "max_arrival_fraction": 0.8001095290251917,
+      "test_start": 423072,
+      "test_buffer_fraction": 0.004381161007667032,
+      "history_gradient_fraction": 0.8001095290251917,
+      "minimum_group_fraction": 0.10833333333333334,
+      "test_coverage_min": 1.0,
+      "pretest_valid_min": 2304,
+      "has_prior": true,
+      "history_groups": {
+        "early": {
+          "nodes": 120,
+          "valid_length_min": 420768,
+          "valid_length_median": 525888.0,
+          "valid_length_max": 525888
+        },
+        "mid": {
+          "nodes": 94,
+          "valid_length_min": 210240,
+          "valid_length_median": 210528.0,
+          "valid_length_max": 315648
+        },
+        "late": {
+          "nodes": 26,
+          "valid_length_min": 105120,
+          "valid_length_median": 105120.0,
+          "valid_length_max": 105120
+        }
+      },
+      "valid_length_summary": {
+        "min": 105120,
+        "median": 368208.0,
+        "max": 525888
+      },
+      "scaler": {
+        "fit_scope": "training split and mask == 1 only",
+        "valid_observations": 48976173,
+        "mean": 73.81278631141718,
+        "std": 108.0525920492617
+      },
+      "warnings": [
+        "latest-arrival-to-test buffer is below 1% of T; this is an aggressive cold-start stress case"
+      ]
+    },
+    {
+      "dataset_name": "london_smart_meters",
+      "status": "PASS",
+      "T": 19864,
+      "N": 240,
+      "frequency": "1h",
+      "interval_seconds": 3600,
+      "max_arrival_idx": 12256,
+      "max_arrival_fraction": 0.616995569875151,
+      "test_start": 15891,
+      "test_buffer_fraction": 0.18299436165928312,
+      "history_gradient_fraction": 0.14579138139347564,
+      "minimum_group_fraction": 0.325,
+      "test_coverage_min": 0.9783538887490562,
+      "pretest_valid_min": 3635,
+      "has_prior": true,
+      "history_groups": {
+        "early": {
+          "nodes": 78,
+          "valid_length_min": 16127,
+          "valid_length_median": 17205.0,
+          "valid_length_max": 19861
+        },
+        "mid": {
+          "nodes": 81,
+          "valid_length_min": 15203,
+          "valid_length_median": 15661.0,
+          "valid_length_max": 16164
+        },
+        "late": {
+          "nodes": 81,
+          "valid_length_min": 7607,
+          "valid_length_median": 14309.0,
+          "valid_length_max": 15239
+        }
+      },
+      "valid_length_summary": {
+        "min": 7607,
+        "median": 15656.5,
+        "max": 19861
+      },
+      "scaler": {
+        "fit_scope": "training split and mask == 1 only",
+        "valid_observations": 2311188,
+        "mean": 0.40418937938181193,
+        "std": 0.5036005996154538
+      },
+      "warnings": []
+    },
+    {
+      "dataset_name": "uci_electricity",
+      "status": "PASS",
+      "T": 140256,
+      "N": 240,
+      "frequency": "15min",
+      "interval_seconds": 900,
+      "max_arrival_idx": 96624,
+      "max_arrival_fraction": 0.688911704312115,
+      "test_start": 112204,
+      "test_buffer_fraction": 0.11108259183207848,
+      "history_gradient_fraction": 0.41546885694729635,
+      "minimum_group_fraction": 0.0375,
+      "test_coverage_min": 1.0,
+      "pretest_valid_min": 15580,
+      "has_prior": false,
+      "history_groups": {
+        "early": {
+          "nodes": 220,
+          "valid_length_min": 85920,
+          "valid_length_median": 105216.0,
+          "valid_length_max": 140256
+        },
+        "mid": {
+          "nodes": 11,
+          "valid_length_min": 57735,
+          "valid_length_median": 70080.0,
+          "valid_length_max": 83232
+        },
+        "late": {
+          "nodes": 9,
+          "valid_length_min": 43632,
+          "valid_length_median": 46944.0,
+          "valid_length_max": 55238
+        }
+      },
+      "valid_length_summary": {
+        "min": 43632,
+        "median": 105216.0,
+        "max": 140256
+      },
+      "scaler": {
+        "fit_scope": "training split and mask == 1 only",
+        "valid_observations": 17938203,
+        "mean": 635.4506234034636,
+        "std": 2185.365357052135
+      },
+      "warnings": []
+    },
+    {
+      "dataset_name": "usgs_nhdplus",
+      "status": "PASS",
+      "T": 13149,
+      "N": 52,
+      "frequency": "1D",
+      "interval_seconds": 86400,
+      "max_arrival_idx": 10135,
+      "max_arrival_fraction": 0.7707810479884402,
+      "test_start": 10530,
+      "test_buffer_fraction": 0.030040307247699446,
+      "history_gradient_fraction": 0.7534413263366035,
+      "minimum_group_fraction": 0.038461538461538464,
+      "test_coverage_min": 0.9385261550210003,
+      "pretest_valid_min": 395,
+      "has_prior": true,
+      "history_groups": {
+        "early": {
+          "nodes": 47,
+          "valid_length_min": 6209,
+          "valid_length_median": 13149.0,
+          "valid_length_max": 13149
+        },
+        "mid": {
+          "nodes": 3,
+          "valid_length_min": 3719,
+          "valid_length_median": 5206.0,
+          "valid_length_max": 5612
+        },
+        "late": {
+          "nodes": 2,
+          "valid_length_min": 3011,
+          "valid_length_median": 3242.0,
+          "valid_length_max": 3473
+        }
+      },
+      "valid_length_summary": {
+        "min": 3011,
+        "median": 13148.0,
+        "max": 13149
+      },
+      "scaler": {
+        "fit_scope": "training split and mask == 1 only",
+        "valid_observations": 344825,
+        "mean": 2614.947741695165,
+        "std": 6843.906288438015
+      },
+      "warnings": [
+        "at least one history group has fewer than 3 nodes; subgroup metrics will be unstable"
+      ]
+    }
+  ],
+  "failures": [],
+  "hzmb_reference": {
+    "source_file": "E:\\Projects_Python\\immersed_tunnel\\datasets\\hzmb\\aligned_absolute_wide_deduplicated.csv",
+    "T": 2715,
+    "N": 67,
+    "frequency": "1D",
+    "interval_seconds": 86400,
+    "time_start": "2012-07-26",
+    "time_end": "2019-12-31",
+    "max_arrival_idx": 1666,
+    "max_arrival_fraction": 0.6136279926335175,
+    "nominal_test_start_80pct": 2172,
+    "test_buffer_fraction": 0.18637200736648252,
+    "history_gradient_fraction": 0.356353591160221,
+    "minimum_group_fraction": 0.3283582089552239,
+    "valid_length_min": 1010,
+    "valid_length_median": 1709.0,
+    "valid_length_max": 2707,
+    "missing_fraction_total_grid": 0.3581594788488497,
+    "nominal_test_coverage_min": 0.8858195211786372,
+    "nominal_test_coverage_median": 0.9539594843462247,
+    "history_groups": {
+      "early": {
+        "nodes": 23,
+        "valid_length_min": 1944,
+        "valid_length_median": 2223.0,
+        "valid_length_max": 2707
+      },
+      "mid": {
+        "nodes": 22,
+        "valid_length_min": 1528,
+        "valid_length_median": 1686.0,
+        "valid_length_max": 1949
+      },
+      "late": {
+        "nodes": 22,
+        "valid_length_min": 1010,
+        "valid_length_median": 1255.5,
+        "valid_length_max": 1508
+      }
+    },
+    "note": "HZMB is inspected from the existing raw aligned wide CSV. The 80% test boundary is only a comparison reference; this script does not create or modify an HZMB processed dataset."
+  },
+  "hzmb_alignment": [
+    {
+      "dataset_name": "london_smart_meters",
+      "alignment_distance": 0.2206656416708021,
+      "components": {
+        "arrival_fraction_gap": 0.0033675772416335015,
+        "test_buffer_fraction_gap": 0.003377645707199395,
+        "history_gradient_fraction_gap": 0.21056220976674533,
+        "group_balance_fraction_gap": 0.0033582089552238736
+      },
+      "node_count_ratio_to_hzmb": 3.582089552238806,
+      "same_sampling_interval": false,
+      "role": "closest overall structural match to HZMB",
+      "rank": 1
+    },
+    {
+      "dataset_name": "uci_electricity",
+      "alignment_distance": 0.5005466019553008,
+      "components": {
+        "arrival_fraction_gap": 0.07528371167859749,
+        "test_buffer_fraction_gap": 0.07528941553440403,
+        "history_gradient_fraction_gap": 0.05911526578707538,
+        "group_balance_fraction_gap": 0.2908582089552239
+      },
+      "node_count_ratio_to_hzmb": 3.582089552238806,
+      "same_sampling_interval": false,
+      "role": "deliberate stress benchmark rather than an HZMB-matched replica",
+      "rank": 2
+    },
+    {
+      "dataset_name": "usgs_nhdplus",
+      "alignment_distance": 1.0004691611437737,
+      "components": {
+        "arrival_fraction_gap": 0.15715305535492263,
+        "test_buffer_fraction_gap": 0.15633170011878306,
+        "history_gradient_fraction_gap": 0.3970877351763826,
+        "group_balance_fraction_gap": 0.2898966704936854
+      },
+      "node_count_ratio_to_hzmb": 0.7761194029850746,
+      "same_sampling_interval": true,
+      "role": "deliberate stress benchmark rather than an HZMB-matched replica",
+      "rank": 3
+    },
+    {
+      "dataset_name": "evoxxltraffic",
+      "alignment_distance": 1.032253196237351,
+      "components": {
+        "arrival_fraction_gap": 0.1864815363916742,
+        "test_buffer_fraction_gap": 0.1819908463588155,
+        "history_gradient_fraction_gap": 0.44375593786497075,
+        "group_balance_fraction_gap": 0.22002487562189055
+      },
+      "node_count_ratio_to_hzmb": 3.582089552238806,
+      "same_sampling_interval": false,
+      "role": "deliberate stress benchmark rather than an HZMB-matched replica",
+      "rank": 4
+    }
+  ]
+}

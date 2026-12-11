@@ -1,0 +1,41 @@
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# IDE/editor metadata
+.idea/
+.vscode/
+*.code-workspace
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+
+# Generated large arrays (rebuild with the preprocessing scripts)
+processed/
+
+# Runtime clutter
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+

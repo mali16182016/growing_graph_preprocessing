@@ -1,0 +1,35 @@
+{
+  "common": {
+    "split_ratios": [0.7, 0.1, 0.2],
+    "random_seed": 20261211
+  },
+  "evoxxltraffic": {
+    "district": "PEMS03",
+    "start_year": 2021,
+    "end_year": 2025,
+    "target_nodes": 240,
+    "lookback": 2016,
+    "horizon": 288
+  },
+  "london_smart_meters": {
+    "target_nodes": 240,
+    "frequency": "1h",
+    "minimum_test_coverage": 0.8,
+    "lookback": 168,
+    "horizon": 24
+  },
+  "uci_electricity": {
+    "target_nodes": 240,
+    "lookback": 672,
+    "horizon": 96
+  },
+  "usgs_nhdplus": {
+    "frequency": "1D",
+    "minimum_test_coverage": 0.8,
+    "minimum_nodes": 50,
+    "spatial_k": 5,
+    "lookback": 365,
+    "horizon": 30
+  }
+}
+

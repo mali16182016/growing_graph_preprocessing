@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+openpyxl>=3.1
+
+# Optional for direct NHDPlus FileGDB topology extraction in a future refinement:
+# pyogrio>=0.10
+
