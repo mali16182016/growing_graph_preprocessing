@@ -53,7 +53,9 @@ def main() -> int:
     end_year = int(cfg["end_year"])
     early = sorted(sensor for sensor, year in first_seen.items() if year == start_year)
     mid = sorted(sensor for sensor, year in first_seen.items() if start_year < year < end_year - 1)
-    late = sorted(sensor for sensor, year in first_seen.items() if year >= end_year - 1)
+    # Nodes first seen in the final year would have no training observations under
+    # a 70/10/20 split. The late cohort therefore uses the penultimate year only.
+    late = sorted(sensor for sensor, year in first_seen.items() if year == end_year - 1)
     target = int(cfg["target_nodes"])
     group_counts = [target // 3] * 3
     for index in range(target % 3):
@@ -66,7 +68,12 @@ def main() -> int:
     selected_ids = sorted(selected_ids, key=lambda sensor: (first_seen[sensor], sensor))
     selected_index = {sensor: index for index, sensor in enumerate(selected_ids)}
 
-    total_steps = sum(int(entry["slots"]) for entry in entries)
+    samples_per_output = 60 // int(entries[0]["interval_minutes"])
+    if any(60 % int(entry["interval_minutes"]) for entry in entries):
+        raise RuntimeError("Configured hourly aggregation requires an interval that divides 60 minutes")
+    if any(int(entry["slots"]) % samples_per_output for entry in entries):
+        raise RuntimeError("Evo annual slots are not divisible by the hourly aggregation factor")
+    total_steps = sum(int(entry["slots"]) // samples_per_output for entry in entries)
     values = np.zeros((total_steps, len(selected_ids)), dtype=np.float32)
     mask = np.zeros((total_steps, len(selected_ids)), dtype=np.uint8)
     timestamps_parts: list[np.ndarray] = []
@@ -81,17 +88,28 @@ def main() -> int:
             present = [sensor for sensor in selected_ids if sensor in source_index]
             source_columns = [source_index[sensor] for sensor in present]
             target_columns = [selected_index[sensor] for sensor in present]
-            block = np.asarray(source[:, source_columns], dtype=np.float32)
-            finite = np.isfinite(block)
-            values[offset : offset + block.shape[0], target_columns] = np.where(finite, block, 0.0)
-            mask[offset : offset + block.shape[0], target_columns] = finite.astype(np.uint8)
+            block_5min = np.asarray(source[:, source_columns], dtype=np.float32)
+            hourly_shape = (block_5min.shape[0] // samples_per_output, samples_per_output, len(present))
+            reshaped = block_5min.reshape(hourly_shape)
+            finite = np.isfinite(reshaped)
+            counts = finite.sum(axis=1)
+            sums = np.where(finite, reshaped, 0.0).sum(axis=1, dtype=np.float64)
+            hourly_mask = counts == samples_per_output
+            block = np.divide(
+                sums,
+                counts,
+                out=np.zeros_like(sums, dtype=np.float64),
+                where=counts > 0,
+            ).astype(np.float32)
+            values[offset : offset + block.shape[0], target_columns] = np.where(hourly_mask, block, 0.0)
+            mask[offset : offset + block.shape[0], target_columns] = hourly_mask.astype(np.uint8)
             block_rows = block.shape[0]
         timestamp_block = pd.date_range(
-            pd.Timestamp(entry["start"]), periods=int(entry["slots"]), freq=f"{int(entry['interval_minutes'])}min"
+            pd.Timestamp(entry["start"]), periods=int(entry["slots"]) // samples_per_output, freq="1h"
         ).to_numpy(dtype="datetime64[s]").astype(str)
         timestamps_parts.append(timestamp_block)
         offset += block_rows
-        del source, block
+        del source, block_5min, reshaped, block
         gc.collect()
     timestamps = np.concatenate(timestamps_parts)
     if len(np.unique(timestamps)) != len(timestamps) or np.any(timestamps[1:] <= timestamps[:-1]):
@@ -129,12 +147,13 @@ def main() -> int:
         mask=mask,
         timestamps=timestamps,
         node_ids=[str(sensor) for sensor in selected_ids],
-        frequency="5min",
+        frequency="1h",
         lookback=int(cfg["lookback"]),
         horizon=int(cfg["horizon"]),
         split_ratios=common["split_ratios"],
-        minimum_test_coverage=1.0,
+        minimum_test_coverage=float(cfg["minimum_test_coverage"]),
         minimum_pretest_valid=int(cfg["lookback"]),
+        minimum_train_valid=int(cfg["lookback"]),
         prior_adj=prior,
         prior_type="EvoXXLTraffic_final_year_road_spatial_adjacency",
         node_extra=extra,
@@ -142,13 +161,14 @@ def main() -> int:
             "district": cfg["district"],
             "years": expected_years,
             "source_matrix_note": (
-                "Official full_year/x matrices are already filled. mask records sensor presence and finite stored "
-                "values; original within-year reporting gaps cannot be reconstructed from full_year/x."
+                "Official full_year/x matrices are already filled, then aggregated from 5-minute to hourly means. "
+                "An output hour is valid only when all 12 stored slots are finite. Original reporting gaps cannot "
+                "be reconstructed from the filled source matrices."
             ),
             "selection_cohorts": {
                 "early_year": start_year,
                 "mid_years": list(range(start_year + 1, end_year - 1)),
-                "late_years": [end_year - 1, end_year],
+                "late_years": [end_year - 1],
                 "nodes_per_cohort": group_counts,
             },
             "has_prior": True,

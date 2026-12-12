@@ -5,19 +5,21 @@ The comparison uses dimensionless arrival, test-buffer, history-gradient, and gr
 | Dataset | T | N | Frequency | Latest arrival / T | Test buffer / T | History gradient / T | Smallest group share | Assessment |
 |---|---:|---:|---|---:|---:|---:|---:|---|
 | HZMB reference | 2715 | 67 | 1D | 0.614 | 0.186 | 0.356 | 0.328 | Reference |
-| london_smart_meters | 19864 | 240 | 1h | 0.617 | 0.183 | 0.146 | 0.325 | closest overall structural match to HZMB |
-| uci_electricity | 140256 | 240 | 15min | 0.689 | 0.111 | 0.415 | 0.037 | deliberate stress benchmark rather than an HZMB-matched replica |
-| usgs_nhdplus | 13149 | 52 | 1D | 0.771 | 0.030 | 0.753 | 0.038 | deliberate stress benchmark rather than an HZMB-matched replica |
-| evoxxltraffic | 525888 | 240 | 5min | 0.800 | 0.004 | 0.800 | 0.108 | deliberate stress benchmark rather than an HZMB-matched replica |
+| usgs_nhdplus | 13149 | 49 | 1D | 0.604 | 0.196 | 0.500 | 0.327 | closest overall structural match to HZMB |
+| london_smart_meters | 19864 | 240 | 1h | 0.617 | 0.183 | 0.145 | 0.333 | complementary benchmark with moderate structural difference |
+| evoxxltraffic | 43824 | 240 | 1h | 0.600 | 0.200 | 0.600 | 0.333 | complementary benchmark with moderate structural difference |
+| uci_electricity | 35064 | 84 | 1h | 0.689 | 0.111 | 0.500 | 0.333 | complementary benchmark with moderate structural difference |
 
 ## Decision
 
-- **london_smart_meters** is the closest overall structural match under the recorded metrics.
+- **usgs_nhdplus** is the closest overall structural match under the recorded metrics.
 - Domain-native sampling intervals should not be resampled merely to equal HZMB; fair comparison comes from consistent task semantics, chronological splits, masks, and normalized structural ratios.
-- EvoXXLTraffic's very short latest-arrival-to-test buffer is intentionally an aggressive cold-start stress condition, not a defect to hide.
-- UCI and USGS have naturally imbalanced arrival cohorts. Report per-group node counts beside metrics; USGS late-group results in particular should be treated as descriptive because the raw acquisition window is left-censored at 1990.
+- `history_group` is node-balanced by valid-history length for stable long/mid/short-history evaluation. `arrival_group` separately preserves true, tie-safe early/mid/late arrival cohorts.
+- USGS still has naturally imbalanced true arrival cohorts because the pre-1990 files contain only retired stations with no overlap with 2025-test-eligible sites. Do not claim statistically stable USGS arrival-cohort effects until additional histories or basins are acquired.
+- UCI is now sampled equally from three tie-safe, node-count-optimized real arrival strata and is aggregated to hourly means.
+- EvoXXLTraffic is now hourly and all selected nodes arrive during training, so it is a tractable multi-year benchmark rather than a zero-training-observation cold-start setup.
 - No external dataset needs threshold retuning before modeling solely to imitate HZMB. Preserve the current diversity and use sensitivity experiments if matched arrival ratios are later required.
 
 ## HZMB boundary
 
-HZMB currently has no standardized `dataset_summary.json`. Its values above were derived read-only from `aligned_absolute_wide_deduplicated.csv` with a nominal 80% test boundary. HZMB still needs its own leakage-safe preprocessing before a final model-ready equivalence claim.
+HZMB is now standardized by `preprocess_hzmb.py` and verified under the same tensor, split, mask, per-node scaler, and prior-adjacency contract. The raw CSV is also audited read-only to confirm that processed T/N match the source.

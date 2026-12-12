@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -146,13 +147,81 @@ def aggregate_selected(
     return values, mask.astype(np.uint8), timestamps
 
 
-def tariff_adjacency(tariffs: list[str]) -> sparse.csr_matrix:
-    labels = np.asarray(tariffs, dtype=str)
-    matrix = (labels[:, None] == labels[None, :]).astype(np.float32)
-    np.fill_diagonal(matrix, 0.0)
-    row_sum = matrix.sum(axis=1, keepdims=True)
-    row_sum[row_sum == 0] = 1.0
-    return sparse.csr_matrix(matrix / row_sum)
+def training_attribute_features(
+    values: np.ndarray,
+    mask: np.ndarray,
+    timestamps: np.ndarray,
+    train_end: int,
+    tariffs: list[str],
+) -> tuple[np.ndarray, pd.DataFrame, list[str]]:
+    """Build static node attributes using training observations only."""
+    dates = pd.to_datetime(timestamps[:train_end])
+    hours = dates.hour.to_numpy()
+    weekends = np.asarray(dates.dayofweek >= 5, dtype=bool)
+    peak_hours = (hours >= 17) & (hours <= 21)
+    tariff_values = sorted(set(map(str, tariffs)))
+    tariff_code = {label: index for index, label in enumerate(tariff_values)}
+    rows: list[list[float]] = []
+    for node, tariff in enumerate(tariffs):
+        valid = mask[:train_end, node].astype(bool)
+        observed = values[:train_end, node]
+        mean = float(observed[valid].mean())
+        std = float(observed[valid].std())
+        peak = float(observed[valid & peak_hours].mean())
+        offpeak = float(observed[valid & ~peak_hours].mean())
+        weekend = float(observed[valid & weekends].mean())
+        weekday = float(observed[valid & ~weekends].mean())
+        rows.append(
+            [
+                np.log1p(max(mean, 0.0)),
+                std / max(abs(mean), 1e-6),
+                peak / max(abs(offpeak), 1e-6),
+                weekend / max(abs(weekday), 1e-6),
+                float(tariff_code[str(tariff)]),
+            ]
+        )
+    names = ["log_mean_load", "coefficient_of_variation", "peak_offpeak_ratio", "weekend_weekday_ratio", "tariff_code"]
+    raw_features = np.asarray(rows, dtype=np.float64)
+    feature_mean = raw_features.mean(axis=0)
+    feature_std = raw_features.std(axis=0)
+    feature_std[feature_std < 1e-8] = 1.0
+    standardized = ((raw_features - feature_mean) / feature_std).astype(np.float32)
+    raw_frame = pd.DataFrame(raw_features, columns=[f"train_{name}" for name in names])
+    return standardized, raw_frame, names
+
+
+def degree_capped_attribute_graph(features: np.ndarray, k: int) -> sparse.csr_matrix:
+    """Greedy symmetric attribute graph with degree never exceeding k."""
+    node_count = features.shape[0]
+    if not 1 <= k < node_count:
+        raise ValueError(f"prior_k must be in [1, N-1], got {k}")
+    differences = features[:, None, :] - features[None, :, :]
+    distances = np.sqrt(np.square(differences, dtype=np.float64).sum(axis=2))
+    upper_i, upper_j = np.triu_indices(node_count, k=1)
+    pair_distances = distances[upper_i, upper_j]
+    order = np.argsort(pair_distances, kind="stable")
+    positive = pair_distances[pair_distances > 0]
+    scale = float(np.median(positive)) if positive.size else 1.0
+    degrees = np.zeros(node_count, dtype=np.int64)
+    rows: list[int] = []
+    cols: list[int] = []
+    weights: list[float] = []
+    for position in order:
+        left = int(upper_i[position])
+        right = int(upper_j[position])
+        if degrees[left] >= k or degrees[right] >= k:
+            continue
+        weight = float(np.exp(-pair_distances[position] / max(scale, 1e-8)))
+        rows.extend([left, right])
+        cols.extend([right, left])
+        weights.extend([weight, weight])
+        degrees[left] += 1
+        degrees[right] += 1
+        if np.all(degrees >= k):
+            break
+    if np.any(degrees == 0):
+        raise RuntimeError("Attribute graph construction produced an isolated London node")
+    return sparse.csr_matrix((weights, (rows, cols)), shape=(node_count, node_count), dtype=np.float32)
 
 
 def main() -> int:
@@ -197,8 +266,14 @@ def main() -> int:
     values = values[:, keep]
     mask = mask[:, keep]
     node_ids = selected["node_id"].tolist()
-    prior = tariff_adjacency(selected["tariff_group"].astype(str).tolist())
+    tariffs = selected["tariff_group"].astype(str).tolist()
+    static_features, raw_feature_frame, feature_names = training_attribute_features(
+        values, mask, timestamps, train_end, tariffs
+    )
+    prior = degree_capped_attribute_graph(static_features, int(cfg["prior_k"]))
+    degrees = np.diff(prior.indptr)
     extra = selected[["tariff_group", "first_valid", "last_valid", "valid_halfhours"]].copy()
+    extra = pd.concat([extra.reset_index(drop=True), raw_feature_frame], axis=1)
     extra["source_first_valid"] = extra.pop("first_valid").astype(str)
     extra["source_last_valid"] = extra.pop("last_valid").astype(str)
     extra["arrival_rule"] = "first_complete_hour_with_two_valid_halfhour_readings"
@@ -216,8 +291,9 @@ def main() -> int:
         split_ratios=common["split_ratios"],
         minimum_test_coverage=float(cfg["minimum_test_coverage"]),
         minimum_pretest_valid=int(cfg["lookback"]),
+        minimum_train_valid=int(cfg["lookback"]),
         prior_adj=prior,
-        prior_type="tariff_group_similarity",
+        prior_type="train_only_attribute_similarity_degree_capped",
         node_extra=extra,
         summary_extra={
             "source_households": int(len(stats)),
@@ -226,9 +302,21 @@ def main() -> int:
             "aggregation": "sum of two half-hour kWh readings; an hour is valid only when both readings exist",
             "selection_rule": "arrival-tertile stratification plus end coverage and training-only non-constant check",
             "available_attributes": ["stdorToU", "Tariffs.xlsx schedule"],
+            "static_features_file": "node_static_features.npy",
+            "static_feature_names": feature_names,
+            "static_feature_fit_scope": "training split valid observations only",
+            "prior_k": int(cfg["prior_k"]),
+            "prior_degree_min": int(degrees.min()),
+            "prior_degree_median": float(np.median(degrees)),
+            "prior_degree_max": int(degrees.max()),
             "missing_attribute_note": "ACORN metadata is not present in the acquired dataset.",
             "has_prior": True,
         },
+    )
+    output_dir = args.output_root / "london_smart_meters"
+    np.save(output_dir / "node_static_features.npy", static_features, allow_pickle=False)
+    (output_dir / "node_static_feature_names.json").write_text(
+        json.dumps(feature_names, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     print(f"Wrote London processed dataset: T={summary['T']}, N={summary['N']}")
     return 0

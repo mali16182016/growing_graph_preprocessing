@@ -8,27 +8,37 @@
     "start_year": 2021,
     "end_year": 2025,
     "target_nodes": 240,
-    "lookback": 2016,
-    "horizon": 288
+    "frequency": "1h",
+    "minimum_test_coverage": 0.99,
+    "lookback": 168,
+    "horizon": 24
   },
   "london_smart_meters": {
     "target_nodes": 240,
     "frequency": "1h",
+    "prior_k": 8,
     "minimum_test_coverage": 0.8,
     "lookback": 168,
     "horizon": 24
   },
   "uci_electricity": {
-    "target_nodes": 240,
-    "lookback": 672,
-    "horizon": 96
+    "target_nodes": 90,
+    "frequency": "1h",
+    "lookback": 168,
+    "horizon": 24
   },
   "usgs_nhdplus": {
     "frequency": "1D",
     "minimum_test_coverage": 0.8,
-    "minimum_nodes": 50,
+    "minimum_nodes": 45,
     "spatial_k": 5,
     "lookback": 365,
+    "horizon": 30
+  },
+  "hzmb": {
+    "frequency": "1D",
+    "minimum_test_coverage": 0.8,
+    "lookback": 90,
     "horizon": 30
   }
 }

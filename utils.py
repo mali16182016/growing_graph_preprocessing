@@ -19,18 +19,65 @@ def load_config(path: Path | None = None) -> dict[str, Any]:
     return json.loads(config_path.read_text(encoding="utf-8"))
 
 
-def assign_history_groups(arrival_idx: np.ndarray) -> np.ndarray:
-    """Assign early/mid/late groups without splitting an arrival-time cohort."""
+def assign_arrival_groups(arrival_idx: np.ndarray) -> np.ndarray:
+    """Assign contiguous, tie-safe arrival cohorts as evenly as data permit.
+
+    Split points minimize squared node-count imbalance, rather than dividing the
+    number of unique timestamps. An exact tied arrival cohort is never split.
+    """
     arrival_idx = np.asarray(arrival_idx, dtype=np.int64)
-    unique_arrivals = np.unique(arrival_idx)
+    unique_arrivals, counts = np.unique(arrival_idx, return_counts=True)
     if unique_arrivals.size < 3:
         raise ValueError(
             "At least three distinct arrival times are required for early/mid/late evaluation"
         )
+    prefix = np.concatenate(([0], np.cumsum(counts, dtype=np.int64)))
+    target = arrival_idx.size / 3.0
+    best: tuple[float, int, int] | None = None
+    for first_end in range(1, unique_arrivals.size - 1):
+        for second_end in range(first_end + 1, unique_arrivals.size):
+            sizes = (
+                int(prefix[first_end]),
+                int(prefix[second_end] - prefix[first_end]),
+                int(prefix[-1] - prefix[second_end]),
+            )
+            cost = float(sum((size - target) ** 2 for size in sizes))
+            candidate = (cost, first_end, second_end)
+            if best is None or candidate < best:
+                best = candidate
+    assert best is not None
+    _, first_end, second_end = best
     labels = np.empty(arrival_idx.size, dtype="<U5")
-    arrival_cohorts = np.array_split(unique_arrivals, 3)
+    arrival_cohorts = (
+        unique_arrivals[:first_end],
+        unique_arrivals[first_end:second_end],
+        unique_arrivals[second_end:],
+    )
     for label, cohort in zip(("early", "mid", "late"), arrival_cohorts):
         labels[np.isin(arrival_idx, cohort)] = label
+    return labels
+
+
+def assign_history_groups(
+    arrival_idx: np.ndarray,
+    valid_lengths: np.ndarray | None = None,
+) -> np.ndarray:
+    """Assign node-balanced early/mid/late history groups.
+
+    The evaluation group is ranked primarily by valid history length (long to
+    short) and secondarily by arrival time. True, tie-preserving arrival cohorts
+    are emitted separately by :func:`assign_arrival_groups`.
+    """
+    arrivals = np.asarray(arrival_idx, dtype=np.int64)
+    lengths = -arrivals if valid_lengths is None else np.asarray(valid_lengths, dtype=np.int64)
+    if arrivals.shape != lengths.shape or arrivals.ndim != 1:
+        raise ValueError("arrival_idx and valid_lengths must be aligned 1-D arrays")
+    # lexsort uses the last key as primary: descending length, then earlier arrival,
+    # then stable node index for deterministic handling of exact ties.
+    order = np.lexsort((np.arange(arrivals.size), arrivals, -lengths))
+    labels = np.empty(arrivals.size, dtype="<U5")
+    for label, indices in zip(("early", "mid", "late"), np.array_split(order, 3)):
+        labels[indices] = label
     return labels
 
 
@@ -70,17 +117,21 @@ def chronological_splits(
     return {"train_end": train_end, "val_end": test_start, "test_start": test_start, "test_end": total_steps}
 
 
-def train_only_scaler(values: np.ndarray, mask: np.ndarray, train_end: int) -> dict[str, float]:
-    train_values = np.asarray(values[:train_end], dtype=np.float64)
-    train_mask = np.asarray(mask[:train_end], dtype=bool)
-    valid = train_values[train_mask]
-    if valid.size == 0:
-        raise ValueError("No valid training observations are available for normalization")
-    mean = float(valid.mean())
-    std = float(valid.std())
-    if not np.isfinite(std) or std < 1e-8:
-        std = 1.0
-    return {"mean": mean, "std": std, "valid_train_observations": int(valid.size)}
+def train_only_scaler(values: np.ndarray, mask: np.ndarray, train_end: int) -> dict[str, np.ndarray]:
+    """Fit one leakage-safe z-score scaler per node on training observations."""
+    node_count = values.shape[1]
+    means = np.zeros(node_count, dtype=np.float64)
+    stds = np.ones(node_count, dtype=np.float64)
+    counts = np.zeros(node_count, dtype=np.int64)
+    for node in range(node_count):
+        node_mask = np.asarray(mask[:train_end, node], dtype=bool)
+        valid = np.asarray(values[:train_end, node], dtype=np.float64)[node_mask]
+        counts[node] = valid.size
+        if valid.size:
+            means[node] = float(valid.mean())
+            node_std = float(valid.std())
+            stds[node] = node_std if np.isfinite(node_std) and node_std >= 1e-8 else 1.0
+    return {"mean": means, "std": stds, "valid_train_observations": counts}
 
 
 def make_node_meta(
@@ -105,7 +156,8 @@ def make_node_meta(
             "arrival_time": timestamps[arrivals].astype(str),
             "valid_length": valid_lengths,
             "missing_rate_after_arrival": missing_rates,
-            "history_group": assign_history_groups(arrivals),
+            "arrival_group": assign_arrival_groups(arrivals),
+            "history_group": assign_history_groups(arrivals, valid_lengths),
         }
     )
     if extra is not None:
@@ -133,6 +185,7 @@ def save_standard_dataset(
     split_ratios: Iterable[float],
     minimum_test_coverage: float,
     minimum_pretest_valid: int | None,
+    minimum_train_valid: int | None,
     prior_adj: sparse.spmatrix | np.ndarray | None,
     prior_type: str | None,
     node_extra: pd.DataFrame | None = None,
@@ -175,6 +228,16 @@ def save_standard_dataset(
         raise AssertionError(
             f"nodes below minimum test coverage {minimum_test_coverage:.3f}: {bad}"
         )
+    train_valid = mask[: splits["train_end"]].sum(axis=0).astype(np.int64)
+    required_train = int(minimum_train_valid if minimum_train_valid is not None else lookback)
+    if np.any(train_valid < required_train):
+        bad = [node_ids[i] for i in np.flatnonzero(train_valid < required_train)[:10]]
+        raise AssertionError(
+            f"nodes lack the required {required_train} valid training observations: {bad}"
+        )
+    if np.any(arrivals >= splits["train_end"]):
+        bad = [node_ids[i] for i in np.flatnonzero(arrivals >= splits["train_end"])[:10]]
+        raise AssertionError(f"nodes arriving at/after train_end are not allowed: {bad}")
     scaler = train_only_scaler(values, mask, splits["train_end"])
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -207,6 +270,14 @@ def save_standard_dataset(
         raise AssertionError(
             f"No positive early-vs-late history gradient: early={early_median}, late={late_median}"
         )
+    arrival_group_stats: dict[str, Any] = {}
+    for group, frame in node_meta.groupby("arrival_group", sort=False):
+        arrival_group_stats[str(group)] = {
+            "nodes": int(len(frame)),
+            "arrival_idx_min": int(frame["arrival_idx"].min()),
+            "arrival_idx_median": float(frame["arrival_idx"].median()),
+            "arrival_idx_max": int(frame["arrival_idx"].max()),
+        }
     summary: dict[str, Any] = {
         "dataset_name": dataset_name,
         "T": int(values.shape[0]),
@@ -217,9 +288,15 @@ def save_standard_dataset(
         "max_arrival_idx": int(arrivals.max()),
         "splits": splits,
         "normalization": {
-            "method": "global_zscore",
-            "fit_scope": "training split valid observations only (mask == 1)",
-            **scaler,
+            "method": "per_node_zscore",
+            "fit_scope": "per-node training split valid observations only (mask == 1)",
+            "valid_train_observations_total": int(scaler["valid_train_observations"].sum()),
+            "valid_train_observations_min_per_node": int(scaler["valid_train_observations"].min()),
+            "valid_train_observations_median_per_node": float(
+                np.median(scaler["valid_train_observations"])
+            ),
+            "valid_train_observations_max_per_node": int(scaler["valid_train_observations"].max()),
+            "scaler_file": "scaler.npz",
         },
         "prior_adj": {
             "available": prior_adj is not None,
@@ -227,17 +304,24 @@ def save_standard_dataset(
             "file": "prior_adj.npz" if prior_adj is not None else None,
         },
         "history_groups": group_stats,
+        "history_group_method": (
+            "node-balanced ranking by valid_length descending; arrival_idx is the secondary key"
+        ),
+        "arrival_groups": arrival_group_stats,
+        "arrival_group_method": "three bins over unique arrival times without splitting tied cohorts",
         "history_gradient": {
             "early_valid_length_median_minus_late": history_gradient,
             "requirement_passed": True,
         },
         "eligibility_checks": {
             "minimum_pretest_valid_observations": required_pretest,
+            "minimum_train_valid_observations": required_train,
             "minimum_test_coverage": float(minimum_test_coverage),
             "test_coverage_min": float(test_coverage.min()),
             "test_coverage_median": float(np.median(test_coverage)),
             "test_coverage_max": float(test_coverage.max()),
             "pretest_valid_min": int(pretest_valid.min()),
+            "train_valid_min": int(train_valid.min()),
         },
         "valid_observations": int(mask.sum()),
         "missing_fraction_total_grid": float(1.0 - mask.mean()),
@@ -290,15 +374,15 @@ def spatial_knn_adjacency(
             weight = math_exp_safe(-float(distances[i, j]) / max(scale, 1e-6))
             if huc_codes is not None and str(huc_codes[i])[:8] == str(huc_codes[j])[:8]:
                 weight *= 1.25
-            rows.extend([i, int(j)])
-            cols.extend([int(j), i])
-            data.extend([weight, weight])
-    matrix = sparse.coo_matrix((data, (rows, cols)), shape=(n, n), dtype=np.float32).tocsr()
+            rows.append(i)
+            cols.append(int(j))
+            data.append(weight)
+    directed = sparse.coo_matrix((data, (rows, cols)), shape=(n, n), dtype=np.float32).tocsr()
+    # Maximum symmetrization avoids doubling weights when i and j are mutual kNNs.
+    matrix = directed.maximum(directed.T).tocsr()
     matrix.setdiag(0.0)
     matrix.eliminate_zeros()
-    row_max = np.asarray(matrix.max(axis=1).toarray()).ravel()
-    row_max[row_max == 0] = 1.0
-    return sparse.diags(1.0 / row_max) @ matrix
+    return matrix
 
 
 def math_exp_safe(value: float) -> float:

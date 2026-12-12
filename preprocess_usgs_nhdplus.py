@@ -9,6 +9,7 @@ import pandas as pd
 from utils import (
     DEFAULT_DATASETS_ROOT,
     DEFAULT_PROCESSED_ROOT,
+    assign_arrival_groups,
     load_config,
     save_standard_dataset,
     spatial_knn_adjacency,
@@ -49,6 +50,9 @@ def main() -> int:
     root = args.datasets_root / "usgs_nhdplus"
     rdb_files = sorted((root / "streamflow").glob("*.rdb"))
     observations = read_rdb_files(rdb_files)
+    pre1990_sites = set(observations.loc[observations["date"] < pd.Timestamp("1990-01-01"), "site_no"])
+    post1990_sites = set(observations.loc[observations["date"] >= pd.Timestamp("1990-01-01"), "site_no"])
+    cross_window_sites = pre1990_sites & post1990_sites
     station_meta = pd.read_csv(
         root / "station_metadata" / "upper_ohio_0501_daily_discharge_series_inventory.csv",
         dtype={"site_no": str, "huc12": str},
@@ -80,16 +84,17 @@ def main() -> int:
     stats["pretest_valid"] = pretest.reindex(stats.index, fill_value=0)
 
     train = main[main["date"] < dates[train_end]]
+    train_valid = train.groupby("site_no")["discharge"].count().reindex(stats.index, fill_value=0)
+    stats["train_valid"] = train_valid
     train_std = train.groupby("site_no")["discharge"].std().reindex(stats.index, fill_value=0.0)
     stats["train_std"] = train_std
     eligible = stats[
-        (stats["pretest_valid"] >= lookback)
+        (stats["arrival_idx"] < train_end)
+        & (stats["train_valid"] >= lookback)
+        & (stats["pretest_valid"] >= lookback)
         & (stats["test_coverage"] >= float(cfg["minimum_test_coverage"]))
         & (stats["last"] >= grid_end - pd.Timedelta(days=31))
-        # A station first appearing during validation has no lawful training-period
-        # values on which to run a variance filter. Keep it as a genuinely new node;
-        # chronological_splits will move test_start if L+H requires a few extra days.
-        & ((stats["train_std"] > 1e-8) | (stats["arrival_idx"] >= train_end))
+        & (stats["train_std"] > 1e-8)
     ].copy()
     if len(eligible) < int(cfg["minimum_nodes"]):
         raise RuntimeError(
@@ -97,6 +102,12 @@ def main() -> int:
             f"minimum is {cfg['minimum_nodes']}"
         )
     node_ids = sorted(eligible.index.astype(str).tolist(), key=lambda node: (eligible.loc[node, "first"], node))
+    selected_arrivals = eligible.loc[node_ids, "arrival_idx"].to_numpy(dtype=np.int64)
+    selected_arrival_groups = assign_arrival_groups(selected_arrivals)
+    selected_arrival_group_counts = {
+        label: int(np.sum(selected_arrival_groups == label)) for label in ("early", "mid", "late")
+    }
+    arrival_inference_eligible = min(selected_arrival_group_counts.values()) >= 15
     node_index = {node: index for index, node in enumerate(node_ids)}
     selected_obs = main[main["site_no"].isin(node_ids)].copy()
     row_index = (selected_obs["date"] - grid_start).dt.days.to_numpy(dtype=np.int64)
@@ -145,22 +156,37 @@ def main() -> int:
         split_ratios=common["split_ratios"],
         minimum_test_coverage=float(cfg["minimum_test_coverage"]),
         minimum_pretest_valid=lookback,
+        minimum_train_valid=lookback,
         prior_adj=prior,
         prior_type="spatial_haversine_knn_with_HUC8_bonus",
         node_extra=extra,
         summary_extra={
             "source_sites": int(observations["site_no"].nunique()),
+            "pre1990_sites": int(len(pre1990_sites)),
+            "post1990_sites": int(len(post1990_sites)),
+            "sites_spanning_pre_and_post_1990": int(len(cross_window_sites)),
             "selected_sites": int(len(node_ids)),
             "modeling_window": [str(grid_start.date()), str(grid_end.date())],
             "selection_rule": (
                 "sufficient pre-test observations, >= configured test coverage, observations continuing to the "
-                "final month, and non-constant training values for nodes that existed during training; nodes first "
-                "appearing in validation are retained without inspecting their post-training values for variance"
+                "final month, arrival before train_end, at least one lookback of valid training history, and "
+                "non-constant training values"
             ),
             "arrival_semantics": (
                 "arrival_idx is the first valid discharge within the local 1990-2025 modeling window; "
                 "metadata_series_begin is retained separately because the acquisition window left-censors older sites"
             ),
+            "arrival_group_evaluation": {
+                "eligible_for_primary_subgroup_inference": bool(arrival_inference_eligible),
+                "minimum_recommended_nodes_per_group": 15,
+                "actual_group_counts": selected_arrival_group_counts,
+                "limitation": (
+                    "The local pre-1990 RDB files contain retired stations only and have zero site overlap with "
+                    "the stations observed through the 2025 test period. Moving grid_start earlier cannot recover "
+                    "true pre-1990 arrivals for test-eligible stations; additional historical downloads or a "
+                    "broader basin are required."
+                ),
+            },
             "quality_flags_file": "quality_codes.npy",
             "nhdplus_topology_status": (
                 "Matching NHDPlus FileGDB is present, but the active Python environment has no FileGDB reader. "

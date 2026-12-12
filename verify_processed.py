@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +13,7 @@ from utils import DEFAULT_PROCESSED_ROOT, PROJECT_ROOT, assign_history_groups
 
 
 EXPECTED_DATASETS = (
+    "hzmb",
     "evoxxltraffic",
     "london_smart_meters",
     "uci_electricity",
@@ -25,6 +25,7 @@ REQUIRED_META_COLUMNS = {
     "arrival_time",
     "valid_length",
     "missing_rate_after_arrival",
+    "arrival_group",
     "history_group",
 }
 
@@ -34,32 +35,28 @@ def streaming_masked_stats(
     mask: np.ndarray,
     stop: int,
     chunk_rows: int,
-) -> tuple[int, float, float]:
-    """Population mean/std over values[:stop][mask == 1], without a large copy."""
-    count = 0
-    mean = 0.0
-    m2 = 0.0
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Per-node population statistics on train/mask only, without a large copy."""
+    node_count = values.shape[1]
+    counts = np.zeros(node_count, dtype=np.int64)
+    sums = np.zeros(node_count, dtype=np.float64)
+    sum_squares = np.zeros(node_count, dtype=np.float64)
     for start in range(0, stop, chunk_rows):
         end = min(start + chunk_rows, stop)
         block_values = np.asarray(values[start:end])
         block_mask = np.asarray(mask[start:end], dtype=bool)
-        valid = block_values[block_mask].astype(np.float64, copy=False)
-        if valid.size == 0:
-            continue
-        block_count = int(valid.size)
-        block_mean = float(valid.mean())
-        block_m2 = float(np.square(valid - block_mean).sum())
-        if count == 0:
-            count, mean, m2 = block_count, block_mean, block_m2
-            continue
-        delta = block_mean - mean
-        combined = count + block_count
-        m2 += block_m2 + delta * delta * count * block_count / combined
-        mean += delta * block_count / combined
-        count = combined
-    if count == 0:
-        raise AssertionError("training split has no valid observations")
-    return count, mean, math.sqrt(m2 / count)
+        numeric = block_values.astype(np.float64, copy=False)
+        masked = np.where(block_mask, numeric, 0.0)
+        counts += block_mask.sum(axis=0, dtype=np.int64)
+        sums += masked.sum(axis=0, dtype=np.float64)
+        sum_squares += np.square(masked).sum(axis=0, dtype=np.float64)
+    if np.any(counts == 0):
+        raise AssertionError("one or more nodes have no valid training observations")
+    means = sums / counts
+    variances = np.maximum(sum_squares / counts - np.square(means), 0.0)
+    stds = np.sqrt(variances)
+    stds[stds < 1e-8] = 1.0
+    return counts, means, stds
 
 
 def load_summary(path: Path) -> dict[str, Any]:
@@ -160,8 +157,8 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
     group_labels = node_meta["history_group"].astype(str)
     if set(group_labels) != {"early", "mid", "late"}:
         raise AssertionError("history_group must contain early, mid, and late")
-    if node_meta.groupby("arrival_idx")["history_group"].nunique().max() != 1:
-        raise AssertionError("nodes sharing an arrival_idx must not be split across history groups")
+    if node_meta.groupby("arrival_idx")["arrival_group"].nunique().max() != 1:
+        raise AssertionError("nodes sharing an arrival_idx must not be split across arrival_group")
     group_summary: dict[str, dict[str, float | int]] = {}
     for group in ("early", "mid", "late"):
         group_values = valid_lengths[group_labels.to_numpy() == group]
@@ -173,6 +170,15 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         }
     if group_summary["early"]["valid_length_median"] <= group_summary["late"]["valid_length_median"]:
         raise AssertionError("early group must have a longer median valid history than late group")
+    group_sizes = [item["nodes"] for item in group_summary.values()]
+    if max(group_sizes) - min(group_sizes) > 1:
+        raise AssertionError("history evaluation groups must be node-balanced")
+    if min(group_sizes) < 15:
+        raise AssertionError("each history evaluation group must contain at least 15 nodes")
+    arrival_group_counts = {
+        group: int((node_meta["arrival_group"].astype(str) == group).sum())
+        for group in ("early", "mid", "late")
+    }
 
     splits = summary["splits"]
     train_end = int(splits["train_end"])
@@ -182,6 +188,12 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         raise AssertionError("invalid chronological split indices")
     if int(arrivals.max()) >= test_start:
         raise AssertionError("latest arrival must be strictly earlier than test_start")
+    if np.any(arrivals >= train_end):
+        raise AssertionError("every selected node must arrive strictly before train_end")
+    required_train = int(summary["eligibility_checks"]["minimum_train_valid_observations"])
+    train_valid = mask_bool[:train_end].sum(axis=0)
+    if np.any(train_valid < required_train):
+        raise AssertionError("one or more nodes lack the required valid training history")
     required_pretest = int(summary["eligibility_checks"]["minimum_pretest_valid_observations"])
     pretest_valid = mask_bool[:test_start].sum(axis=0)
     if np.any(pretest_valid < required_pretest):
@@ -192,18 +204,21 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         raise AssertionError("one or more nodes fall below minimum test coverage")
 
     with np.load(dataset_dir / "scaler.npz", allow_pickle=False) as scaler:
-        stored_count = int(scaler["valid_train_observations"])
-        stored_mean = float(scaler["mean"])
-        stored_std = float(scaler["std"])
+        stored_count = np.asarray(scaler["valid_train_observations"], dtype=np.int64)
+        stored_mean = np.asarray(scaler["mean"], dtype=np.float64)
+        stored_std = np.asarray(scaler["std"], dtype=np.float64)
     actual_count, actual_mean, actual_std = streaming_masked_stats(
         values, mask, train_end, chunk_rows
     )
-    if stored_count != actual_count:
-        raise AssertionError("scaler valid_train_observations is not training mask.sum()")
-    if not np.isclose(stored_mean, actual_mean, rtol=1e-7, atol=1e-7):
-        raise AssertionError("stored scaler mean is not the train-only masked mean")
-    if not np.isclose(stored_std, actual_std, rtol=1e-7, atol=1e-7):
-        raise AssertionError("stored scaler std is not the train-only masked population std")
+    expected_shape = (node_count,)
+    if stored_count.shape != expected_shape or stored_mean.shape != expected_shape or stored_std.shape != expected_shape:
+        raise AssertionError("scaler arrays must each have shape (N,)")
+    if not np.array_equal(stored_count, actual_count):
+        raise AssertionError("per-node scaler counts are not training mask sums")
+    if not np.allclose(stored_mean, actual_mean, rtol=1e-6, atol=1e-7):
+        raise AssertionError("stored per-node means are not train-only masked means")
+    if not np.allclose(stored_std, actual_std, rtol=1e-6, atol=1e-7):
+        raise AssertionError("stored per-node stds are not train-only masked population stds")
 
     prior_info = summary["prior_adj"]
     prior_path = dataset_dir / "prior_adj.npz"
@@ -217,14 +232,27 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
             raise AssertionError("prior adjacency contains NaN/Inf")
         if np.any(prior.diagonal() != 0):
             raise AssertionError("prior adjacency diagonal must be zero")
+        if dataset_name == "london_smart_meters":
+            feature_path = dataset_dir / "node_static_features.npy"
+            names_path = dataset_dir / "node_static_feature_names.json"
+            if not feature_path.is_file() or not names_path.is_file():
+                raise AssertionError("London must emit static feature arrays and names")
+            static_features = np.load(feature_path, allow_pickle=False)
+            if static_features.shape[0] != node_count or not np.isfinite(static_features).all():
+                raise AssertionError("London static features must be finite with shape (N, F)")
+            degrees = np.diff(prior.indptr)
+            configured_k = int(summary["prior_k"])
+            if np.any(degrees == 0) or int(degrees.max()) > configured_k:
+                raise AssertionError("London attribute graph must be non-isolated and degree-capped by prior_k")
     elif prior_path.exists():
         raise AssertionError("summary declares no prior but prior_adj.npz exists")
 
     warnings: list[str] = []
     minimum_group_nodes = min(item["nodes"] for item in group_summary.values())
-    if minimum_group_nodes < 3:
+    minimum_arrival_group_nodes = min(arrival_group_counts.values())
+    if minimum_arrival_group_nodes < 15:
         warnings.append(
-            "at least one history group has fewer than 3 nodes; subgroup metrics will be unstable"
+            "true arrival cohorts have fewer than 15 nodes; do not use arrival_group for primary subgroup inference"
         )
     test_buffer_fraction = (test_start - int(arrivals.max())) / total_steps
     if test_buffer_fraction < 0.01:
@@ -234,7 +262,7 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
 
     return {
         "dataset_name": dataset_name,
-        "status": "PASS",
+        "status": "PASS_WITH_WARNINGS" if warnings else "PASS",
         "T": total_steps,
         "N": node_count,
         "frequency": summary["frequency"],
@@ -248,20 +276,24 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
             / total_steps
         ),
         "minimum_group_fraction": float(minimum_group_nodes / node_count),
+        "minimum_arrival_group_nodes": int(minimum_arrival_group_nodes),
         "test_coverage_min": float(test_coverage.min()),
         "pretest_valid_min": int(pretest_valid.min()),
         "has_prior": bool(prior_info["available"]),
         "history_groups": group_summary,
+        "arrival_group_counts": arrival_group_counts,
         "valid_length_summary": {
             "min": int(valid_lengths.min()),
             "median": float(np.median(valid_lengths)),
             "max": int(valid_lengths.max()),
         },
         "scaler": {
-            "fit_scope": "training split and mask == 1 only",
-            "valid_observations": actual_count,
-            "mean": actual_mean,
-            "std": actual_std,
+            "method": "per_node_zscore",
+            "fit_scope": "per-node training split and mask == 1 only",
+            "valid_observations_total": int(actual_count.sum()),
+            "valid_observations_min_per_node": int(actual_count.min()),
+            "valid_observations_median_per_node": float(np.median(actual_count)),
+            "valid_observations_max_per_node": int(actual_count.max()),
         },
         "warnings": warnings,
     }
@@ -406,19 +438,23 @@ def write_alignment_markdown(
             f"- **{closest}** is the closest overall structural match under the recorded metrics.",
             "- Domain-native sampling intervals should not be resampled merely to equal HZMB; fair comparison "
             "comes from consistent task semantics, chronological splits, masks, and normalized structural ratios.",
-            "- EvoXXLTraffic's very short latest-arrival-to-test buffer is intentionally an aggressive cold-start "
-            "stress condition, not a defect to hide.",
-            "- UCI and USGS have naturally imbalanced arrival cohorts. Report per-group node counts beside metrics; "
-            "USGS late-group results in particular should be treated as descriptive because the raw acquisition "
-            "window is left-censored at 1990.",
+            "- `history_group` is node-balanced by valid-history length for stable long/mid/short-history "
+            "evaluation. `arrival_group` separately preserves true, tie-safe early/mid/late arrival cohorts.",
+            "- USGS still has naturally imbalanced true arrival cohorts because the pre-1990 files contain only "
+            "retired stations with no overlap with 2025-test-eligible sites. Do not claim statistically stable "
+            "USGS arrival-cohort effects until additional histories or basins are acquired.",
+            "- UCI is now sampled equally from three tie-safe, node-count-optimized real arrival strata and is "
+            "aggregated to hourly means.",
+            "- EvoXXLTraffic is now hourly and all selected nodes arrive during training, so it is a tractable "
+            "multi-year benchmark rather than a zero-training-observation cold-start setup.",
             "- No external dataset needs threshold retuning before modeling solely to imitate HZMB. Preserve the "
             "current diversity and use sensitivity experiments if matched arrival ratios are later required.",
             "",
             "## HZMB boundary",
             "",
-            "HZMB currently has no standardized `dataset_summary.json`. Its values above were derived read-only "
-            "from `aligned_absolute_wide_deduplicated.csv` with a nominal 80% test boundary. HZMB still needs its "
-            "own leakage-safe preprocessing before a final model-ready equivalence claim.",
+            "HZMB is now standardized by `preprocess_hzmb.py` and verified under the same tensor, split, mask, "
+            "per-node scaler, and prior-adjacency contract. The raw CSV is also audited read-only to confirm that "
+            "processed T/N match the source.",
             "",
         ]
     )
@@ -450,7 +486,7 @@ def main() -> int:
             results.append(result)
             history = result["valid_length_summary"]
             print(
-                f"PASS {dataset_name:22s} T={result['T']:6d} N={result['N']:3d} "
+                f"{result['status']:18s} {dataset_name:22s} T={result['T']:6d} N={result['N']:3d} "
                 f"history(min/median/max)="
                 f"{history['min']}/{history['median']:.1f}/{history['max']}"
             )
@@ -460,37 +496,51 @@ def main() -> int:
             failures.append({"dataset_name": dataset_name, "error": f"{type(exc).__name__}: {exc}"})
             print(f"FAIL {dataset_name}: {type(exc).__name__}: {exc}")
 
-    hzmb: dict[str, Any] | None = None
+    hzmb_raw: dict[str, Any] | None = None
     comparisons: list[dict[str, Any]] = []
     if args.hzmb_csv.is_file():
-        hzmb = inspect_hzmb_reference(args.hzmb_csv)
+        hzmb_raw = inspect_hzmb_reference(args.hzmb_csv)
         if not failures and len(results) == len(EXPECTED_DATASETS):
-            comparisons = build_alignment(hzmb, results)
+            hzmb_processed = next(item for item in results if item["dataset_name"] == "hzmb")
+            if hzmb_processed["T"] != hzmb_raw["T"] or hzmb_processed["N"] != hzmb_raw["N"]:
+                failures.append(
+                    {"dataset_name": "hzmb", "error": "processed HZMB T/N differ from the raw reference"}
+                )
+            else:
+                comparisons = build_alignment(
+                    hzmb_processed,
+                    [item for item in results if item["dataset_name"] != "hzmb"],
+                )
     else:
         failures.append({"dataset_name": "HZMB", "error": f"reference CSV not found: {args.hzmb_csv}"})
 
     args.report_dir.mkdir(parents=True, exist_ok=True)
+    has_warnings = any(item["warnings"] for item in results)
     report = {
-        "status": "PASS" if not failures else "FAIL",
+        "status": "FAIL" if failures else ("PASS_WITH_WARNINGS" if has_warnings else "PASS"),
         "processed_root": str(args.processed_root.resolve()),
         "datasets": results,
         "failures": failures,
-        "hzmb_reference": hzmb,
+        "hzmb_raw_reference": hzmb_raw,
         "hzmb_alignment": comparisons,
     }
     report_path = args.report_dir / "verification_report.json"
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    if hzmb is not None and comparisons:
+    if hzmb_raw is not None and comparisons:
+        hzmb_processed = next(item for item in results if item["dataset_name"] == "hzmb")
         write_alignment_markdown(
             args.report_dir / "hzmb_alignment_report.md",
-            hzmb,
+            hzmb_processed,
             {item["dataset_name"]: item for item in results},
             comparisons,
         )
     print(f"Report: {report_path}")
     if failures:
         return 1
-    print("All four processed datasets passed; HZMB alignment assessment was generated.")
+    if has_warnings:
+        print("All tensor contracts passed with scientific-eligibility warnings; HZMB alignment was generated.")
+    else:
+        print("All five processed datasets passed; HZMB alignment assessment was generated.")
     return 0
 
 
