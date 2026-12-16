@@ -1,0 +1,109 @@
+{
+  "basins": [
+    {
+      "huc4": "0501",
+      "basin_name": "Allegheny",
+      "raw_directory": "E:\\Projects_Python\\immersed_tunnel\\datasets\\usgs_nhdplus\\allegheny_0501",
+      "observation_files": 5,
+      "observed_stations": 107,
+      "inventory_stations": 107,
+      "observations_at_screening_input": 802472,
+      "approval_status_counts": null,
+      "main_window": [
+        "1990-01-01",
+        "2025-12-31"
+      ],
+      "main_window_stations": 65,
+      "main_window_nonfinite_rows": 1,
+      "historical_stations": 42,
+      "stations_in_both_windows": 0,
+      "lookback": 365,
+      "horizon": 30,
+      "splits": {
+        "train_end": 9204,
+        "val_end": 10519,
+        "test_start": 10519,
+        "test_end": 13149
+      },
+      "minimum_test_coverage": 0.8,
+      "eligible_stations": 49,
+      "minimum_eligible_stations": 45,
+      "meets_station_count_requirement": true,
+      "eligible_left_boundary_arrivals": 45,
+      "arrival_group_counts": {
+        "early": 45,
+        "mid": 2,
+        "late": 2
+      },
+      "meets_primary_arrival_group_minimum": false,
+      "topology": {
+        "filegdb": "E:\\Projects_Python\\immersed_tunnel\\datasets\\usgs_nhdplus\\allegheny_0501\\hydrography\\extracted\\NHDPLUS_H_0501_HU4_GDB.gdb",
+        "catalog_names": [
+          "NHDFlowline",
+          "NHDPlusCatchment",
+          "NHDPlusEROMMA",
+          "NHDPlusFlow",
+          "PlusFlow",
+          "WBDHU12",
+          "WBDHU4",
+          "WBDHU8"
+        ],
+        "network_tables_present": true
+      }
+    },
+    {
+      "huc4": "0503",
+      "basin_name": "Upper Ohio",
+      "raw_directory": "E:\\Projects_Python\\immersed_tunnel\\datasets\\usgs_nhdplus\\upper_ohio_0503",
+      "observation_files": 38,
+      "observed_stations": 142,
+      "inventory_stations": 145,
+      "observations_at_screening_input": 852081,
+      "approval_status_counts": {
+        "Approved": 848205,
+        "Provisional": 3876
+      },
+      "main_window": [
+        "1990-01-01",
+        "2025-12-31"
+      ],
+      "main_window_stations": 83,
+      "main_window_nonfinite_rows": 216,
+      "historical_stations": 59,
+      "stations_in_both_windows": 0,
+      "lookback": 365,
+      "horizon": 30,
+      "splits": {
+        "train_end": 9204,
+        "val_end": 10519,
+        "test_start": 10519,
+        "test_end": 13149
+      },
+      "minimum_test_coverage": 0.8,
+      "eligible_stations": 42,
+      "minimum_eligible_stations": 45,
+      "meets_station_count_requirement": false,
+      "eligible_left_boundary_arrivals": 30,
+      "arrival_group_counts": {
+        "early": 30,
+        "mid": 5,
+        "late": 7
+      },
+      "meets_primary_arrival_group_minimum": false,
+      "topology": {
+        "filegdb": "E:\\Projects_Python\\immersed_tunnel\\datasets\\usgs_nhdplus\\upper_ohio_0503\\hydrography\\extracted\\NHDPLUS_H_0503_HU4_GDB.gdb",
+        "catalog_names": [
+          "NHDFlowline",
+          "NHDPlusCatchment",
+          "NHDPlusEROMMA",
+          "NHDPlusFlow",
+          "PlusFlow",
+          "WBDHU12",
+          "WBDHU4",
+          "WBDHU8"
+        ],
+        "network_tables_present": true
+      }
+    }
+  ]
+}

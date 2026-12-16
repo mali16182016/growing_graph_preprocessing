@@ -5,7 +5,23 @@ contract for multivariate forecasting on growing graphs.
 
 ## Run
 
-From this directory, run the dataset scripts independently:
+Before first-time preprocessing or after a raw-data change, run the
+read-only inspection from this directory.
+
+```powershell
+python inspect_raw_data.py
+```
+
+It inspects EvoXXLTraffic, London, UCI and Allegheny 0501 and writes
+`reports/raw_data_inspection.md` and `reports/raw_data_inspection.json`.
+Preprocessing reads the raw files directly, so an existing inspection is
+sufficient when reproducing the same frozen raw inputs. If only the USGS
+acquisition changed, use the targeted basin audit below. If the complete
+London scan already covers the same raw snapshot, use
+`python inspect_raw_data.py --reuse-london-scan` to refresh the other
+inspection sections.
+
+Then run the dataset scripts and verify the outputs.
 
 ```powershell
 python preprocess_evoxxltraffic.py
@@ -16,8 +32,30 @@ python preprocess_hzmb.py
 python verify_processed.py
 ```
 
-Paths and modeling parameters are centralized in `config.json`. Every script
-also accepts `--datasets-root`, `--output-root`, and `--config`.
+The preprocessing scripts accept `--datasets-root`, `--output-root`, and
+`--config`. Modeling parameters are in `config.json`.
+Use a separate output root to reproduce a frozen benchmark.
+
+## USGS basin audit
+
+```powershell
+python audit_usgs_basins.py
+python preprocess_usgs_nhdplus.py --output-root .\processed_rebuild
+```
+
+The current raw-data layout places Allegheny under
+`datasets/usgs_nhdplus/allegheny_0501` and Upper Ohio under
+`datasets/usgs_nhdplus/upper_ohio_0503`. The existing `usgs_nhdplus`
+benchmark is built from Allegheny 0501 RDB files. Its spatial prior uses
+station coordinates and HUC8 membership.
+
+`audit_usgs_basins.py` checks the 0503 acquisition manifest, station, series,
+units and dates and applies the same daily eligibility screen to both basins.
+The local 0503 acquisition yields 42 eligible stations against the current
+45-station minimum. Both basins have true arrival cohorts smaller than 15.
+See the [current USGS basin audit](reports/usgs_basin_audit.md) for counts and
+FileGDB provenance. The older raw inspection reports record the original
+acquisition layout.
 
 ## Output contract
 
@@ -56,12 +94,12 @@ adjacency.
   cohorts are formed by node-count-optimized, tie-safe temporal cut points and
   sampled equally. Four 15-minute readings are averaged to complete hours. No
   prior graph is invented.
-- **USGS/NHDPlus**: the daily window is 1990--2025. A coordinate/HUC spatial
-  prior is used because the installed environment cannot read the local
-  FileGDB topology. The acquisition window left-censors many old stations at
-  1990; all pre-1990 local series are retired stations with zero overlap with
-  test-eligible modern sites. The summary therefore marks true arrival-cohort
-  inference as unsupported until additional histories or basins are acquired.
+- **USGS/NHDPlus**: the Allegheny 0501 daily window is 1990–2025. The
+  observed arrival is the first finite daily discharge within that window.
+  Many old stations are left-censored at 1990. The pre-1990 local files cover
+  retired stations with zero overlap with the active-window station set.
+  The summary records the resulting true-cohort inference limitation and
+  identifies the matching FileGDB as a potential river-network source.
 - **HZMB**: all 67 monitoring series remain on the daily grid. The verified
   engineering node order supplies a bidirectional chain prior. Mileage and
   geology attributes are not locally available, so geology-similarity edges
@@ -79,6 +117,8 @@ pre-test history, unified test eligibility, minimum test coverage, or the
 long-versus-short history gradient fail.
 
 `verify_processed.py` independently recomputes these constraints, including the
-train-only masked scaler statistics. It writes `reports/verification_report.json`
+train-only masked scaler statistics and complete-window checks for each split.
+It also verifies the USGS HUC8/HUC12 metadata and quality flag array.
+It writes `reports/verification_report.json`
 and, when the local HZMB wide CSV is available,
 `reports/hzmb_alignment_report.md`.

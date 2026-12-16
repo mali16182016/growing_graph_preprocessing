@@ -17,6 +17,8 @@ from typing import Any, Iterable
 import numpy as np
 import pandas as pd
 
+from usgs_observations import require_station_huc
+from usgs_raw_paths import allegheny_raw_inputs
 
 DEFAULT_DATASETS_ROOT = Path(r"E:\Projects_Python\immersed_tunnel\datasets")
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -481,8 +483,8 @@ def scan_gdb_catalog(gdb: Path) -> list[str]:
 
 
 def inspect_usgs(root: Path) -> dict[str, Any]:
-    log("Inspecting all USGS RDB records, station metadata, and NHDPlus catalog names")
-    streamflow_files = sorted((root / "streamflow").glob("*.rdb"))
+    log("Inspecting Allegheny 0501 RDB records, station metadata, and NHDPlus catalog names")
+    root, streamflow_files, station_inventory_path = allegheny_raw_inputs(root)
     counts: Counter[str] = Counter()
     missing_values: Counter[str] = Counter()
     start_by_site: dict[str, str] = {}
@@ -514,8 +516,8 @@ def inspect_usgs(root: Path) -> dict[str, Any]:
         expected_days[site] = expected
         gap_rates[site] = 1.0 - counts[site] / expected
 
-    station_inventory_path = root / "station_metadata" / "upper_ohio_0501_daily_discharge_series_inventory.csv"
     station_frame = pd.read_csv(station_inventory_path, dtype={"site_no": str, "huc12": str})
+    require_station_huc(station_frame, "0501")
     station_sample = station_frame.head(3).to_dict(orient="records")
     metadata_begin_dates = sorted(
         pd.to_datetime(station_frame["begin"], errors="coerce").dropna().dt.strftime("%Y-%m-%d").tolist()
@@ -531,6 +533,8 @@ def inspect_usgs(root: Path) -> dict[str, Any]:
     valid_lengths = list(counts.values())
     gap_values = list(gap_rates.values())
     return {
+        "huc4": "0501",
+        "basin_name": "Allegheny",
         "path": str(root),
         "inventory": file_inventory(root),
         "tree": bounded_tree(root),
@@ -592,9 +596,8 @@ def inspect_usgs(root: Path) -> dict[str, Any]:
                 or importlib.util.find_spec("pyogrio")
             ),
             "reader_note": (
-                "The active Python environment has no Fiona/GDAL/pyogrio reader. Stage 02 must use an "
-                "available ArcPy environment or add a compatible geodatabase reader before extracting "
-                "PlusFlow and flowline records."
+                "The catalog scan checks table names. Station-level topology requires a FileGDB reader "
+                "and a validated station-to-flowline crosswalk."
             ),
         },
         "topology_available": bool(layer_names),

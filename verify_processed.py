@@ -93,7 +93,7 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
     values = np.load(dataset_dir / "values.npy", mmap_mode="r", allow_pickle=False)
     mask = np.load(dataset_dir / "mask.npy", mmap_mode="r", allow_pickle=False)
     timestamps = np.load(dataset_dir / "timestamps.npy", mmap_mode="r", allow_pickle=False)
-    node_meta = pd.read_csv(dataset_dir / "node_meta.csv", dtype={"node_id": str})
+    node_meta = pd.read_csv(dataset_dir / "node_meta.csv", dtype={"node_id": str, "huc12": str})
 
     if values.ndim != 2 or values.shape != mask.shape:
         raise AssertionError("values.npy and mask.npy must share shape (T, N)")
@@ -113,6 +113,8 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         raise AssertionError("node_id values must be unique")
     if int(summary["T"]) != total_steps or int(summary["N"]) != node_count:
         raise AssertionError("dataset_summary.json T/N do not match the arrays")
+    if summary["dataset_name"] != dataset_name:
+        raise AssertionError("dataset_summary.json dataset_name does not match its directory")
 
     for start in range(0, total_steps, chunk_rows):
         end = min(start + chunk_rows, total_steps)
@@ -134,6 +136,8 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
     arrivals = node_meta["arrival_idx"].to_numpy(dtype=np.int64)
     if not np.array_equal(arrivals, derived_arrivals):
         raise AssertionError("arrival_idx must equal each node's first mask==1 position")
+    if int(summary["max_arrival_idx"]) != int(derived_arrivals.max()):
+        raise AssertionError("dataset_summary.json max_arrival_idx does not match the mask")
     for node, arrival in enumerate(arrivals):
         if mask_bool[:arrival, node].any():
             raise AssertionError(f"node {node} has mask==1 before arrival_idx")
@@ -182,12 +186,18 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
 
     splits = summary["splits"]
     train_end = int(splits["train_end"])
+    val_end = int(splits["val_end"])
     test_start = int(splits["test_start"])
     test_end = int(splits["test_end"])
-    if not (0 < train_end < test_start < test_end == total_steps):
+    if not (0 < train_end < val_end <= test_start < test_end == total_steps):
         raise AssertionError("invalid chronological split indices")
-    if int(arrivals.max()) >= test_start:
-        raise AssertionError("latest arrival must be strictly earlier than test_start")
+    lookback, horizon = int(summary["lookback"]), int(summary["horizon"])
+    if lookback <= 0 or horizon <= 0:
+        raise AssertionError("lookback and horizon must be positive")
+    if train_end < lookback + horizon or min(val_end - train_end, test_end - test_start) < horizon:
+        raise AssertionError("each split must admit at least one complete prediction window")
+    if test_start - int(arrivals.max()) < lookback + horizon:
+        raise AssertionError("latest arrival must have a lookback-plus-horizon buffer before test_start")
     if np.any(arrivals >= train_end):
         raise AssertionError("every selected node must arrive strictly before train_end")
     required_train = int(summary["eligibility_checks"]["minimum_train_valid_observations"])
@@ -221,6 +231,17 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         raise AssertionError("stored per-node stds are not train-only masked population stds")
 
     prior_info = summary["prior_adj"]
+    if dataset_name == "usgs_nhdplus":
+        if (
+            summary.get("huc4", "0501") != "0501" or "huc12" not in node_meta
+            or not node_meta["huc12"].str.fullmatch(r"0501(?:\d{4}|\d{8})", na=False).all()
+        ):
+            raise AssertionError("usgs_nhdplus is the Allegheny HUC4 0501 benchmark")
+        if not (dataset_dir / "quality_codes.npy").is_file():
+            raise AssertionError("USGS quality_codes.npy is missing")
+        quality = np.load(dataset_dir / "quality_codes.npy", mmap_mode="r", allow_pickle=False)
+        if quality.shape != values.shape or quality.dtype.kind != "U":
+            raise AssertionError("USGS quality_codes.npy must be a Unicode array with shape (T, N)")
     prior_path = dataset_dir / "prior_adj.npz"
     if bool(prior_info["available"]):
         if not prior_path.is_file():

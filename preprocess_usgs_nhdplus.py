@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from usgs_observations import GRID_END, GRID_START, require_station_huc, select_usgs_sites
+from usgs_raw_paths import allegheny_raw_inputs
 from utils import (
     DEFAULT_DATASETS_ROOT,
     DEFAULT_PROCESSED_ROOT,
@@ -39,7 +41,7 @@ def read_rdb_files(paths: list[Path]) -> pd.DataFrame:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Preprocess USGS daily discharge with an NHDPlus-compatible prior.")
+    parser = argparse.ArgumentParser(description="Preprocess the USGS Allegheny (HUC4 0501) benchmark.")
     parser.add_argument("--datasets-root", type=Path, default=DEFAULT_DATASETS_ROOT)
     parser.add_argument("--output-root", type=Path, default=DEFAULT_PROCESSED_ROOT)
     parser.add_argument("--config", type=Path, default=None)
@@ -47,55 +49,29 @@ def main() -> int:
     config = load_config(args.config)
     common = config["common"]
     cfg = config["usgs_nhdplus"]
-    root = args.datasets_root / "usgs_nhdplus"
-    rdb_files = sorted((root / "streamflow").glob("*.rdb"))
+    basin_root, rdb_files, station_inventory_path = allegheny_raw_inputs(args.datasets_root / "usgs_nhdplus")
     observations = read_rdb_files(rdb_files)
     pre1990_sites = set(observations.loc[observations["date"] < pd.Timestamp("1990-01-01"), "site_no"])
     post1990_sites = set(observations.loc[observations["date"] >= pd.Timestamp("1990-01-01"), "site_no"])
     cross_window_sites = pre1990_sites & post1990_sites
     station_meta = pd.read_csv(
-        root / "station_metadata" / "upper_ohio_0501_daily_discharge_series_inventory.csv",
+        station_inventory_path,
         dtype={"site_no": str, "huc12": str},
-    ).drop_duplicates("site_no")
-    station_meta["site_no"] = station_meta["site_no"].astype(str)
+    )
+    require_station_huc(station_meta, "0501")
+    unknown_sites = set(observations["site_no"]) - set(station_meta["site_no"])
+    if unknown_sites:
+        raise ValueError(f"Allegheny RDB contains sites absent from its inventory: {sorted(unknown_sites)}")
+    station_meta = station_meta.drop_duplicates("site_no")
 
-    # A common daily grid is defined over the main acquisition window. Historical-only
-    # retired sites remain in raw data but cannot be jointly evaluated in a 2025 test window.
-    main = observations[observations["date"] >= pd.Timestamp("1990-01-01")].copy()
-    grid_start = pd.Timestamp("1990-01-01")
-    grid_end = pd.Timestamp("2025-12-31")
+    main, eligible, splits = select_usgs_sites(observations, cfg, common["split_ratios"])
+    grid_start, grid_end = GRID_START, GRID_END
     dates = pd.date_range(grid_start, grid_end, freq="1D")
     total_steps = len(dates)
-    train_end = int(total_steps * float(common["split_ratios"][0]))
-    test_start = int(total_steps * sum(map(float, common["split_ratios"][:2])))
+    train_end = splits["train_end"]
     lookback = int(cfg["lookback"])
     horizon = int(cfg["horizon"])
 
-    stats = main.groupby("site_no").agg(
-        first=("date", "min"),
-        last=("date", "max"),
-        valid=("discharge", "count"),
-    )
-    test = main[main["date"] >= dates[test_start]].groupby("site_no")["discharge"].count()
-    expected_test = total_steps - test_start
-    stats["test_coverage"] = test.reindex(stats.index, fill_value=0) / expected_test
-    stats["arrival_idx"] = (stats["first"] - grid_start).dt.days
-    pretest = main[main["date"] < dates[test_start]].groupby("site_no")["discharge"].count()
-    stats["pretest_valid"] = pretest.reindex(stats.index, fill_value=0)
-
-    train = main[main["date"] < dates[train_end]]
-    train_valid = train.groupby("site_no")["discharge"].count().reindex(stats.index, fill_value=0)
-    stats["train_valid"] = train_valid
-    train_std = train.groupby("site_no")["discharge"].std().reindex(stats.index, fill_value=0.0)
-    stats["train_std"] = train_std
-    eligible = stats[
-        (stats["arrival_idx"] < train_end)
-        & (stats["train_valid"] >= lookback)
-        & (stats["pretest_valid"] >= lookback)
-        & (stats["test_coverage"] >= float(cfg["minimum_test_coverage"]))
-        & (stats["last"] >= grid_end - pd.Timedelta(days=31))
-        & (stats["train_std"] > 1e-8)
-    ].copy()
     if len(eligible) < int(cfg["minimum_nodes"]):
         raise RuntimeError(
             f"Only {len(eligible)} USGS sites pass leakage-safe coverage checks; "
@@ -161,6 +137,9 @@ def main() -> int:
         prior_type="spatial_haversine_knn_with_HUC8_bonus",
         node_extra=extra,
         summary_extra={
+            "huc4": "0501",
+            "basin_name": "Allegheny",
+            "raw_basin_directory": basin_root.name,
             "source_sites": int(observations["site_no"].nunique()),
             "pre1990_sites": int(len(pre1990_sites)),
             "post1990_sites": int(len(post1990_sites)),
@@ -189,8 +168,8 @@ def main() -> int:
             },
             "quality_flags_file": "quality_codes.npy",
             "nhdplus_topology_status": (
-                "Matching NHDPlus FileGDB is present, but the active Python environment has no FileGDB reader. "
-                "The emitted prior is a real coordinate/HUC spatial prior, not a fabricated river edge set."
+                "The benchmark uses station coordinates and HUC8 membership. "
+                "The matching 0501 FileGDB is an independent source for a river-network prior."
             ),
             "has_prior": True,
         },

@@ -99,8 +99,10 @@ def chronological_splits(
     ratios: Iterable[float] = (0.7, 0.1, 0.2),
 ) -> dict[str, int]:
     train_ratio, val_ratio, test_ratio = [float(value) for value in ratios]
-    if not np.isclose(train_ratio + val_ratio + test_ratio, 1.0):
-        raise ValueError("split ratios must sum to 1")
+    if min(train_ratio, val_ratio, test_ratio) <= 0 or not np.isclose(train_ratio + val_ratio + test_ratio, 1.0):
+        raise ValueError("split ratios must be positive and sum to 1")
+    if lookback <= 0 or horizon <= 0:
+        raise ValueError("lookback and horizon must be positive")
     train_end = int(total_steps * train_ratio)
     test_start = int(total_steps * (train_ratio + val_ratio))
     required_test_start = int(np.max(arrival_idx)) + int(lookback) + int(horizon)
@@ -112,8 +114,8 @@ def chronological_splits(
         )
     if train_end >= test_start:
         train_end = max(lookback + horizon, test_start - max(horizon * 4, 1))
-    if train_end <= 0 or train_end >= test_start:
-        raise ValueError("Unable to construct non-empty chronological train/validation splits")
+    if train_end < lookback + horizon or test_start - train_end < horizon:
+        raise ValueError("Both train and validation splits must admit a complete prediction window")
     return {"train_end": train_end, "val_end": test_start, "test_start": test_start, "test_end": total_steps}
 
 
@@ -192,7 +194,7 @@ def save_standard_dataset(
     summary_extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     values = np.asarray(values, dtype=np.float32)
-    mask = np.asarray(mask, dtype=np.uint8)
+    mask = np.asarray(mask)
     timestamps = np.asarray(timestamps, dtype=str)
     if values.ndim != 2 or values.shape != mask.shape:
         raise ValueError("values and mask must share shape (T, N)")
@@ -204,6 +206,7 @@ def save_standard_dataset(
         raise ValueError("values contains NaN or Inf")
     if not np.isin(mask, [0, 1]).all():
         raise ValueError("mask must be binary")
+    mask = mask.astype(np.uint8, copy=False)
     values = values.copy()
     values[mask == 0] = 0.0
     node_meta = make_node_meta(node_ids, timestamps, mask, node_extra)
@@ -240,17 +243,16 @@ def save_standard_dataset(
         raise AssertionError(f"nodes arriving at/after train_end are not allowed: {bad}")
     scaler = train_only_scaler(values, mask, splits["train_end"])
 
-    output_dir.mkdir(parents=True, exist_ok=True)
-    np.save(output_dir / "values.npy", values, allow_pickle=False)
-    np.save(output_dir / "mask.npy", mask, allow_pickle=False)
-    np.save(output_dir / "timestamps.npy", timestamps, allow_pickle=False)
-    node_meta.to_csv(output_dir / "node_meta.csv", index=False)
-    np.savez(output_dir / "scaler.npz", **scaler)
+    matrix = None
+    prior_path = output_dir / "prior_adj.npz"
     if prior_adj is not None:
         matrix = sparse.csr_matrix(prior_adj, dtype=np.float32)
         if matrix.shape != (values.shape[1], values.shape[1]):
             raise ValueError("prior_adj must have shape (N, N)")
-        sparse.save_npz(output_dir / "prior_adj.npz", matrix)
+        if not np.isfinite(matrix.data).all() or np.any(matrix.diagonal() != 0):
+            raise ValueError("prior_adj must contain finite weights and a zero diagonal")
+    elif prior_path.exists():
+        raise ValueError(f"Existing prior found for a no-prior dataset: {prior_path}")
 
     group_stats: dict[str, Any] = {}
     for group, frame in node_meta.groupby("history_group", sort=False):
@@ -328,8 +330,17 @@ def save_standard_dataset(
     }
     if summary_extra:
         summary.update(summary_extra)
+    summary_json = json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    np.save(output_dir / "values.npy", values, allow_pickle=False)
+    np.save(output_dir / "mask.npy", mask, allow_pickle=False)
+    np.save(output_dir / "timestamps.npy", timestamps, allow_pickle=False)
+    node_meta.to_csv(output_dir / "node_meta.csv", index=False)
+    np.savez(output_dir / "scaler.npz", **scaler)
+    if matrix is not None:
+        sparse.save_npz(prior_path, matrix)
     (output_dir / "dataset_summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+        summary_json, encoding="utf-8"
     )
     return summary
 

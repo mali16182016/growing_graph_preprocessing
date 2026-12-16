@@ -1,6 +1,6 @@
 # Raw Data Inspection Report
 
-Generated: 2026-12-11T21:27:56.008754+08:00
+Generated: 2026-12-16T14:15:06.665219+08:00
 
 This is a read-only Stage 01 inspection. No raw value, timestamp, mask, node set, or graph was modified.
 
@@ -51,7 +51,7 @@ This is a read-only Stage 01 inspection. No raw value, timestamp, mask, node set
 - Implicit daily gap rates: {'min': 0.0, 'median': 0.0, 'max': 0.5949209316818571, 'note': "Computed against each site's first-to-last inclusive daily calendar; absent days are not explicit RDB rows."}.
 - Qualifier counts: {'A:e': 51345, 'A': 747442, 'A:R': 397, 'P': 2888, 'P:e': 399, 'A:>': 1}.
 - NHDPlus catalog names confirmed: NHDFlowline, NHDPlusCatchment, NHDPlusEROMMA, NHDPlusFlow, PlusFlow, WBDHU12, WBDHU4, WBDHU8.
-- Python FileGDB reader available: False. The active Python environment has no Fiona/GDAL/pyogrio reader. Stage 02 must use an available ArcPy environment or add a compatible geodatabase reader before extracting PlusFlow and flowline records.
+- Python FileGDB reader available: False. The catalog scan checks table names. Station-level topology requires a FileGDB reader and a validated station-to-flowline crosswalk.
 
 ## Implications for Stage 02
 
@@ -222,14 +222,20 @@ raw/
 ### usgs_nhdplus
 
 ```text
+archive/
 hydrography/
   extracted/
     NHDPLUS_H_0501_HU4_GDB.gdb/
     NHDPLUS_H_0501_HU4_GDB.jpg (381712 bytes)
     NHDPLUS_H_0501_HU4_GDB.xml (19274 bytes)
+  NHDPLUS_H_0501_HU4_GDB.xml (19274 bytes)
   NHDPLUS_H_0501_HU4_GDB.zip (137787554 bytes)
-  NHDPLUS_H_0501_HU4_GDB.zip.part (22626304 bytes)
-metadata/
+provenance/
+  allegheny_0501_daily_discharge_series_inventory_original_export.csv (21752 bytes)
+  api_responses/
+    allegheny_0501_bbox_discharge_daily_series.geojson (142024 bytes)
+    allegheny_0501_probe.json (16426 bytes)
+    allegheny_0501_streamgages_all.geojson (1939594 bytes)
   candidate_surveys/
     sites_05010001.rdb (6433 bytes)
     sites_05010002.rdb (4879 bytes)
@@ -238,26 +244,16 @@ metadata/
     sites_05010005.rdb (5502 bytes)
     sites_05010006.rdb (6863 bytes)
     sites_05010009.rdb (4705 bytes)
-  collections.json (124464 bytes)
-  daily_queryables.json (17920 bytes)
-  monitoring_locations_queryables.json (13874 bytes)
-  NHDPLUS_H_0501_HU4_GDB.xml (19274 bytes)
-  nwis_daily_values_service_docs.html (20715 bytes)
-  SOURCES_AND_USE_NOTES.md (966 bytes)
-  streamflow_file_integrity_summary.csv (952 bytes)
-  time_series_metadata_queryables.json (8104 bytes)
-  upper_ohio_bbox_discharge_daily_series.geojson (142024 bytes)
-  upper_ohio_daily_discharge_series_inventory.csv (21752 bytes)
-  upper_ohio_probe.json (16426 bytes)
-  upper_ohio_streamgages_all.geojson (1939594 bytes)
-  usgs_water_ogc_api_docs.html (57292 bytes)
+  streamflow_file_integrity_summary.csv (947 bytes)
 station_metadata/
-  upper_ohio_0501_daily_discharge_series_inventory.csv (21752 bytes)
-  upper_ohio_0501_selected_streamgages.geojson (239742 bytes)
+  allegheny_0501_daily_discharge_series_inventory.csv (21752 bytes)
+  allegheny_0501_selected_streamgages.geojson (239741 bytes)
 streamflow/
-  upper_ohio_0501_daily_discharge_1990_2025_batch_01.rdb (5940644 bytes)
-  upper_ohio_0501_daily_discharge_1990_2025_batch_02.rdb (7110658 bytes)
-  upper_ohio_0501_daily_discharge_1990_2025_batch_03.rdb (5464393 bytes)
-  upper_ohio_0501_retired_pre1990_daily_discharge_batch_01.rdb (3714933 bytes)
-  upper_ohio_0501_retired_pre1990_daily_discharge_batch_02.rdb (3332400 bytes)
+  main/
+    allegheny_0501_daily_discharge_1990_2025_batch_01.rdb (5940644 bytes)
+    allegheny_0501_daily_discharge_1990_2025_batch_02.rdb (7110658 bytes)
+    allegheny_0501_daily_discharge_1990_2025_batch_03.rdb (5464393 bytes)
+  retired/
+    allegheny_0501_retired_pre1990_daily_discharge_batch_01.rdb (3714933 bytes)
+    allegheny_0501_retired_pre1990_daily_discharge_batch_02.rdb (3332400 bytes)
 ```
