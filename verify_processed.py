@@ -8,8 +8,14 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from scipy import sparse
+from scipy.sparse.csgraph import connected_components
 
-from utils import DEFAULT_PROCESSED_ROOT, PROJECT_ROOT, assign_history_groups
+from preprocessing_support.extract_usgs_river_graph import BASINS as USGS_BASINS, PRIOR_TYPE as USGS_PRIOR_TYPE
+from preprocessing_support.extract_usgs_river_graph import STATION_COLUMNS, load_exports, validate_exports
+from preprocessing_support.hzmb_design_prior import (
+    PRIOR_TYPE, RELATION_FILES, STATIC_FEATURE_NAMES, build_design_prior, relation_stats,
+)
+from preprocessing_support.utils import DEFAULT_PROCESSED_ROOT, PROJECT_ROOT, assign_history_groups, spatial_knn_adjacency
 
 
 EXPECTED_DATASETS = (
@@ -75,6 +81,125 @@ def assert_regular_timestamps(timestamps: np.ndarray) -> int:
     return int(differences[0] // 1_000_000_000)
 
 
+def verify_hzmb_design_prior(
+    dataset_dir: Path, node_meta: pd.DataFrame, summary: dict[str, Any], prior: sparse.csr_matrix,
+) -> dict[str, Any]:
+    design = build_design_prior(node_meta["node_id"].tolist())
+    if not {"foundation_regime", "alignment", "estimated_chainage_m"} <= set(node_meta.columns):
+        raise AssertionError("HZMB design attributes are missing from node_meta.csv")
+    for column in ("foundation_regime", "alignment", "estimated_chainage_m"):
+        expected = [attributes[column] for attributes in design.node_attributes]
+        if not np.array_equal(node_meta[column].to_numpy(), expected):
+            raise AssertionError(f"HZMB node_meta.csv {column} disagrees with the design mapping")
+
+    feature_info = summary["node_static_features"]
+    features = np.load(dataset_dir / "node_static_features.npy", allow_pickle=False)
+    names = json.loads((dataset_dir / "node_static_feature_names.json").read_text(encoding="utf-8"))
+    if (
+        feature_info["file"] != "node_static_features.npy"
+        or feature_info["names_file"] != "node_static_feature_names.json"
+        or feature_info["shape"] != list(design.static_features.shape)
+        or features.dtype != np.float32
+        or names != list(STATIC_FEATURE_NAMES)
+        or not np.array_equal(features, design.static_features)
+    ):
+        raise AssertionError("HZMB static feature files disagree with the design contract")
+
+    relations = summary["prior_relations"]
+    if set(relations) != set(RELATION_FILES):
+        raise AssertionError("HZMB must declare exactly three design relations")
+    merged = sparse.csr_matrix(prior.shape, dtype=np.float32)
+    checked = {}
+    for name, filename in RELATION_FILES.items():
+        matrix = sparse.load_npz(dataset_dir / filename).tocsr()
+        if (
+            matrix.shape != prior.shape
+            or matrix.dtype != np.float32
+            or not np.isfinite(matrix.data).all()
+            or np.any(matrix.data <= 0)
+            or np.any(matrix.diagonal() != 0)
+            or (matrix != matrix.T).nnz
+        ):
+            raise AssertionError(f"Invalid HZMB relation matrix: {name}")
+        if (matrix != design.relations[name]).nnz:
+            raise AssertionError(f"HZMB relation does not match its design weights or edges: {name}")
+        checked[name] = {"file": filename, **relation_stats(matrix)}
+        if checked[name] != relations[name]:
+            raise AssertionError(f"HZMB relation summary mismatch: {name}")
+        merged = merged.maximum(matrix)
+    if prior.dtype != np.float32 or (prior != merged).nnz:
+        raise AssertionError("HZMB prior_adj.npz must be the elementwise maximum of its relations")
+    return checked
+
+
+def verify_usgs_river_graph(
+    dataset_dir: Path, node_meta: pd.DataFrame, summary: dict, prior: sparse.spmatrix,
+) -> dict:
+    basins = summary["huc4_basins"]
+    if basins != list(USGS_BASINS) or set(node_meta["huc4"]) != set(basins):
+        raise AssertionError("USGS must contain both audited HUC4 basins")
+    if (
+        not node_meta["huc12"].str.fullmatch(r"\d{8}(?:\d{4})?", na=False).all()
+        or not node_meta["huc12"].str[:4].eq(node_meta["huc4"]).all()
+    ):
+        raise AssertionError("USGS station HUC8/HUC12 codes disagree with their HUC4 basin")
+    if node_meta["huc4"].value_counts().to_dict() != summary["selected_sites_by_huc4"]:
+        raise AssertionError("USGS basin station counts disagree with the summary")
+
+    snaps, edges, export = load_exports(dataset_dir)
+    stations = node_meta.rename(columns={"node_id": "site_no"})
+    validate_exports(stations[STATION_COLUMNS], snaps, edges, export)
+    ordered = snaps.set_index("site_no").loc[node_meta["node_id"]]
+    if (
+        not np.array_equal(ordered["snap_status"], node_meta["snap_status"])
+        or not np.array_equal(ordered["nhdplus_id"], node_meta["nhdplus_id"].fillna(""))
+        or not np.allclose(ordered["snap_distance_m"], node_meta["snap_distance_m"], rtol=0, atol=1e-9)
+    ):
+        raise AssertionError("USGS node metadata disagrees with the station snap export")
+    positions = {site: index for index, site in enumerate(node_meta["node_id"])}
+    rows = edges["downstream_site_no"].map(positions).to_numpy(dtype=np.int64)
+    cols = edges["upstream_site_no"].map(positions).to_numpy(dtype=np.int64)
+    expected = sparse.csr_matrix((edges["weight"].to_numpy(dtype=np.float32), (rows, cols)), shape=prior.shape)
+    prior = prior.tocsr()
+    if (prior != expected).nnz or prior.nnz != len(edges):
+        raise AssertionError("USGS weights or row=downstream/column=upstream orientation differ from the export")
+
+    spatial_info = summary["spatial_prior"]
+    spatial = sparse.load_npz(dataset_dir / "prior_spatial_knn.npz")
+    expected_spatial = spatial_knn_adjacency(
+        node_meta["latitude"].to_numpy(dtype=np.float64),
+        node_meta["longitude"].to_numpy(dtype=np.float64),
+        k=int(spatial_info["k"]), huc_codes=node_meta["huc12"].tolist(),
+    )
+    if spatial_info["file"] != "prior_spatial_knn.npz" or spatial.shape != prior.shape:
+        raise AssertionError("USGS spatial prior file or shape is invalid")
+    if (spatial != expected_spatial).nnz:
+        raise AssertionError("USGS spatial prior disagrees with the Haversine/HUC8 graph")
+
+    stats = summary["river_graph"]
+    if any(stats.get(key) != value for key, value in export.items()):
+        raise AssertionError("USGS graph provenance in the summary disagrees with the export")
+    isolated = prior.getnnz(axis=0) + prior.getnnz(axis=1) == 0
+    components, labels = connected_components(prior, directed=True, connection="weak")
+    counts = {
+        "directed_edges": prior.nnz,
+        "matched_station_count": int(ordered["snap_status"].eq("matched").sum()),
+        "isolated_station_count": int(isolated.sum()),
+        "weak_components": components,
+        "largest_weak_component_station_count": int(np.bincount(labels).max()),
+    }
+    if any(stats[key] != value for key, value in counts.items()):
+        raise AssertionError("USGS graph station, edge or component counts disagree with the summary")
+    mean = stats["mean_river_distance_km"]
+    if (
+        not np.isclose(stats["nonisolated_station_fraction"], (~isolated).mean())
+        or (edges.empty and mean is not None)
+        or (not edges.empty and (mean is None or not np.isclose(mean, edges["river_distance_km"].mean())))
+    ):
+        raise AssertionError("USGS river graph mean distance or connectivity disagrees with the summary")
+    return stats
+
+
 def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
     dataset_name = dataset_dir.name
     required_files = {
@@ -93,7 +218,9 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
     values = np.load(dataset_dir / "values.npy", mmap_mode="r", allow_pickle=False)
     mask = np.load(dataset_dir / "mask.npy", mmap_mode="r", allow_pickle=False)
     timestamps = np.load(dataset_dir / "timestamps.npy", mmap_mode="r", allow_pickle=False)
-    node_meta = pd.read_csv(dataset_dir / "node_meta.csv", dtype={"node_id": str, "huc12": str})
+    node_meta = pd.read_csv(
+        dataset_dir / "node_meta.csv", dtype=dict.fromkeys(("node_id", "huc12", "huc4", "nhdplus_id"), str),
+    )
 
     if values.ndim != 2 or values.shape != mask.shape:
         raise AssertionError("values.npy and mask.npy must share shape (T, N)")
@@ -186,15 +313,16 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
 
     splits = summary["splits"]
     train_end = int(splits["train_end"])
+    val_start = int(splits.get("val_start", train_end))
     val_end = int(splits["val_end"])
     test_start = int(splits["test_start"])
     test_end = int(splits["test_end"])
-    if not (0 < train_end < val_end <= test_start < test_end == total_steps):
+    if not (0 < train_end <= val_start < val_end <= test_start < test_end == total_steps):
         raise AssertionError("invalid chronological split indices")
     lookback, horizon = int(summary["lookback"]), int(summary["horizon"])
     if lookback <= 0 or horizon <= 0:
         raise AssertionError("lookback and horizon must be positive")
-    if train_end < lookback + horizon or min(val_end - train_end, test_end - test_start) < horizon:
+    if train_end < lookback + horizon or min(val_end - val_start, test_end - test_start) < horizon:
         raise AssertionError("each split must admit at least one complete prediction window")
     if test_start - int(arrivals.max()) < lookback + horizon:
         raise AssertionError("latest arrival must have a lookback-plus-horizon buffer before test_start")
@@ -231,8 +359,12 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         raise AssertionError("stored per-node stds are not train-only masked population stds")
 
     prior_info = summary["prior_adj"]
+    usgs_river = dataset_name == "usgs_nhdplus" and prior_info["type"] == USGS_PRIOR_TYPE
+    river_stats = None
     if dataset_name == "usgs_nhdplus":
-        if (
+        if usgs_river and not prior_info["available"]:
+            raise AssertionError("Combined USGS must declare its directed HR river prior")
+        if not usgs_river and (
             summary.get("huc4", "0501") != "0501" or "huc12" not in node_meta
             or not node_meta["huc12"].str.fullmatch(r"0501(?:\d{4}|\d{8})", na=False).all()
         ):
@@ -243,6 +375,7 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         if quality.shape != values.shape or quality.dtype.kind != "U":
             raise AssertionError("USGS quality_codes.npy must be a Unicode array with shape (T, N)")
     prior_path = dataset_dir / "prior_adj.npz"
+    verified_relations = {}
     if bool(prior_info["available"]):
         if not prior_path.is_file():
             raise AssertionError("summary declares a prior but prior_adj.npz is missing")
@@ -253,6 +386,10 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
             raise AssertionError("prior adjacency contains NaN/Inf")
         if np.any(prior.diagonal() != 0):
             raise AssertionError("prior adjacency diagonal must be zero")
+        if dataset_name == "hzmb" and prior_info["type"] == PRIOR_TYPE:
+            verified_relations = verify_hzmb_design_prior(dataset_dir, node_meta, summary, prior)
+        if usgs_river:
+            river_stats = verify_usgs_river_graph(dataset_dir, node_meta, summary, prior)
         if dataset_name == "london_smart_meters":
             feature_path = dataset_dir / "node_static_features.npy"
             names_path = dataset_dir / "node_static_feature_names.json"
@@ -269,6 +406,40 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         raise AssertionError("summary declares no prior but prior_adj.npz exists")
 
     warnings: list[str] = []
+    evo_audit = summary.get("leakage_audit") if dataset_name == "evoxxltraffic" else None
+    if evo_audit is not None:
+        if evo_audit["source_type"] != "official_full_year_prefilled" or not evo_audit["backward_fill_caveat"]:
+            raise AssertionError("Evo source must identify the official prefilled-data caveat")
+        isolation = evo_audit["evaluation_isolation"]
+        if (
+            isolation["guard_steps"] != lookback
+            or val_start - train_end != lookback
+            or test_start - val_end != lookback
+            or isolation["val_first_history_start"] != val_start - lookback
+            or isolation["test_first_history_start"] != test_start - lookback
+        ):
+            raise AssertionError("Evo validation and test must have one lookback of split isolation")
+        for key in ("train_end", "val_start", "val_end", "test_start"):
+            audit = evo_audit["boundary_checks"][key]
+            index = int(splits[key])
+            if (
+                audit["index"] != index
+                or audit["left_timestamp"] != timestamp_strings[index - 1]
+                or audit["right_timestamp"] != timestamp_strings[index]
+            ):
+                raise AssertionError(f"Evo boundary audit does not match {key}")
+        snapshot_deadline = pd.Timestamp(evo_audit["dated_prior"]["snapshot_deadline"])
+        coordinate_dates = pd.to_datetime(node_meta["coordinate_snapshot_date"], errors="raise")
+        if (
+            coordinate_dates.isna().any()
+            or (coordinate_dates > snapshot_deadline).any()
+            or snapshot_deadline >= pd.Timestamp(str(timestamp_strings[train_end]))
+        ):
+            raise AssertionError("Evo graph includes unavailable or post-training coordinates")
+        warnings.append(
+            "official full-year prefilled continuous benchmark; split isolation is verified, "
+            "while the source backward-fill risk and unknown raw mask remain"
+        )
     minimum_group_nodes = min(item["nodes"] for item in group_summary.values())
     minimum_arrival_group_nodes = min(arrival_group_counts.values())
     if minimum_arrival_group_nodes < 15:
@@ -291,6 +462,7 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         "max_arrival_idx": int(arrivals.max()),
         "max_arrival_fraction": float(arrivals.max() / total_steps),
         "test_start": test_start,
+        **({"val_start": val_start, "leakage_audit": evo_audit} if evo_audit is not None else {}),
         "test_buffer_fraction": float(test_buffer_fraction),
         "history_gradient_fraction": float(
             (group_summary["early"]["valid_length_median"] - group_summary["late"]["valid_length_median"])
@@ -301,6 +473,9 @@ def verify_dataset(dataset_dir: Path, chunk_rows: int) -> dict[str, Any]:
         "test_coverage_min": float(test_coverage.min()),
         "pretest_valid_min": int(pretest_valid.min()),
         "has_prior": bool(prior_info["available"]),
+        **({"prior_relations": verified_relations} if verified_relations else {}),
+        **({"river_graph": river_stats, "selected_sites_by_huc4": summary["selected_sites_by_huc4"]}
+           if river_stats is not None else {}),
         "history_groups": group_summary,
         "arrival_group_counts": arrival_group_counts,
         "valid_length_summary": {
@@ -461,13 +636,23 @@ def write_alignment_markdown(
             "comes from consistent task semantics, chronological splits, masks, and normalized structural ratios.",
             "- `history_group` is node-balanced by valid-history length for stable long/mid/short-history "
             "evaluation. `arrival_group` separately preserves true, tie-safe early/mid/late arrival cohorts.",
-            "- USGS still has naturally imbalanced true arrival cohorts because the pre-1990 files contain only "
-            "retired stations with no overlap with 2025-test-eligible sites. Do not claim statistically stable "
-            "USGS arrival-cohort effects until additional histories or basins are acquired.",
+            (
+                "- USGS combines Allegheny (0501) and Upper Ohio (0503). Window-start arrivals are "
+                "left-censored and remain tied after spatial subsampling. Use the balanced history groups "
+                "for primary subgroup comparisons; the observed-arrival cohorts are descriptive."
+                if datasets_by_name.get("usgs_nhdplus", {}).get("river_graph")
+                else "- The legacy Allegheny-only USGS dataset has too few later arrivals for primary "
+                "arrival-cohort inference."
+            ),
             "- UCI is now sampled equally from three tie-safe, node-count-optimized real arrival strata and is "
             "aggregated to hourly means.",
-            "- EvoXXLTraffic is now hourly and all selected nodes arrive during training, so it is a tractable "
-            "multi-year benchmark rather than a zero-training-observation cold-start setup.",
+            (
+                "- EvoXXLTraffic is an official prefilled continuous benchmark. Validation and test anchors "
+                "have one lookback of isolation from earlier split targets. The original backward-fill risk "
+                "and unknown observation mask still limit causal interpretation."
+                if datasets_by_name.get("evoxxltraffic", {}).get("leakage_audit")
+                else "- EvoXXLTraffic is hourly with pre-training-end arrivals for all selected nodes."
+            ),
             "- No external dataset needs threshold retuning before modeling solely to imitate HZMB. Preserve the "
             "current diversity and use sensitivity experiments if matched arrival ratios are later required.",
             "",

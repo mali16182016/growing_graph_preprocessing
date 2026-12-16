@@ -1,49 +1,32 @@
 from __future__ import annotations
 
 import argparse
-import re
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from utils import DEFAULT_DATASETS_ROOT, DEFAULT_PROCESSED_ROOT, load_config, save_standard_dataset
-
-
-NODE_PATTERN = re.compile(r"^E(\d+)S(\d+)$")
+from preprocessing_support.hzmb_design_prior import (
+    DESIGN_SOURCES,
+    JOINT_GAP_M,
+    PRIOR_TYPE,
+    REGIME_MAX_DEGREE,
+    RELATION_FILES,
+    SEGMENT_LENGTH_M,
+    STATIC_FEATURE_NAMES,
+    build_design_prior,
+    design_position,
+    relation_stats,
+)
+from preprocessing_support.utils import DEFAULT_DATASETS_ROOT, DEFAULT_PROCESSED_ROOT, load_config, save_standard_dataset
 
 
 def engineering_order(node_ids: list[str]) -> list[str]:
-    middle: list[tuple[int, int, str]] = []
-    unknown: list[str] = []
-    for node in node_ids:
-        if node in {"CW1", "CE1"}:
-            continue
-        match = NODE_PATTERN.fullmatch(node)
-        if match:
-            middle.append((int(match.group(1)), int(match.group(2)), node))
-        else:
-            unknown.append(node)
-    if unknown:
-        raise ValueError(f"Unrecognized HZMB node identifiers: {unknown}")
-    ordered = (["CW1"] if "CW1" in node_ids else [])
-    ordered += [item[2] for item in sorted(middle)]
-    ordered += (["CE1"] if "CE1" in node_ids else [])
-    if len(ordered) != len(node_ids) or set(ordered) != set(node_ids):
-        raise ValueError("Engineering ordering omitted or duplicated HZMB nodes")
-    return ordered
-
-
-def chain_adjacency(node_count: int) -> sparse.csr_matrix:
-    if node_count < 2:
-        return sparse.csr_matrix((node_count, node_count), dtype=np.float32)
-    source = np.arange(node_count - 1, dtype=np.int64)
-    target = source + 1
-    rows = np.concatenate([source, target])
-    cols = np.concatenate([target, source])
-    data = np.ones(rows.size, dtype=np.float32)
-    return sparse.csr_matrix((data, (rows, cols)), shape=(node_count, node_count))
+    if len(set(node_ids)) != len(node_ids):
+        raise ValueError("Duplicate HZMB node identifiers")
+    return sorted(node_ids, key=design_position)
 
 
 def main() -> int:
@@ -69,6 +52,7 @@ def main() -> int:
 
     source_nodes = [str(column) for column in frame.columns if column != "time"]
     node_ids = engineering_order(source_nodes)
+    design = build_design_prior(node_ids)
     numeric = frame[node_ids].apply(pd.to_numeric, errors="coerce")
     raw = numeric.to_numpy(dtype=np.float32)
     mask = np.isfinite(raw)
@@ -77,22 +61,27 @@ def main() -> int:
 
     metadata_rows: list[dict[str, object]] = []
     for spatial_order, node in enumerate(node_ids):
-        match = NODE_PATTERN.fullmatch(node)
+        element, segment = design_position(node)
         metadata_rows.append(
             {
                 "spatial_order": spatial_order,
-                "element_id": int(match.group(1)) if match else np.nan,
-                "segment_id": int(match.group(2)) if match else 1,
+                "element_id": element if 1 <= element <= 33 else np.nan,
+                "segment_id": segment,
                 "arrival_rule": "first_finite_daily_observation",
+                **design.node_attributes[spatial_order],
             }
         )
     extra = pd.DataFrame(metadata_rows)
-    prior = chain_adjacency(len(node_ids))
     lookback = int(cfg["lookback"])
+    output_dir = args.output_root / "hzmb"
+    relation_info = {
+        name: {"file": RELATION_FILES[name], **relation_stats(matrix)}
+        for name, matrix in design.relations.items()
+    }
 
     summary = save_standard_dataset(
         dataset_name="hzmb",
-        output_dir=args.output_root / "hzmb",
+        output_dir=output_dir,
         values=values,
         mask=mask.astype(np.uint8),
         timestamps=timestamps,
@@ -104,22 +93,49 @@ def main() -> int:
         minimum_test_coverage=float(cfg["minimum_test_coverage"]),
         minimum_pretest_valid=lookback,
         minimum_train_valid=lookback,
-        prior_adj=prior,
-        prior_type="engineering_spatial_chain_from_element_segment_order",
+        prior_adj=design.merged,
+        prior_type=PRIOR_TYPE,
         node_extra=extra,
         summary_extra={
             "source_file": str(path),
             "source_nodes": len(source_nodes),
             "selected_nodes": len(node_ids),
             "spatial_order_rule": "CW1, then E<number>S<number>, then CE1",
+            "prior_relations": relation_info,
+            "node_static_features": {
+                "file": "node_static_features.npy",
+                "names_file": "node_static_feature_names.json",
+                "shape": list(design.static_features.shape),
+            },
+            "design_prior_parameters": {
+                "segment_length_m": SEGMENT_LENGTH_M,
+                "joint_gap_m": JOINT_GAP_M,
+                "intra_weight": "min(0.8, 0.5 * 7 / delta_segments)",
+                "regime_max_degree": REGIME_MAX_DEGREE,
+                "regime_distance_scale_m": design.regime_distance_scale_m,
+                "regime_weight": "0.3 * exp(-distance_m / regime_distance_scale_m)",
+                "combination": "elementwise_maximum",
+            },
+            "design_sources": DESIGN_SOURCES,
             "prior_scope_note": (
-                "The available identifiers support an engineering spatial chain. Verified mileage and geology "
-                "attributes are not present locally, so geology-similarity edges are deliberately not invented."
+                "Node identifiers and engineering design rules are the sole inputs to the three physical "
+                "relations and static features. Relative chainage is a modeled monitor-spacing proxy. "
+                "Every inter-element transition uses 1 m, including the transitions involving the single "
+                "E26 monitor. The union uses elementwise maximum."
             ),
             "has_prior": True,
         },
     )
+    for name, matrix in design.relations.items():
+        sparse.save_npz(output_dir / RELATION_FILES[name], matrix)
+    np.save(output_dir / "node_static_features.npy", design.static_features, allow_pickle=False)
+    (output_dir / "node_static_feature_names.json").write_text(
+        json.dumps(STATIC_FEATURE_NAMES, indent=2) + "\n", encoding="utf-8",
+    )
     print(f"Wrote HZMB processed dataset: T={summary['T']}, N={summary['N']}")
+    for name, info in relation_info.items():
+        degree = info["degree"]
+        print(f"  {name}: {info['undirected_edges']} undirected edges, degree {degree['min']}/{degree['median']:g}/{degree['max']}")
     return 0
 
 

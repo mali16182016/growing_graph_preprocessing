@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from utils import (
+from preprocessing_support.utils import (
     DEFAULT_DATASETS_ROOT,
     DEFAULT_PROCESSED_ROOT,
     deterministic_take,

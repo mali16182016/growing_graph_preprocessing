@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T14:15:06.665219+08:00",
+  "generated_at": "2026-12-16T21:03:08.035279+08:00",
   "datasets_root": "E:\\Projects_Python\\immersed_tunnel\\datasets",
   "inspection_mode": {
     "london": "full"
@@ -933,7 +933,7 @@
           }
         }
       },
-      "scan_seconds": 1206.4499893188477,
+      "scan_seconds": 1150.597312450409,
       "topology_available": true,
       "topology_note": "No physical topology. stdorToU and the half-hourly Tariffs workbook provide tariff attributes; ACORN metadata is not present in the downloaded files."
     },
@@ -2391,5 +2391,5 @@
       "topology_note": "Directed river-network tables and WBD layers are present in the matching HUC4 0501 FileGDB."
     }
   },
-  "elapsed_seconds": 1237.46715259552
+  "elapsed_seconds": 1176.8871352672577
 }

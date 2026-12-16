@@ -10,13 +10,111 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from utils import (
+from preprocessing_support.inspect_evoxxltraffic_caches import inspect_caches
+from preprocessing_support.utils import (
     DEFAULT_DATASETS_ROOT,
     DEFAULT_PROCESSED_ROOT,
+    chronological_splits,
     deterministic_take,
+    first_valid_indices,
+    haversine_distance_matrix,
     load_config,
     save_standard_dataset,
 )
+
+
+def inspect_boundary(
+    values: np.ndarray,
+    mask: np.ndarray,
+    timestamps: np.ndarray,
+    node_ids: list[int],
+    boundary: int,
+    lookback: int,
+) -> dict:
+    """Report exact constant runs crossing a boundary in the stored hourly data."""
+    left, right = boundary - 1, boundary
+    equal = (mask[left] == 1) & (mask[right] == 1) & (values[left] == values[right])
+    runs = []
+    for column in np.flatnonzero(equal):
+        level = values[right, column]
+        lo, hi = left, right
+        while lo > 0 and mask[lo - 1, column] and values[lo - 1, column] == level:
+            lo -= 1
+        while hi + 1 < len(values) and mask[hi + 1, column] and values[hi + 1, column] == level:
+            hi += 1
+        runs.append({
+            "node_id": str(node_ids[column]),
+            "value": float(level),
+            "left_hours": int(boundary - lo),
+            "right_hours": int(hi + 1 - boundary),
+            "span_hours": int(hi + 1 - lo),
+            "start": str(timestamps[lo]),
+            "end_inclusive": str(timestamps[hi]),
+        })
+    return {
+        "index": boundary,
+        "left_timestamp": str(timestamps[left]),
+        "right_timestamp": str(timestamps[right]),
+        "crossing_constant_runs": len(runs),
+        "zero_crossing_runs": sum(run["value"] == 0 for run in runs),
+        "nonzero_crossing_runs": sum(run["value"] != 0 for run in runs),
+        "maximum_run_hours": max((run["span_hours"] for run in runs), default=0),
+        "runs_spanning_at_least_one_lookback": sorted(
+            [run for run in runs if run["span_hours"] >= lookback],
+            key=lambda run: (-run["span_hours"], run["node_id"]),
+        ),
+    }
+
+
+def dated_prior(
+    root: Path, district: str, source_entry: dict, selected_ids: list[int],
+) -> tuple[sparse.csr_matrix, pd.DataFrame, dict]:
+    """Build proximity from metadata dated no later than the training-year catalog anchor."""
+    source_year = int(source_entry["year"])
+    anchor = pd.Timestamp(source_entry["start"]).normalize()
+    coordinates_path = root / "coordinates" / f"coordinates_{district}.csv.gz"
+    with gzip.open(coordinates_path, "rt", encoding="utf-8") as handle:
+        coordinate_history = pd.read_csv(handle)
+    coordinates = coordinate_history.loc[coordinate_history["year"] == source_year].set_index("sensor_id")
+    if not coordinates.index.is_unique or set(coordinates.index) != set(map(int, source_entry["sensor_ids"])):
+        raise ValueError("Dated coordinates do not match the training-year sensor catalog")
+    snapshot = pd.to_datetime(coordinates["dated_snapshot"], errors="coerce")
+    available = (
+        snapshot.notna() & (snapshot <= anchor)
+        & coordinates["dated_lat"].between(-90, 90) & coordinates["dated_lon"].between(-180, 180)
+    )
+    reference = coordinates.loc[available]
+    distances = haversine_distance_matrix(
+        reference["dated_lat"].to_numpy(), reference["dated_lon"].to_numpy(),
+    )
+    sigma = float(distances[distances > 0].std())
+    if not np.isfinite(sigma) or sigma <= 0:
+        raise ValueError("Dated coordinate reference has no usable distance scale")
+    historical = coordinate_history.loc[coordinate_history["year"] <= source_year].copy()
+    historical["dated_snapshot"] = pd.to_datetime(historical["dated_snapshot"], errors="coerce")
+    historical = historical.loc[
+        historical["dated_snapshot"].notna() & (historical["dated_snapshot"] <= anchor)
+        & historical["dated_lat"].between(-90, 90) & historical["dated_lon"].between(-180, 180)
+    ]
+    by_sensor = historical.sort_values("year").drop_duplicates("sensor_id", keep="last").set_index("sensor_id")
+    missing = sorted(set(selected_ids) - set(by_sensor.index))
+    if missing:
+        raise ValueError(f"Selected sensors lack coordinates dated on or before {anchor.date()}: {missing}")
+    selected = by_sensor.loc[selected_ids]
+    distances = haversine_distance_matrix(selected["dated_lat"].to_numpy(), selected["dated_lon"].to_numpy())
+    weights = np.exp(-np.square(distances / sigma))
+    weights[weights < 0.1] = 0.0
+    np.fill_diagonal(weights, 0.0)
+    info = {
+        "coordinates_file": str(coordinates_path),
+        "catalog_year": source_year,
+        "snapshot_deadline": str(anchor.date()),
+        "latest_selected_snapshot": str(selected["dated_snapshot"].max().date()),
+        "selected_nodes_using_earlier_catalog_coordinates": int((selected["year"] < source_year).sum()),
+        "kernel_distance_sigma_km": sigma,
+        "kernel_reference_nodes": int(len(reference)),
+    }
+    return sparse.csr_matrix(weights, dtype=np.float32), selected, info
 
 
 def main() -> int:
@@ -42,6 +140,9 @@ def main() -> int:
     expected_years = list(range(int(cfg["start_year"]), int(cfg["end_year"]) + 1))
     if [int(entry["year"]) for entry in entries] != expected_years:
         raise RuntimeError("Configured Evo window is not a complete sequence of catalog years")
+    cache_audit = inspect_caches(root, cfg["district"], expected_years)
+    if cache_audit["continuous_multi_year_coverage"]:
+        raise RuntimeError("This entry point is for the audited prefilled branch; continuous masked caches are now available")
 
     final_ids = set(map(int, entries[-1]["sensor_ids"]))
     first_seen: dict[int, int] = {}
@@ -68,9 +169,11 @@ def main() -> int:
     selected_ids = sorted(selected_ids, key=lambda sensor: (first_seen[sensor], sensor))
     selected_index = {sensor: index for index, sensor in enumerate(selected_ids)}
 
-    samples_per_output = 60 // int(entries[0]["interval_minutes"])
-    if any(60 % int(entry["interval_minutes"]) for entry in entries):
+    intervals = {int(entry["interval_minutes"]) for entry in entries}
+    interval = int(entries[0]["interval_minutes"])
+    if len(intervals) != 1 or interval <= 0 or 60 % interval:
         raise RuntimeError("Configured hourly aggregation requires an interval that divides 60 minutes")
+    samples_per_output = 60 // interval
     if any(int(entry["slots"]) % samples_per_output for entry in entries):
         raise RuntimeError("Evo annual slots are not divisible by the hourly aggregation factor")
     total_steps = sum(int(entry["slots"]) // samples_per_output for entry in entries)
@@ -112,31 +215,30 @@ def main() -> int:
         del source, block_5min, reshaped, block
         gc.collect()
     timestamps = np.concatenate(timestamps_parts)
-    if len(np.unique(timestamps)) != len(timestamps) or np.any(timestamps[1:] <= timestamps[:-1]):
+    if np.any(np.diff(timestamps.astype("datetime64[s]")) != np.timedelta64(1, "h")):
         raise RuntimeError("Evo timestamp blocks are not a unique increasing regular grid")
 
-    final_entry = entries[-1]
-    final_order = list(map(int, final_entry["sensor_ids"]))
-    final_index = {sensor: index for index, sensor in enumerate(final_order)}
-    with np.load(root / Path(final_entry["graph"]), allow_pickle=False) as graph_archive:
-        graph = np.asarray(graph_archive["x"], dtype=np.float32)
-    indices = [final_index[sensor] for sensor in selected_ids]
-    prior = sparse.csr_matrix(graph[np.ix_(indices, indices)], dtype=np.float32)
-    prior.setdiag(0.0)
-    prior.eliminate_zeros()
-
-    coordinates_path = root / "coordinates" / f"coordinates_{cfg['district']}.csv.gz"
-    with gzip.open(coordinates_path, "rt", encoding="utf-8") as handle:
-        coordinates = pd.read_csv(handle)
-    coordinates = coordinates[
-        (coordinates["year"] == end_year) & coordinates["sensor_id"].isin(selected_ids)
-    ].drop_duplicates("sensor_id").set_index("sensor_id")
+    lookback, horizon = int(cfg["lookback"]), int(cfg["horizon"])
+    splits = chronological_splits(
+        total_steps, first_valid_indices(mask), lookback, horizon, common["split_ratios"],
+        evaluation_gap_steps=lookback,
+    )
+    training_boundary = pd.Timestamp(str(timestamps[splits["train_end"]]))
+    training_entry = next(
+        entry for entry in reversed(entries) if pd.Timestamp(entry["start"]) < training_boundary
+    )
+    prior, coordinates, prior_audit = dated_prior(root, cfg["district"], training_entry, selected_ids)
+    boundary_checks = {
+        key: inspect_boundary(values, mask, timestamps, selected_ids, splits[key], lookback)
+        for key in ("train_end", "val_start", "val_end", "test_start")
+    }
     extra = pd.DataFrame(
         {
             "district": cfg["district"],
             "source_first_seen_year": [first_seen[sensor] for sensor in selected_ids],
-            "latitude": [coordinates.loc[sensor, "lat"] if sensor in coordinates.index else np.nan for sensor in selected_ids],
-            "longitude": [coordinates.loc[sensor, "lon"] if sensor in coordinates.index else np.nan for sensor in selected_ids],
+            "latitude": coordinates["dated_lat"].to_numpy(),
+            "longitude": coordinates["dated_lon"].to_numpy(),
+            "coordinate_snapshot_date": coordinates["dated_snapshot"].dt.strftime("%Y-%m-%d").to_numpy(),
             "arrival_rule": "first_catalog_year_in_selected_window",
         }
     )
@@ -148,14 +250,15 @@ def main() -> int:
         timestamps=timestamps,
         node_ids=[str(sensor) for sensor in selected_ids],
         frequency="1h",
-        lookback=int(cfg["lookback"]),
-        horizon=int(cfg["horizon"]),
+        lookback=lookback,
+        horizon=horizon,
         split_ratios=common["split_ratios"],
         minimum_test_coverage=float(cfg["minimum_test_coverage"]),
         minimum_pretest_valid=int(cfg["lookback"]),
         minimum_train_valid=int(cfg["lookback"]),
         prior_adj=prior,
-        prior_type="EvoXXLTraffic_final_year_road_spatial_adjacency",
+        prior_type="EvoXXLTraffic_training_catalog_dated_geographic_proximity",
+        evaluation_gap_steps=lookback,
         node_extra=extra,
         summary_extra={
             "district": cfg["district"],
@@ -165,6 +268,32 @@ def main() -> int:
                 "An output hour is valid only when all 12 stored slots are finite. Original reporting gaps cannot "
                 "be reconstructed from the filled source matrices."
             ),
+            "leakage_audit": {
+                "source_type": "official_full_year_prefilled",
+                "reporting_label": "Official prefilled continuous benchmark",
+                "reporting_label_zh": "官方预填充连续基准",
+                "backward_fill_caveat": (
+                    "The publisher forward-fills, backward-fills, then zero-fills remaining gaps in full_year/x. "
+                    "A finite-data mask cannot distinguish observed values, filled values and zero placeholders. "
+                    "Split isolation limits input-target overlap across partitions but cannot undo source imputation "
+                    "or certify a leakage-free raw-observation benchmark."
+                ),
+                "raw_observation_mask_available_for_continuous_source": False,
+                "cache_probe": cache_audit,
+                "boundary_check_resolution": "1h exact-equal observed-by-proxy runs; heuristic only",
+                "boundary_checks": boundary_checks,
+                "evaluation_isolation": {
+                    "guard_steps": lookback,
+                    "val_first_history_start": splits["val_start"] - lookback,
+                    "test_first_history_start": splits["test_start"] - lookback,
+                    "targets_in_guard_intervals_excluded": True,
+                },
+                "selection_scope": (
+                    "Retrospective fixed final-graph panel constrained to final catalog membership and pretrain arrival. "
+                    "Keep this panel separate from a causal online node-selection claim."
+                ),
+                "dated_prior": prior_audit,
+            },
             "selection_cohorts": {
                 "early_year": start_year,
                 "mid_years": list(range(start_year + 1, end_year - 1)),
@@ -175,6 +304,7 @@ def main() -> int:
         },
     )
     print(f"Wrote Evo processed dataset: T={summary['T']}, N={summary['N']}")
+    print(f"Evaluation splits with {lookback}h lookback isolation: {summary['splits']}")
     return 0
 
 

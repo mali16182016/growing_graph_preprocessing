@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from utils import chronological_splits
+from .utils import chronological_splits
 
 
 GRID_START = pd.Timestamp("1990-01-01")
@@ -18,7 +18,7 @@ def require_station_huc(inventory: pd.DataFrame, huc4: str) -> None:
         raise ValueError(f"Expected a nonempty USGS inventory of HUC8/HUC12 codes within HUC4 {huc4}")
 
 
-def read_upper_ohio(root: Path) -> tuple[pd.DataFrame, pd.DataFrame, int]:
+def read_upper_ohio(root: Path, *, include_qualifier: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, int]:
     """Read the verified HUC4 0503 acquisition and check its join keys."""
     inventory = pd.read_csv(
         root / "station_metadata" / "upper_ohio_0503_daily_discharge_series_inventory.csv",
@@ -39,6 +39,8 @@ def read_upper_ohio(root: Path) -> tuple[pd.DataFrame, pd.DataFrame, int]:
         "time_series_id", "monitoring_location_id", "parameter_code", "statistic_id",
         "time", "value", "unit_of_measure", "approval_status",
     ]
+    if include_qualifier:
+        columns.append("qualifier")
     paths: set[Path] = set()
     batches = []
     for entry in manifest["streamflow_files"]:
@@ -64,12 +66,15 @@ def read_upper_ohio(root: Path) -> tuple[pd.DataFrame, pd.DataFrame, int]:
             raise ValueError(f"Invalid main-window dates in {relative}")
         if relative.parts[0] == "retired" and not dates.lt(GRID_START).all():
             raise ValueError(f"Retired observations overlap the main window in {relative}")
-        batches.append(pd.DataFrame({
+        standardized = pd.DataFrame({
             "site_no": batch["monitoring_location_id"].str.removeprefix("USGS-"),
             "date": dates,
             "discharge": pd.to_numeric(batch["value"], errors="coerce"),
             "approval_status": batch["approval_status"],
-        }))
+        })
+        if include_qualifier:
+            standardized["qualifier"] = batch["qualifier"].fillna("")
+        batches.append(standardized)
     if not batches:
         raise ValueError("Upper Ohio acquisition has no daily observation batches")
     observations = pd.concat(batches, ignore_index=True)

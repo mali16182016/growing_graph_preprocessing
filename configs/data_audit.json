@@ -1,0 +1,30 @@
+{
+  "project_root": "..",
+  "datasets_root": "../datasets",
+  "hzmb_data_path": null,
+  "hzmb_candidates": [
+    "hzmb/aligned_absolute_wide_deduplicated.csv",
+    "hzmb/aligned_absolute_wide.csv"
+  ],
+  "output_dir": "results/data_audit",
+  "mode": "quick",
+  "overwrite": true,
+  "gis": true,
+  "checksums": false,
+  "sample_rows": 5,
+  "profiles_per_category": 3,
+  "large_file_bytes": 104857600,
+  "max_metadata_bytes": 8388608,
+  "max_array_bytes": 4194304,
+  "max_records": 1000000,
+  "chunk_rows": 20000,
+  "london_sample_files": 8,
+  "datasets": {
+    "evoxxltraffic": {"path": "evoxxltraffic", "enabled": true, "source": "https://huggingface.co/datasets/yind7/EvoXXLTraffic"},
+    "allegheny_0501": {"path": "usgs_nhdplus/allegheny_0501", "enabled": true, "source": "https://api.waterdata.usgs.gov/"},
+    "upper_ohio_0503": {"path": "usgs_nhdplus/upper_ohio_0503", "enabled": true, "source": "https://api.waterdata.usgs.gov/"},
+    "uci_electricity": {"path": "uci_electricity", "enabled": true, "source": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014"},
+    "london_smart_meters": {"path": "london_smart_meters", "enabled": true},
+    "hzmb": {"path": "hzmb", "enabled": true}
+  }
+}

@@ -9,13 +9,13 @@ import pandas as pd
 from scipy import sparse
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASETS_ROOT = Path(r"E:\Projects_Python\immersed_tunnel\datasets")
 DEFAULT_PROCESSED_ROOT = PROJECT_ROOT / "processed"
 
 
 def load_config(path: Path | None = None) -> dict[str, Any]:
-    config_path = path or PROJECT_ROOT / "config.json"
+    config_path = path or PROJECT_ROOT / "configs" / "preprocessing.json"
     return json.loads(config_path.read_text(encoding="utf-8"))
 
 
@@ -97,12 +97,16 @@ def chronological_splits(
     lookback: int,
     horizon: int,
     ratios: Iterable[float] = (0.7, 0.1, 0.2),
+    *,
+    evaluation_gap_steps: int = 0,
 ) -> dict[str, int]:
     train_ratio, val_ratio, test_ratio = [float(value) for value in ratios]
     if min(train_ratio, val_ratio, test_ratio) <= 0 or not np.isclose(train_ratio + val_ratio + test_ratio, 1.0):
         raise ValueError("split ratios must be positive and sum to 1")
     if lookback <= 0 or horizon <= 0:
         raise ValueError("lookback and horizon must be positive")
+    if evaluation_gap_steps < 0:
+        raise ValueError("evaluation_gap_steps must be nonnegative")
     train_end = int(total_steps * train_ratio)
     test_start = int(total_steps * (train_ratio + val_ratio))
     required_test_start = int(np.max(arrival_idx)) + int(lookback) + int(horizon)
@@ -116,7 +120,13 @@ def chronological_splits(
         train_end = max(lookback + horizon, test_start - max(horizon * 4, 1))
     if train_end < lookback + horizon or test_start - train_end < horizon:
         raise ValueError("Both train and validation splits must admit a complete prediction window")
-    return {"train_end": train_end, "val_end": test_start, "test_start": test_start, "test_end": total_steps}
+    splits = {"train_end": train_end, "val_end": test_start, "test_start": test_start, "test_end": total_steps}
+    if evaluation_gap_steps:
+        splits["val_start"] = train_end + evaluation_gap_steps
+        splits["test_start"] += evaluation_gap_steps
+        if min(splits["val_end"] - splits["val_start"], total_steps - splits["test_start"]) < horizon:
+            raise ValueError("The evaluation gap leaves too few complete validation or test targets")
+    return splits
 
 
 def train_only_scaler(values: np.ndarray, mask: np.ndarray, train_end: int) -> dict[str, np.ndarray]:
@@ -190,6 +200,7 @@ def save_standard_dataset(
     minimum_train_valid: int | None,
     prior_adj: sparse.spmatrix | np.ndarray | None,
     prior_type: str | None,
+    evaluation_gap_steps: int = 0,
     node_extra: pd.DataFrame | None = None,
     summary_extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -214,7 +225,10 @@ def save_standard_dataset(
     for node, arrival in enumerate(arrivals):
         if mask[:arrival, node].any():
             raise AssertionError(f"mask leakage before arrival for node {node_ids[node]}")
-    splits = chronological_splits(values.shape[0], arrivals, lookback, horizon, split_ratios)
+    splits = chronological_splits(
+        values.shape[0], arrivals, lookback, horizon, split_ratios,
+        evaluation_gap_steps=evaluation_gap_steps,
+    )
     if int(arrivals.max()) >= splits["test_start"]:
         raise AssertionError("latest node arrival must be strictly earlier than test_start")
     required_pretest = int(minimum_pretest_valid if minimum_pretest_valid is not None else lookback)

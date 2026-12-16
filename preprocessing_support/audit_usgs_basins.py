@@ -9,9 +9,9 @@ import pandas as pd
 
 from inspect_raw_data import scan_gdb_catalog
 from preprocess_usgs_nhdplus import read_rdb_files
-from usgs_observations import GRID_END, GRID_START, read_upper_ohio, require_station_huc, select_usgs_sites
-from usgs_raw_paths import allegheny_raw_inputs
-from utils import DEFAULT_DATASETS_ROOT, PROJECT_ROOT, assign_arrival_groups, load_config
+from .usgs_observations import GRID_END, GRID_START, read_upper_ohio, require_station_huc, select_usgs_sites
+from .usgs_raw_paths import allegheny_raw_inputs
+from .utils import DEFAULT_DATASETS_ROOT, PROJECT_ROOT, assign_arrival_groups, load_config
 
 
 def audit_basin(

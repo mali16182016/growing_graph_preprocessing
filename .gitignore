@@ -30,9 +30,11 @@ build/
 dist/
 *.egg-info/
 
-# Generated large arrays (rebuild with the preprocessing scripts)
+# Local dataset snapshots and generated reports
 processed/
 processed_rebuild/
+results/data_audit/
+results/tmp/
 
 # Runtime clutter
 *.log

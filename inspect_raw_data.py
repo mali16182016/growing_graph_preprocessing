@@ -17,8 +17,8 @@ from typing import Any, Iterable
 import numpy as np
 import pandas as pd
 
-from usgs_observations import require_station_huc
-from usgs_raw_paths import allegheny_raw_inputs
+from preprocessing_support.usgs_observations import require_station_huc
+from preprocessing_support.usgs_raw_paths import allegheny_raw_inputs
 
 DEFAULT_DATASETS_ROOT = Path(r"E:\Projects_Python\immersed_tunnel\datasets")
 PROJECT_ROOT = Path(__file__).resolve().parent
