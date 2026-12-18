@@ -1,0 +1,28 @@
+{
+  "H": 24,
+  "W": 168,
+  "allowed_splits_exp2": [
+    "A",
+    "B",
+    "C"
+  ],
+  "bounds": [
+    0,
+    7945,
+    11918,
+    15891,
+    19864
+  ],
+  "d_split_embargo": true,
+  "exposure_summary": {
+    "overlap": 3973,
+    "untouched": false
+  },
+  "frequency": "h",
+  "gate_exp2_dev": "PASS_DEV_ONLY",
+  "gate_exp3_blind_d": "FAIL",
+  "policy": "Std only, two distinct finite half hours, duplicated slots rejected",
+  "role": "auxiliary_dev_replay_std_only",
+  "start": "2011-11-23 09:00",
+  "prior": null
+}

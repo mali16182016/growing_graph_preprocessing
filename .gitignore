@@ -1,44 +1,21 @@
-# Python environments
-.venv/
-venv/
-env/
-ENV/
-
-# Python caches and tooling
+/.building-*/
+/processed/
+/datasets/
+/results/
+/.idea/
+/.vscode/
+/.venv/
 __pycache__/
 *.py[cod]
-*$py.class
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-.ipynb_checkpoints/
-
-# IDE/editor metadata
-.idea/
-.vscode/
-*.code-workspace
-
-# Local configuration and secrets
-.env
-.env.*
-!.env.example
-
-# Build/package artifacts
-build/
-dist/
-*.egg-info/
-
-# Local dataset snapshots and generated reports
-processed/
-processed_rebuild/
-results/data_audit/
-results/tmp/
-
-# Runtime clutter
 *.log
-*.tmp
+*.npy
+*.npz
+*.csv
+*.pkl
+*.bin
+*.rdb
+*.parquet
+*.gz
+.env
 Thumbs.db
-.DS_Store
-

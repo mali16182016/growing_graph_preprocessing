@@ -1,0 +1,24 @@
+{
+  "H": 24,
+  "W": 168,
+  "allowed_splits_exp2": [],
+  "bounds": [
+    0,
+    14025,
+    21038,
+    28051,
+    35064
+  ],
+  "d_split_embargo": true,
+  "exposure_summary": {
+    "overlap": 7013,
+    "untouched": false
+  },
+  "frequency": "h",
+  "gate_exp2_dev": "FAIL",
+  "gate_exp3_blind_d": "FAIL",
+  "policy": "first nonzero proxy; zero before activation absent, subsequent zero retained, four finite slots",
+  "role": "stress_test_proxy_only",
+  "start": "2011-01-01 00:15",
+  "prior": null
+}

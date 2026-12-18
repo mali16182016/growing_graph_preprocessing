@@ -1,0 +1,28 @@
+{
+  "H": 30,
+  "W": 365,
+  "allowed_splits_exp2": [
+    "A",
+    "B",
+    "C"
+  ],
+  "bounds": [
+    0,
+    5259,
+    7889,
+    10519,
+    13149
+  ],
+  "d_split_embargo": true,
+  "exposure_summary": {
+    "overlap": 2630,
+    "untouched": false
+  },
+  "frequency": "D",
+  "gate_exp2_dev": "PASS_DEV_ONLY",
+  "gate_exp3_blind_d": "BLOCKED_PENDING_EXPANSION",
+  "policy": "inventory begin before first value excludes earlier identities; no0503 and observations for sensitivity only",
+  "role": "primary_dev_candidate",
+  "start": "1990-01-01",
+  "prior": "NHDPlus directed drainage, station_metadata inventories"
+}

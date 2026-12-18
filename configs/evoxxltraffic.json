@@ -1,0 +1,24 @@
+{
+  "H": 24,
+  "W": 168,
+  "allowed_splits_exp2": [],
+  "bounds": [
+    0,
+    17520,
+    26280,
+    35064,
+    43824
+  ],
+  "d_split_embargo": true,
+  "exposure_summary": {
+    "overlap": 8597,
+    "untouched": false
+  },
+  "frequency": "h",
+  "gate_exp2_dev": "FAIL",
+  "gate_exp3_blind_d": "FAIL",
+  "policy": "PEMS03 12 observed cache slots, annual catalog first hour, no filled full_year",
+  "role": "annual_diagnostic_only",
+  "start": "2021-01-01",
+  "prior": "PEMS03 geographic distance, full_year/catalog.json annual membership"
+}

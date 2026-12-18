@@ -1,0 +1,28 @@
+{
+  "H": 30,
+  "W": 90,
+  "allowed_splits_exp2": [
+    "A",
+    "B",
+    "C"
+  ],
+  "bounds": [
+    0,
+    1086,
+    1629,
+    2172,
+    2715
+  ],
+  "d_split_embargo": true,
+  "exposure_summary": {
+    "overlap": 543,
+    "untouched": false
+  },
+  "frequency": "D",
+  "gate_exp2_dev": "DEV_ENGINEERING_ONLY",
+  "gate_exp3_blind_d": "FAIL",
+  "policy": "first finite aligned daily value; upstream dedup not independently verified",
+  "role": "engineering_replay",
+  "start": "2012-07-26",
+  "prior": "E#S# element/segment, joint/intra/regime in preprocessing_support/hzmb_design_prior.py"
+}
