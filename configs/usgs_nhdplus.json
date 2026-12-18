@@ -24,5 +24,10 @@
   "policy": "inventory begin before first value excludes earlier identities; no0503 and observations for sensitivity only",
   "role": "primary_dev_candidate",
   "start": "1990-01-01",
-  "prior": "NHDPlus directed drainage, station_metadata inventories"
+  "prior": "NHDPlus directed drainage, station_metadata inventories",
+  "prior_kind": "directed_hydrological_network",
+  "prior_parameters": {
+    "snap_m": 2000,
+    "trace_km": 1500
+  }
 }

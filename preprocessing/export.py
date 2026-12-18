@@ -43,7 +43,7 @@ def scale(values, end):
     return dict(mean=float(mean), sd=float(np.sqrt(m2 / mass)))
 
 
-def publish(output, name, config, frame, known):
+def publish(output, name, config, frame, known, source_dir):
     if frame.empty or frame.columns.has_duplicates or frame.index.has_duplicates:
         raise ValueError("Empty grid or duplicate keys")
     frame = frame.sort_index(axis=1)
@@ -53,15 +53,13 @@ def publish(output, name, config, frame, known):
     if np.isinf(values).any():
         raise ValueError("Infinite observation")
     spec = config.copy()
-    description = spec.pop("prior")
+    spec.pop("prior")
     spec["dev_end_idx"] = spec["bounds"][3]
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         folder = Path(temp) / name
         prior = folder / "optional_prior_meta"
         prior.mkdir(parents=True)
-        write(prior / "description.json", dict(description=description, has_physical_prior=bool(description),
-                                               not_used_in_main_v2_selector=True))
         np.save(folder / "values.npy", values)
         np.save(folder / "mask.npy", mask)
         np.save(folder / "timestamps.npy", np.array([t.isoformat() for t in frame.index]))
@@ -69,6 +67,13 @@ def publish(output, name, config, frame, known):
         write(folder / "known_before.json", known)
         write(folder / "scaler_a.json", scale(values, spec["bounds"][1]))
         stats = write_anchors(folder / "anchors_dev.csv", mask, ids, known, spec)
+        from .priors import build_prior
+        result = build_prior(name, source_dir, ids, config)
+        result["description"]["ids_sha256"] = digest(folder / "ids.json")
+        write(prior / "description.json", result["description"])
+        if "edges" in result:
+            np.savez(prior / "edges.npz", **result["edges"])
+            write(prior / "node_prior_attrs.json", result["attrs"])
         write(folder / "dataset_meta.json", dict(spec, T=len(values), N=len(ids),
                                                  split_stats=stats, sha256=manifest(folder)))
         folder.rename(output / name)

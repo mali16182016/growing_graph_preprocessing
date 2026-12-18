@@ -7,10 +7,10 @@ from .pipeline import ROOT
 MANIFEST = ROOT / "configs" / "raw_manifest.json"
 PATTERNS = {
     "london_smart_meters": ("raw/**/*.csv",),
-    "usgs_nhdplus": ("*/station_metadata/*inventory.csv", "*/streamflow/*/*"),
+    "usgs_nhdplus": ("*/station_metadata/*inventory.csv", "*/streamflow/*/*", "*/hydrography/extracted/*.gdb/*"),
     "hzmb": ("aligned_absolute_wide_deduplicated.csv",),
     "uci_electricity": ("**/LD2011_2014.txt",),
-    "evoxxltraffic": ("full_year/catalog.json", "caches/pems03/202[1-5]/data.npz"),
+    "evoxxltraffic": ("full_year/catalog.json", "coordinates/coordinates_PEMS03.csv.gz", "caches/pems03/202[1-5]/data.npz"),
 }
 
 

@@ -1,3 +1,8 @@
 numpy==2.5.4
 pandas==3.0.6
 pytest==9.2.0
+scipy==1.18.1
+geopandas==1.2.1
+pyogrio==0.13.0
+shapely==2.2.0
+pyproj==3.8.0

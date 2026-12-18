@@ -24,5 +24,7 @@
   "policy": "Std only, two distinct finite half hours, duplicated slots rejected",
   "role": "auxiliary_dev_replay_std_only",
   "start": "2011-11-23 09:00",
-  "prior": null
+  "prior": null,
+  "prior_kind": "none",
+  "prior_parameters": {}
 }

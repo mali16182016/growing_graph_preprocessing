@@ -20,5 +20,7 @@
   "policy": "first nonzero proxy; zero before activation absent, subsequent zero retained, four finite slots",
   "role": "stress_test_proxy_only",
   "start": "2011-01-01 00:15",
-  "prior": null
+  "prior": null,
+  "prior_kind": "none",
+  "prior_parameters": {}
 }

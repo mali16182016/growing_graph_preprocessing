@@ -1,4 +1,6 @@
-# 生长图预测数据构建
+# 生长图多步预测基准
+
+当新节点只有少量历史时，旧节点的历史能否改善未来 H 步预测？基准保留到达、缺测和返回过程，用同一时刻的可见信息比较有图与无图预测。实验二已开放白名单 A/B/C，五集 D 与实验三严格封禁。
 
 从原始归档生成五套统一的时序输入。唯一入口为 `build_dataset.py`。仅执行离线预处理，不训练模型。
 
@@ -9,7 +11,7 @@ Python 3.12。在仓库根目录运行，默认读取同级 `../datasets/`，写
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest -q
-python build_dataset.py --dataset all
+python build_dataset.py --dataset all --strict
 python build_dataset.py --verify-only
 ```
 
@@ -35,16 +37,19 @@ python build_dataset.py --check-inputs --strict
 python build_dataset.py --dataset london_smart_meters --check-inputs --strict
 ```
 
-生成命令也可加 `--strict`。严格模式会额外通读所选原始文件一次。`--verify-only` 仅验证已发布产物，不要求原始数据在场，不能与输入检查选项合用。
+生成命令也可加 `--strict`。严格模式会额外通读所选原始文件一次。`--verify-only` 同时核验已发布产物和原始输入摘要，需要原始目录在场，不能与输入检查选项合用。
 
-[原始输入清单](configs/raw_manifest.json) 仅记录数据集内相对路径、字节数和 SHA-256，覆盖 London 168、USGS 45、EvoXXLTraffic 6、HZMB 1、UCI 1 个文件。仅核验读取器使用的文件，忽略未使用的压缩包和说明文档。初始摘要取自实验一文件记录。运行时无需访问历史归档。
+[原始输入清单](configs/raw_manifest.json) 仅记录数据集内相对路径、字节数和 SHA-256，覆盖 London 168、USGS 779（含两套 FileGDB 的 734 个组成文件）、EvoXXLTraffic 7（含坐标）、HZMB 1、UCI 1 个文件。共 956 个文件。FileGDB 按完整数据库校验，其余按读取文件校验，忽略未使用的压缩包和说明文档。运行时无需访问历史归档。
 
 若检查失败，先核实原始数据版本和解压目录。确需更换数据源时，独立复核变更文件、读取范围和协议，重新计算受影响条目的大小与摘要，审阅清单差异后再发布新快照。程序不会自动接受变更或重写清单。
 
 ## 阅读顺序
 
-1. [数据集说明](docs/Dataset_Description.md) 给出各数据源及其限制。对应配置在 configs，读取实现在 preprocessing/readers。
-2. [预处理规则](docs/Preprocessing_Protocol.md) 定义首次身份、分折、标签成熟与尺度。参见 preprocessing/anchors.py 和 export.py。
-3. [消费接口](docs/Data_Contract.md) 对应 processed/protocol.json。实验程序不得导入离线校验器。当前五集 D 均封禁，未签发实验二执行许可。
+本仓库 `docs/` 采用“思路与接口契约优先、去代码路径化”规范，具体脚本入口、目录结构与命令映射统一以本 `README.md` 为唯一维护点。
 
-旧预测程序及其测试依赖旧格式，不能直接读取当前 processed。旧数据已移至同级 research_archive/20261218_preprocessing/legacy_preprocessing/processed。重放旧实验请显式指定该目录。旧测试硬编码原路径，在完成适配前不兼容。
+1. [数据集说明](docs/Dataset_Description.md) 给出各数据源及其限制。对应配置在 configs，读取实现在 preprocessing/readers。
+2. [先验图设计](docs/Prior_Graph_Design.md) 解释结构、流路、距离与无图对照，以及在线诱导子图。
+3. [预处理规则](docs/Preprocessing_Protocol.md) 定义首次身份、分折、标签成熟与尺度。
+4. [消费接口](docs/Data_Contract.md) 给出授权检查、只读截断和图加载。实验进程不得运行离线全档校验。
+
+预测仓旧加载器仍依赖 dataset_summary.json 等旧格式文件，不能直接消费本快照。数据授权不代表该加载器已适配。

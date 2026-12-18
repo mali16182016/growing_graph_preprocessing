@@ -20,6 +20,10 @@
       "bytes": 265672914,
       "sha256": "b2f744acdb0f47b9307bcadbc5ce9b7d93d5d7bfbe09ba1c40fb5df5621d2175"
     },
+    "coordinates/coordinates_PEMS03.csv.gz": {
+      "bytes": 364427,
+      "sha256": "563b8481a6725808f4da2832059e1cbd2be5df7c50963487ce23924d8ba41fde"
+    },
     "full_year/catalog.json": {
       "bytes": 2949455,
       "sha256": "ee86428342fc02e9666bc1a229f96c7525406dd0c4ea16f6cebc4ea506538d2d"
@@ -712,6 +716,1474 @@
     }
   },
   "usgs_nhdplus": {
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000001.TablesByName.atx": {
+      "bytes": 28694,
+      "sha256": "ee25443052fa81896dcfe1fdbd53915d7bc76132991262f6cbab4213bf4b92f3"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000001.freelist": {
+      "bytes": 4440,
+      "sha256": "321b6fa2e4cab349f6662021868904d37c03a0d409cc0e97dea94a7351746032"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000001.gdbindexes": {
+      "bytes": 110,
+      "sha256": "80ba95b873e151074244f7655f9e29ce8967aab1bd57ff4c06a329b723a3d46c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000001.gdbtable": {
+      "bytes": 2401,
+      "sha256": "7519de435cb7e335b4b626882bd17981651c191427bb68b798ca87b843a6962d"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000001.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a020e9daa1ef16fe9d7368239cb5501cdd8906ce1387f64e83d68af18004c7dd"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000002.gdbtable": {
+      "bytes": 2055,
+      "sha256": "9efa50dc62a40e109a546054943ae5ad4b3d41aa81ece0dfa026b7b23cb09da8"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000002.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "f3ac9865dec6ab40e73d91dd1f5c2eef0248e66e359d4abb1d97edba92b5df88"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000003.gdbindexes": {
+      "bytes": 42,
+      "sha256": "de0911d18e2f304380c04ae123ea18057d262d788301f7cc3148298231c7c618"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000003.gdbtable": {
+      "bytes": 1290,
+      "sha256": "d938cc491c219bee809bee2c914b4f4cdcab70d3ae5380c64a64d2a0968bdf93"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000003.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "5eda5cc94f25e4485c0afb1410f980237cf0204574d12d2982acfb5a159bdd85"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.CatItemsByPhysicalName.atx": {
+      "bytes": 40982,
+      "sha256": "8b0d663479d05516a4dcdfc4509f1fef6279562b25a074526830329c663cd8a9"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.CatItemsByType.atx": {
+      "bytes": 12310,
+      "sha256": "955fa9e4880d9c8601405a7240fc07617e9ad8bbbd9e88b3ccd542d16e1b89fa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.FDO_UUID.atx": {
+      "bytes": 12310,
+      "sha256": "ada07044fab5d944de4bd0349f2c5ecacba066f4dd4d0bea462bd76d5c8ad438"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.freelist": {
+      "bytes": 24920,
+      "sha256": "fbb6b23b3974f2b998471193c806d9ef4f839431f182e0216972e9ca28926a97"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.gdbindexes": {
+      "bytes": 310,
+      "sha256": "f29887c93b126a3feb0e20958cd73cc774f76ab79284b9c7286dc12eb05db858"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.gdbtable": {
+      "bytes": 5295026,
+      "sha256": "51204f25d6c4a286c5a86077d1971d1395a8cde59de4711dbe3f0e9f0df7b460"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "144124223ef143aa519764c665efe51c4fa214a2d1fc9b5961b2dc5b74f04202"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000004.spx": {
+      "bytes": 4118,
+      "sha256": "afe3f29b2e248e2cc008296a243bc16747f1a88899b3cdbe7acf2cae59fb2dbd"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000005.CatItemTypesByName.atx": {
+      "bytes": 12310,
+      "sha256": "f31f6cf2e5bb58d3449f6bbf67e174a1679ccdc88e540ff04c83ffa72da8ab5f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000005.CatItemTypesByParentTypeID.atx": {
+      "bytes": 4118,
+      "sha256": "2964400d7e2f150ab43d105582c0f71068cf68a2db3b9605c7750dd0f30da63c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000005.CatItemTypesByUUID.atx": {
+      "bytes": 4118,
+      "sha256": "8935429b31e2e84e5d758939fe1ab21dfca397c2291a9dfa6743fed51ff4401f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000005.gdbindexes": {
+      "bytes": 296,
+      "sha256": "c21e650994b48cc72d174b3caf2ac1bd19e2d7305c8087aaae97e24caecf98a5"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000005.gdbtable": {
+      "bytes": 1803,
+      "sha256": "b2475fe82f1782a4495b70601f253a94b20a253c3fb21382a83ce42a8e4a44c4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000005.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "ff21f6fb5b06d99a194e261c452a1aa244eb54fe737e0ea8a319ee8cb105b801"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.CatRelsByDestinationID.atx": {
+      "bytes": 16406,
+      "sha256": "698addace6c4e46703e7a272f12c7bca55e5e71f670b3048a1b81a03d23acb00"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.CatRelsByOriginID.atx": {
+      "bytes": 16406,
+      "sha256": "cd8f7a607f5eeb02915d62b27f26e8d8e2da09d8c35a1aa9b4b171de37bf4614"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.CatRelsByType.atx": {
+      "bytes": 16406,
+      "sha256": "3e6d8b1d847ea9374811861d981f108b05a26cb9064b6fe99765c9c4dbf1f760"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.FDO_UUID.atx": {
+      "bytes": 16406,
+      "sha256": "f4f3005bf30e8664d65cf546056fe42664dfe6265ea568ef6032ed420c0356bc"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.freelist": {
+      "bytes": 4440,
+      "sha256": "131841ae3ad244b2bab938437c27fbae65abfeb09661bade662994406c199517"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.gdbindexes": {
+      "bytes": 318,
+      "sha256": "1919a00326f198a90dc97545ec448c10b2b90d367020222212f7b00433fe09b5"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.gdbtable": {
+      "bytes": 15440,
+      "sha256": "11aa430944ee9a6f7b784c70f93122f678e86a1417edfff0eee60d1377cc42e2"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000006.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a952994b81e0c154c8aeb3c42381102ce4648ebeb21a1ad24cd27bbabfa5bc6c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.CatRelTypesByBackwardLabel.atx": {
+      "bytes": 4118,
+      "sha256": "5d6c2cf21d24d43dfbc36c477f871e20ed12f67a35ae4c60cbe6b599ae9631b0"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.CatRelTypesByDestItemTypeID.atx": {
+      "bytes": 4118,
+      "sha256": "bc97a30bd85e3b016deb32cbdbe9972ac7c0043b21abc168f1eff099b9a4dc38"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.CatRelTypesByForwardLabel.atx": {
+      "bytes": 4118,
+      "sha256": "c1548b21eadd8a7ead1a46143c90feaf0163783a192d60f4c46c5dbcd4880d7f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.CatRelTypesByName.atx": {
+      "bytes": 4118,
+      "sha256": "7194aefaf6f64971a65970f1e63472eb8d6f765bcc37960710d4c1caee34b252"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx": {
+      "bytes": 4118,
+      "sha256": "a98e40e8f967cbfad528d6eab228d797fd75a2d9ab08680afacc633e2a451d96"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.CatRelTypesByUUID.atx": {
+      "bytes": 4118,
+      "sha256": "cdf38522654261e648907bf3268380944d810948f8d29b8968120c0dc9575ebd"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.gdbindexes": {
+      "bytes": 602,
+      "sha256": "dc98e24d04eddd7f38905d176c1ea43c547a3a2daa0c80091a20d3443c726621"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.gdbtable": {
+      "bytes": 2504,
+      "sha256": "7a43a0f640f908b1a191296092a5325433ea51c27df86df92180868f7d0a7cc4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000007.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "7d12d3d1bcb54b42461ea63ba53293cb2adb29bf2580d7b629efbc891dd8460a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000009.I5PERM_ID.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000009.gdbindexes": {
+      "bytes": 146,
+      "sha256": "ebc2978193dcaf28948ff6587655867a1d52a4c418490cc5ed98eaa574606e64"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000009.gdbtable": {
+      "bytes": 331,
+      "sha256": "d04458372060d41240b9233a08b6b74dbc0c305f3711f8b1fc77867f734754b6"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000009.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000a.G78MetaProcessID.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000a.gdbindexes": {
+      "bytes": 146,
+      "sha256": "512c81eb363a89744f92a14cd03d6ee9e72da904a9ce4cb38a35b231ed95a58f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000a.gdbtable": {
+      "bytes": 129,
+      "sha256": "85faf8782f474c498ff3f29df27b0e1329e9a92ed08b00f1f6a79f02ed2a20ea"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000a.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000b.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000b.gdbtable": {
+      "bytes": 958,
+      "sha256": "47c624749f9936ccd39bb8abbbbc7e23a88849b55bf5820f974559deee0f1e22"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000b.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "ff7ae0f3dae44f45387ae8629b91056a2fb430f4274a83a7b3de8f9133bdc8a1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000e.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000e.gdbtable": {
+      "bytes": 9750,
+      "sha256": "1979ffc1a00be7253f190d3039d1156ccb406687f32ec623b18e8a1fd5128500"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000e.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "fc765854bbdd8d431852cf17fcbd1bd3e752b4b0899634746a5b29ec61a6eada"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000f.G3METAPROCESS_ID.atx": {
+      "bytes": 22831126,
+      "sha256": "dc691b1fbeebe49d121e955afc689a8e1c6869bb55e3543db7c11fc8d446e624"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000f.G83Meta_ProcessI.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000f.gdbindexes": {
+      "bytes": 148,
+      "sha256": "18c5783c7944ddf4e9dd96e869e9a3970d9b24a53e52266d2def6c0f1b010df9"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000f.gdbtable": {
+      "bytes": 6362883,
+      "sha256": "3b314da6700891657d5a75f18d37f5756be8b025886035028aa398b9278a3cff"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000000f.gdbtablx": {
+      "bytes": 885792,
+      "sha256": "33b69a447008252837745342eb488a7d546fec41cec50d3fd4196b35da40bdcd"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000012.G7METAPROCESS_ID.atx": {
+      "bytes": 16406,
+      "sha256": "be8a8c41f3b8ae1492915b625c0ca8cdb0a57f173a9ddc6fadc58fc9edc4c91c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000012.gdbindexes": {
+      "bytes": 148,
+      "sha256": "b3e7ebe6e90d73fa1f2268a1c5960c23d67e289497c8f34512991cdda80bc405"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000012.gdbtable": {
+      "bytes": 516324,
+      "sha256": "04297769580120d9ef305fe6787e8f673db1bfbf167db4d359bce23816c959ba"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000012.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "d098205278a07b0cdfdb1857d9ec9925afb998c1b76bd6ef54528f8891e6aff8"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000013.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000013.gdbtable": {
+      "bytes": 61609,
+      "sha256": "f499ed8820516a3d8aca64d8af6fb2c511123db38dea1f4811bcdd7dc0fbd130"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000013.gdbtablx": {
+      "bytes": 10272,
+      "sha256": "1510fd2057d8a759b1ab014bdb0993647b52a42544c33cf9511eaf79a1c04d30"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000014.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000014.gdbtable": {
+      "bytes": 12637345,
+      "sha256": "349255ab429381d32b81e2b514a50724780dbb51a336b68d421d4f177daf58b9"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000014.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "36f07abf883aa6d0a85679616a37791f8964d4f204ef198d961b063e3bb60311"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000015.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000015.gdbtable": {
+      "bytes": 9830,
+      "sha256": "2ca813f2f3eff2e7194bf114da2cd0e071f8eea1a4d94f59ea17d28929ea45ae"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000015.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "aee9044f38c38793c1c8375e6e09572980d5444974d7ac119016dd141a598590"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000016.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000016.gdbtable": {
+      "bytes": 1750,
+      "sha256": "c723856a79f3e850b9b2c039c9a7732fc53f99cd7a688289a71b5a1d89e34f05"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000016.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "df6334697f8d36115802ea574e3ec8de925e3d8ee3ffa94a7b678ac0d679d76a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000017.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000017.gdbtable": {
+      "bytes": 5584024,
+      "sha256": "a87aa45d235a7fbd858d19ccbb82c79d69a9784eaba4e942a898092b24d2a10a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000017.gdbtablx": {
+      "bytes": 394272,
+      "sha256": "3a7352a68cac5cd003be6c01d0dd2f2b56388ffad0e6eb08bb2e4337c35133f2"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000018.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000018.gdbtable": {
+      "bytes": 14636584,
+      "sha256": "9818e0c14a94959ef856dbb4a2c4fa68a442f2f658e0ef652b24f556ba895f95"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000018.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "04fa7b7d56e749980a188931b776f893d254136a7506ee7b740ebfa3beb1afa2"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000019.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000019.gdbtable": {
+      "bytes": 2426232,
+      "sha256": "10dee8430fddd4bfbf2cb050dc7b43933b7c5e41dd44c79a19456b45d7e70cab"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000019.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "3789ec37c36cedbfa6dc1f83c7c530c0b2ca9eeb339acd47a115709fbf480da7"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001a.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001a.gdbtable": {
+      "bytes": 334,
+      "sha256": "ce859f5999a74662570300df5549a39bc01489714f7004f435ab57fff4fa8629"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001a.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001b.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001b.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "5acbb55736948062f59c9855f41576df3f5bad5be829f9875588c3bcf1030517"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001b.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001c.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001c.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "f6c5fbf381ad1bb00d56d2a0858c7d348339bd9c8c9dad375a5288d23254c8a3"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001c.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001d.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001d.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "e4763e9bbd9c9d1ae5a614299e8649a974c40aba6f883b1e5983d8e596cc3b44"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001d.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001e.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001e.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "346ae4d2ccfc558f7273f65634593dc245233f98dceca8c097b49322e9adf644"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001e.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001f.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001f.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "e198422a6dc32be71dc6ae81121973b93996164787c9c10705f34e49f8db042c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000001f.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000020.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000020.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "20768a0d291b7f347d161b46bb09c2e2e2df82ae363983af0b13e659b892de1f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000020.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000021.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000021.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "4180c995f277a941a555439a9a1862c0b4288cc16ff39a9df3b62a38722da445"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000021.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000022.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000022.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "375e71a3cd8794a8d60f66ffdf60e1b1b0fa390d1275eb56fa17d7ee834c3d45"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000022.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000023.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000023.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "4f0f2309ea5090db4f2003bc284902cbb0b817f9e2e8c70d161655ca7a34de3a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000023.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000024.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000024.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "bdb95179e2b8ec22629022f4ebebc0cb1e943253d032941faf448c711302140c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000024.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000025.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000025.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "38002b5a9051cc542cb89d693d0c3914211db9565c7c801ef2f1782c0c631743"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000025.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000026.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000026.gdbtable": {
+      "bytes": 2426256,
+      "sha256": "df2cad176d2b20e97b552d104d088df2a1263122338fc4e9f1008da3d6c2c75e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000026.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "e9769e89eef68b7c728a591f88ffafa4ff925bb20f9c348c95dc132afa6bb8ef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000027.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000027.gdbtable": {
+      "bytes": 2426226,
+      "sha256": "675a90f321eac14c7bf16a3db620a3550b667cb5e9c86fa4565805afecfde871"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000027.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "68cf9977c55d8db2c462afde1817f4bd56e448b832ed17300f4076c03c76c46a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000028.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000028.gdbtable": {
+      "bytes": 322,
+      "sha256": "865fa86efed00b41edae25e17a9726fa3b928d8a051856c25fd0679ce0116bc3"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000028.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000029.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000029.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "470e425cca8926696d0e7148831392c5e51f22a382fc6e1dbd209f83d94b0ac2"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000029.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002a.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002a.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "fcb47d137386a42ab282ddd89d6ce13d418508bfa63d97a80223f5c5b6e84b2b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002a.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002b.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002b.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "443e85e51e75aad77de472e18b1173800c3c516820cff6a6332ac8ba76074691"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002b.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002c.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002c.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "2a5c30dbbcdd44ba98cec17fada81ec1a1a961e3fce00ddbcbc52d4c87a950d1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002c.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002d.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002d.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "50e00f2a6354051e83badff7790b34059938bb45c1a69ebd0eba2309d9fe82e4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002d.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002e.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002e.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "9c34935f486521dea53a691a9e499032c3fc65d0aa7018f880bd86767c0cf176"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002e.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002f.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002f.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "cdef3a20f05ad9d9d0b302590c11f3a65274f5046a300a5ba227ef732afe7a7a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000002f.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000030.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000030.gdbtable": {
+      "bytes": 2426260,
+      "sha256": "3aa83ac37239d5f83b0fb9ee377d69adf8804fae53672fa9514864ceb46f3691"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000030.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "bc4a28baa5c684d133c2cb5795a274990fe2570bc284c61262bd994e4669652c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000031.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000031.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "05aad833f5d512201a001a5a4a2fd909f31246307c79678695848394d5b37e3e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000031.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000032.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000032.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "e5b92069160966624ca1a181db1239c4b43640055c8074a1e914f8065095a165"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000032.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000033.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000033.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "27e9a8334f0533550505f714f88f7005b64b46476ed8bf37451bd8bfa31f0f74"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000033.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000034.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000034.gdbtable": {
+      "bytes": 2426258,
+      "sha256": "33f212101140d987430c4664db55ddccd07ef5c89b04789e6da442a7baea2906"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000034.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "724ace58b3f340154f7befccd2a30d8ee69509761a022e24d79c83e522ba79b1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000035.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000035.gdbtable": {
+      "bytes": 424,
+      "sha256": "ff49d23b654a3a218f2802ebb05c20ee43a090d3d3006fa4e9706cf1dc187ac8"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000035.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "da12df800de9f3e81b2a83fa6a47fda13dba09f1168a679e5bb9c566f1747336"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000036.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000036.gdbtable": {
+      "bytes": 2488095,
+      "sha256": "0795838e9ad39b8958aea0f85242ce423a8f82d6b026b391241b2dada39c1cb8"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000036.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "74f2953fd607938bfd99f73b073a8a76a5fe9cf2996bf309e12208cd705225c9"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000037.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000037.gdbtable": {
+      "bytes": 275,
+      "sha256": "d0baad89b7c6ca0ab29b3d8fe73aa6744f826beae2d9b1cec4cd865d76054b69"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000037.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "f92dcd3b72ba999f3a42715b4118f2d1f08ea894ea5f2716cc2ba52acbbda1bf"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000038.I1PERM_ID.atx": {
+      "bytes": 5079062,
+      "sha256": "b6b75c0ff79b58cd678746713eb51ddb1c140073f83e8174f85c9d504bc1207c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000038.I1REACHCODE.atx": {
+      "bytes": 1925142,
+      "sha256": "24956c34797b3a8538141d349417991b5d713a40e36378d40d9093bdfa77b458"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000038.gdbindexes": {
+      "bytes": 208,
+      "sha256": "9dc34f22238738aacadc59e21201a0112952989e4c713c74d5f34c6e69a3e1a7"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000038.gdbtable": {
+      "bytes": 2224891,
+      "sha256": "5322ef6ff9cb538ec2da4543b812190aa309d9393916995049d0cd979e274ebc"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000038.gdbtablx": {
+      "bytes": 240672,
+      "sha256": "ec974bdc8f31348db26bc3691a6e7fb255898866d0827d1c81b132e17bf500cf"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000039.I2NEWREACHCODE.atx": {
+      "bytes": 2846742,
+      "sha256": "a1b94af0227dbfe19e45cea9478a6ca1210e537e478eb778629343d716b6df7a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000039.I2OLDREACHCODE.atx": {
+      "bytes": 651286,
+      "sha256": "a17d047b558583ef88fecdfc7be5b8fc07643d78144e4db7e75b7d2e5dfbaa79"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000039.gdbindexes": {
+      "bytes": 214,
+      "sha256": "804b9a1ef7c85f48f3677ac5ba5e28fe8e4954a0689b167808aba49bfb78780d"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000039.gdbtable": {
+      "bytes": 4354863,
+      "sha256": "95a6536ee4ff16f7f60f9335d42f194ef17de564e874c2cf3a16d3186f47468a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000039.gdbtablx": {
+      "bytes": 302112,
+      "sha256": "ae90771e7887bb74873b7735134a44995ecbc4efe6b1eeac9d8fc020c210a860"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003a.G126Meta_Process.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003a.G8METAPROCESS_ID.atx": {
+      "bytes": 16406,
+      "sha256": "7711af5161db92885ace5c6b9d1f0ce87458476c0dc2920ec95fd6608da7da30"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003a.gdbindexes": {
+      "bytes": 148,
+      "sha256": "a51add571cadba596735dd1e35ccddc3aa6b5597610d5d0f08ad7da2ecfcab4f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003a.gdbtable": {
+      "bytes": 31103,
+      "sha256": "24bc80d8f6b7d86fdcb8eb86cd0c4d7c21b17fb21e91ed0d94edb77e42390d68"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003a.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "f5f636f429d0f78db4a456bdd8b61e9147a7bc94d8fbb8e746e4d8359537a414"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003c.I6ABOVE_PERM.atx": {
+      "bytes": 4118,
+      "sha256": "028d26d1b9d1807bb5e5a1bc7aea7507431a3155703835475fbc6827ef7e07bb"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003c.I6BELOW_PERM.atx": {
+      "bytes": 4118,
+      "sha256": "2745621b8ab48aaa460f4862c83822d3b61e65782cdf22bb29db0846f63c35c7"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003c.I6PERM_ID.atx": {
+      "bytes": 4118,
+      "sha256": "1c606aa7420aa290bf7385ee2a144cbaef5745150d4f79018bc4148cc4500559"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003c.gdbindexes": {
+      "bytes": 342,
+      "sha256": "004523a58096769a71ec33d5aebfa4141b453d991385ef3fff0911f50658be0a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003c.gdbtable": {
+      "bytes": 813,
+      "sha256": "ddd860e87b91961ee3d09dc6d4e37e8ed3e24ee1ac1cdb9274fc79790a16ca38"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003c.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "ddab1f35de81b68c93e06c02d4136f750333f1668d7ef26c0927ea78bc2bc5ae"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003d.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003d.gdbtable": {
+      "bytes": 191,
+      "sha256": "c6bd823f596f193821d11be520f8b39e49669ba7e5d104fbe5af8c89b17823e8"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000003d.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "2e821f569ccd62a3002e6f33b6f64ca05e0fe69c2a09cebde38716d28a098c24"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000043.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000043.gdbtable": {
+      "bytes": 18409057,
+      "sha256": "0088f60f26ac5e32acb2c8f82f352ecc49efc42a9f2f6ffd0b52c8f32875824d"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000043.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "ec882dd7ce2b4701352a7ecfa9441214b0cad54060754e01d158e3fd804b8477"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000043.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000044.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000044.gdbtable": {
+      "bytes": 5380838,
+      "sha256": "1ad6b4c270e0b3dd807fbb43d359b4e1119fafba7ff41fc370fc7707d96a6e6f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000044.gdbtablx": {
+      "bytes": 92192,
+      "sha256": "b4e568b1f8c639ece32e9c554218f3393786011a681615ce6d137ba0f4c8a691"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000044.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000045.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000045.gdbtable": {
+      "bytes": 85937380,
+      "sha256": "64a64501d782070539e4ea213c260219a65f108c803de67deecbc8c5f75b0607"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000045.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "209bdf371bb061eae52a501f551d9ee59d6d468372bed646510163756bd39082"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000045.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000046.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000046.gdbtable": {
+      "bytes": 667,
+      "sha256": "b0539566b99087cd8a3bbc55d8e74e55639b69d7192fe011fd98944a2ff7f6d3"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000046.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000046.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000047.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000047.gdbtable": {
+      "bytes": 1971,
+      "sha256": "6faf5227419b69d191a3df24795fe44cf2d7a334b580be29ddfbefe9c71e4529"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000047.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "b0a148bc603528b8ced0d7a5077d5e423ad1b5582e45019bba1ad95e44daf399"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000047.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000048.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000048.gdbtable": {
+      "bytes": 1066202,
+      "sha256": "60b5c0913033151b2725723adf1d15a455b2da0f5b782b415a02eced9d82289e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000048.gdbtablx": {
+      "bytes": 10272,
+      "sha256": "0925a5763038189c3813a104948fe819d45f6514680d3f578233e66710eb56a6"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000048.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000056.G9GNIS_ID.atx": {
+      "bytes": 4118,
+      "sha256": "aba5765e1c17bdfe7898130a2a6376d3470a1f8a9d202f9ed60eefd2d9257a40"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000056.G9PERM_ID.atx": {
+      "bytes": 32790,
+      "sha256": "92b8924b0b6879e451c594b045984d98d03cec459a696349e8f9535d8253337d"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000056.gdbindexes": {
+      "bytes": 250,
+      "sha256": "8f967dfd0006baafbe50cd833977deb959b7060fc63c4235ab065cec9928469f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000056.gdbtable": {
+      "bytes": 2694328,
+      "sha256": "e7447e06983e254c4585d460ea89b4a96e8429aebd161c669029c701bb0a5c83"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000056.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a6a3b346d6b330d5dd63c1ed5a8473341dd2aeb3f7c459133a72a3f0d51f4810"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000056.spx": {
+      "bytes": 4118,
+      "sha256": "68d42113ea9a5b3bf01489afb1ed50bd09402ba8d9b83a2e5a156567950f9f99"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.G13BAREAREA_PERMID.atx": {
+      "bytes": 1720342,
+      "sha256": "8f4db31ec05071cdcf04074522c5a48eba19ec0f28371bc5f51c320cf10a4e65"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.G13GNIS_ID.atx": {
+      "bytes": 610326,
+      "sha256": "f657d84e952d7103e0aa8e64294a19644a457de93a27d9fdcf71998fceb43611"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.G13GNIS_ID_1.atx": {
+      "bytes": 4118,
+      "sha256": "b69299be34cba0bde636b4d1cd0a7a7c2bc7733e54c05a232ba179bead7785de"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.G13REACHCODE.atx": {
+      "bytes": 2285590,
+      "sha256": "f9ca1fd4c00e622bfcf7e17c1d8b863a17dd742e057c8c844be2b47770ac6355"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.G13_PERM_ID.atx": {
+      "bytes": 6197270,
+      "sha256": "0afb77e9b065cffd9afdd631c70e364e047cb44aaaf2ac7ac7a417c42475af7c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.G159Permanent_Id.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.freelist": {
+      "bytes": 401752,
+      "sha256": "d199bd97982dc9b90b4e4e8ade6c144be86bd8f8b52c357445cc6f535d447796"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.gdbindexes": {
+      "bytes": 432,
+      "sha256": "0022811899811ba8f149b712797ac01676c1307cbd3ef0671da2391b2bba27bc"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.gdbtable": {
+      "bytes": 31284691,
+      "sha256": "8b2416329e8a873e737d9c5c9c0c944a547956c5d94f8faa52d39f6e3adb1bf1"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "3cd928c8d67bc366fac52101d826e071f2633717e0649d3dcb1a098fedaf2444"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000058.spx": {
+      "bytes": 1413142,
+      "sha256": "a3243897aa4cd9621d5e3ab755cc48ae9b2a58e608965c459cf9c8a82cf3e773"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000059.G16GNIS_ID.atx": {
+      "bytes": 4118,
+      "sha256": "d5882d36fd2d24630fd916b5f083cfcc55a27a648359e56e86e8efbb24163fb0"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000059.G16PERM_ID.atx": {
+      "bytes": 49174,
+      "sha256": "93192bb082644789fa3d004cedc19c8cfa458a848d440f063b57a020bd5b8a17"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000059.gdbindexes": {
+      "bytes": 254,
+      "sha256": "1677a26ef620b54fc10927c8738adef062587353c99711b40dff8de1c7d06936"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000059.gdbtable": {
+      "bytes": 58988,
+      "sha256": "7a40fef6ff612c285d535a75b0556411f44778a0f658ac5bd56e525adaf10783"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000059.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "6229542e71e244a2b01d271850043fc5058586923503c663116bc91038495c87"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000059.spx": {
+      "bytes": 12310,
+      "sha256": "4fb04b3fc70b7423fd8ee6a14b852037cb83cf8841352d4a4e614928268f415a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005b.G11GNIS_ID.atx": {
+      "bytes": 4118,
+      "sha256": "82af0d10de35939b9dc905ebabf8fcceb5dfb8b92f81dbd4ffec7500711b2bbe"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005b.G11PERM_ID.atx": {
+      "bytes": 16406,
+      "sha256": "c885cd7ac375bd0d0463201e4e7062cc7ef6fd964880f82ed409ea73ccd71c7f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005b.G11REACHCODE.atx": {
+      "bytes": 4118,
+      "sha256": "ce7d3ecd77c04c000b0fb157829255649d6a5574db4e8cf108769f3b1cf459ff"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005b.gdbindexes": {
+      "bytes": 318,
+      "sha256": "e7bad2ac253c03515e9efe0e662ed3b2c2be086baeb172ef0267d3f15ba13493"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005b.gdbtable": {
+      "bytes": 9154,
+      "sha256": "53ad4166a9f5aebc1e1a94f00d04ea2034b351b16f0183e1576e9af2ccc59d68"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005b.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "92b1a1574f4173d4194d2be6d428237a7e4ae1f8cbbf8082bceb00fb78982a56"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005b.spx": {
+      "bytes": 4118,
+      "sha256": "979464cd67ad5f593714419b3c69f0adae155ebcb8ea9e928e558d92d36cba65"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005d.G14GNIS_ID.atx": {
+      "bytes": 12310,
+      "sha256": "0a0b995c8d801f92571b6ee4239a67abfdc0ef2ea967734380e531db193f99aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005d.G14PERM_ID.atx": {
+      "bytes": 2179094,
+      "sha256": "79dab3f141b49c869fbadb32bbe8f4e5a7492443899388b665a21ae2669fbba7"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005d.G14REACHCODE.atx": {
+      "bytes": 708630,
+      "sha256": "e33f9e832ca0e37e1f72ed8ce962473598f2d65d17172358e6d1a3e309ec5a71"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005d.gdbindexes": {
+      "bytes": 318,
+      "sha256": "e55a358f9ec89f1680ce0a2ff5b8ca15af5e90f53e3ad36799d6a21454985af4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005d.gdbtable": {
+      "bytes": 5415431,
+      "sha256": "5a2ececc73f0dd946f7ecffae5da8a25fa6cb29d0bdaa5897218be17ee334720"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005d.gdbtablx": {
+      "bytes": 102432,
+      "sha256": "36f61453f4244d8afa8a377748fb7e0e0e67ac0a31ece0f771e4c2df080a2d6a"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005d.spx": {
+      "bytes": 491542,
+      "sha256": "6be2630eedf54e26f2bcb6729e877dd6bc1ce4a46e4a187a122b9259b3e09451"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005f.G171MetaProcessI.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005f.gdbindexes": {
+      "bytes": 146,
+      "sha256": "ed0fa12516ea0b7ff90c81a55a07f5a66f552106f4e00dca1a0beedd5a69e0c6"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005f.gdbtable": {
+      "bytes": 591,
+      "sha256": "7d4c8e723de300b66c2156f83814269580fdaeb879b49730954ba92ebbeb5aea"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000005f.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000060.G172MetaProcessI.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000060.gdbindexes": {
+      "bytes": 146,
+      "sha256": "b550743f9674256ac6023838ea70309c16231a8686693de75745e5f369def299"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000060.gdbtable": {
+      "bytes": 1152,
+      "sha256": "cb59e971a1737b9858243826da6f819834b52a8cafb96ad35fce204a74911150"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000060.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000062.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000062.gdbtable": {
+      "bytes": 896,
+      "sha256": "9033b5a12f58da5153ea3121e43b3496ed1185ebfac548d7d0313602f11eadc6"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000062.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000062.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000063.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000063.gdbtable": {
+      "bytes": 824,
+      "sha256": "d3396ec3042e2e7a163c6f53c71887203eab6ed74b9bd33846d84fd771bd396e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000063.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000063.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000064.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000064.gdbtable": {
+      "bytes": 1174,
+      "sha256": "d92364860581745770781cf3f083b044e3e6d8db9d9bdca9099f011a0cd84266"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000064.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000064.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000065.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000065.gdbtable": {
+      "bytes": 882,
+      "sha256": "8c97d6c5771b937bf50794eef12c315b49149366ae6e62a8d4e5f64f4b9ef9ea"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000065.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000065.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000066.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000066.gdbtable": {
+      "bytes": 2908487,
+      "sha256": "9b8c6aa57f85e8be90ffdaf5bb323548a39df40f6041efdf43fc57fae8cee78f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000066.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "4715bcd118c256e7759b36bb09ce5f3448fae7c4fac0abfcf3e7689233c80356"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000066.spx": {
+      "bytes": 4118,
+      "sha256": "1033bac559faaf13ba66d1464dee3cb77cf1f0b06729fde241e3bee01e1ec552"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000067.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000067.gdbtable": {
+      "bytes": 5680172,
+      "sha256": "d3ed070890f7a1e4eec1f20f76f11f44baf3a14c5b6989848e5c05d119377dac"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000067.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "58936325890f74f0b01b6ecfd2dcab78ef0cbea910896b1aac7235eecf71553c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000067.spx": {
+      "bytes": 24598,
+      "sha256": "6b232dc9c303f6822fdbe0fd5d23a92e01e5ef69c28f873d1d6ee57571554f24"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000068.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000068.gdbtable": {
+      "bytes": 1068,
+      "sha256": "6073893027a1338af3879ecf8ddd409cec4310c38195ae419f2fb59388b277fb"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000068.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000068.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000069.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000069.gdbtable": {
+      "bytes": 1068,
+      "sha256": "11a1175af7d07860eb4b1d7e9c11679009bc8e1a548d64d99018daa43623eeed"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000069.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000069.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006a.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006a.gdbtable": {
+      "bytes": 1468826,
+      "sha256": "71feb81d71e0edda3c97bd57e433ea7085e6bf24031f8d4fb2e08433445482ac"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006a.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "8219a7d29e470c639b9be46e74d51c90458aa79a67eb2d6d0b083b22dde4d7e7"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006a.spx": {
+      "bytes": 4118,
+      "sha256": "056945e073cbf37807f5e87ecb925b64833fef1dcf984ab808c9abeffc36e9d2"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006b.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006b.gdbtable": {
+      "bytes": 296874,
+      "sha256": "acd9be6ad18d9198333bb62dde2587373bf8f095d51db185266694c5004c8133"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006b.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "57f222db9fe4102050bca8225effa0dcaf7b2a8b471e313744610b0b9d6aa159"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006b.spx": {
+      "bytes": 4118,
+      "sha256": "056945e073cbf37807f5e87ecb925b64833fef1dcf984ab808c9abeffc36e9d2"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006c.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006c.gdbtable": {
+      "bytes": 296878,
+      "sha256": "1ee340e15f62e45242d8ff52548550dba74c7c7ae8cbe233fb4a05286f9db907"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006c.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "75d9875f2df2b26a8264b48dd12f8527d1041a041fe53a03477572a29f2d2c55"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006c.spx": {
+      "bytes": 4118,
+      "sha256": "056945e073cbf37807f5e87ecb925b64833fef1dcf984ab808c9abeffc36e9d2"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006d.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006d.gdbtable": {
+      "bytes": 804154,
+      "sha256": "b0858b94a7a8433f95dc0a1e410103a3696eb91cd7ab89e0ce1eaf4892700270"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006d.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "31d213fab59b88e16d1a62688730565387ad2d8838f78707ae2e9d20af88e7e6"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006d.spx": {
+      "bytes": 4118,
+      "sha256": "16ad18d8029d439063376dc53e4c1c8c48e9272b94b81b0a67df033ef69601fe"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006e.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006e.gdbtable": {
+      "bytes": 1126352,
+      "sha256": "4d1b203115326e4fa88eed18326b3dd706bdc07e6742a623f440947f6b1b13be"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006e.gdbtablx": {
+      "bytes": 10272,
+      "sha256": "fb3ee0f838550ebb03c8fca01cd03f35eff6a9bc2e1c794e603e04787ee673c8"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006e.spx": {
+      "bytes": 28694,
+      "sha256": "d44fc58e80d837b80cf4002e415562faff41f04f4200089174aef57c6f31bc03"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006f.gdbindexes": {
+      "bytes": 74,
+      "sha256": "147295389660d8ed91ae30ad61d77247a06cec75fd9888a24cbaef80a9782e76"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006f.gdbtable": {
+      "bytes": 346,
+      "sha256": "47a5572fc75fa8b8e1867cd3ef7d4765e03a3a1c8559fa33484470c14ab54a51"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a0000006f.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "1cd3203f84a855e3f5f74e1b05707f34e8e2ee696995779c91d778e2253ae8c7"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000070.N_1_Desc_0.atx": {
+      "bytes": 1400854,
+      "sha256": "d77919dd384a91f3bab6bed23d53b9aa761225177a2893e292cfdfe8bcbbf740"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000070.N_1_Desc_1.atx": {
+      "bytes": 933910,
+      "sha256": "92c342423cf1adab4d62c6622c78e6e6e3049b49c084c68fb3db602c6d24fa83"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000070.gdbindexes": {
+      "bytes": 176,
+      "sha256": "d8a85a0ba5113551b1d3a6140f1e82114fd9ac9f6ac56e4b17ab1e1bf453cb1c"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000070.gdbtable": {
+      "bytes": 2545795,
+      "sha256": "79cd7eb18b65e4f254eee169d51cf2fbf98e3854c2d6cd6b7a0b89eb614d5d7f"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000070.gdbtablx": {
+      "bytes": 578592,
+      "sha256": "dce971823d4affe61927d04a691552db00036110bb505b30458fc0afa7f03029"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000071.N_1_JTopo_0.atx": {
+      "bytes": 4118,
+      "sha256": "591aae18ba90dbb29dfa346a18d92b17683f5d2a5626a9d09df1bd20b6f1d9bc"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000071.gdbindexes": {
+      "bytes": 110,
+      "sha256": "3778eb5adca8753bc9f507bcb2a39a74b5ea232fcc46d37d4ff85edaef139a96"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000071.gdbtable": {
+      "bytes": 1852860,
+      "sha256": "34bacfbe74a4c6aa02d2bb28f44f74834be40c68580e7cc99c66de6892aa1b5b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000071.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "c3262dbc825af85886c7c3306a3638ceb95b6ff79a42e5baec1b968ebe50aaa9"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000072.N_1_JTopo2_0.atx": {
+      "bytes": 4118,
+      "sha256": "b1e84da267363e40f470ad09647d01fa3b17fd5f7ae2f64a8df676839e7baef4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000072.gdbindexes": {
+      "bytes": 112,
+      "sha256": "4658603984379d51e18eb694fafb3aa4c20452e01e29eee4c20b9f749f9932ce"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000072.gdbtable": {
+      "bytes": 16508,
+      "sha256": "8565c7baf29dec6f54acdd049b8c2ea61d0c8fdfbf20048de247e40a5ad45117"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000072.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "65b0d680dd2ad7efd30dbd2446e83972b6691610f4025d529f57b3512cedaf2e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000073.N_1_JDesc_0.atx": {
+      "bytes": 4118,
+      "sha256": "77bde691f640e0d65c32d1c3a273308517d7cd4136f79ad053a29b5d868eb904"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000073.gdbindexes": {
+      "bytes": 110,
+      "sha256": "7c4e46e06ca478dd042bfd26b8cfbe037e71d5e99cd9d796b6e30cce1495d077"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000073.gdbtable": {
+      "bytes": 705140,
+      "sha256": "cd59e7a749e9c9fa122300cd40ee46c88d6881026176ea10ac8e52565fed22d4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000073.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "5a9ae4b3a36a7ab2f15405a75f5a3614b507e4c0a6aa49f73ff43d078a1549ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000074.N_1_JStatus_0.atx": {
+      "bytes": 4118,
+      "sha256": "b1e84da267363e40f470ad09647d01fa3b17fd5f7ae2f64a8df676839e7baef4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000074.gdbindexes": {
+      "bytes": 114,
+      "sha256": "3d7a255360bfdbd840c65424a66dc5ddb0e49a44f67c9be4a308d2cf6285e02b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000074.gdbtable": {
+      "bytes": 16508,
+      "sha256": "a335bb2c94f00253ce4d11c58102e1ed86ea7bfd6c281e5c4440844e67d71255"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000074.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "65b0d680dd2ad7efd30dbd2446e83972b6691610f4025d529f57b3512cedaf2e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000075.N_1_ETopo_0.atx": {
+      "bytes": 4118,
+      "sha256": "72e46781cf880e88f17fba6492b697d0a3d072fa839e3fc6ad5bf7c649c1db4b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000075.gdbindexes": {
+      "bytes": 110,
+      "sha256": "362432a1cab9b51f4e3863523ee2a7c346fb12315cc2f56cbd873ef21f13b640"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000075.gdbtable": {
+      "bytes": 246052,
+      "sha256": "d98c7d19723fb6f5b507f918fb0b28ac80a85641478b02e6d1a234a98279213b"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000075.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a7f97e09c3c854a48490f1686ef4bc573133444fbf9f10efa02bd09733db68f5"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000076.N_1_EDesc_0.atx": {
+      "bytes": 4118,
+      "sha256": "77bde691f640e0d65c32d1c3a273308517d7cd4136f79ad053a29b5d868eb904"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000076.gdbindexes": {
+      "bytes": 110,
+      "sha256": "35ab656ffba5c9e62fbd36b3b09e1ae7e3f3ab376467d4631f9df2f56c3281b9"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000076.gdbtable": {
+      "bytes": 705140,
+      "sha256": "760123500f24382c2bb43613684fa5a6c3e9c334e533979c2bbda0b9dfe87f75"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000076.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "5a9ae4b3a36a7ab2f15405a75f5a3614b507e4c0a6aa49f73ff43d078a1549ca"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000077.N_1_EStatus_0.atx": {
+      "bytes": 4118,
+      "sha256": "b1e84da267363e40f470ad09647d01fa3b17fd5f7ae2f64a8df676839e7baef4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000077.gdbindexes": {
+      "bytes": 114,
+      "sha256": "0fa124a2c453765bbb5f9660132ebf5b70b9eeae91b4fcfd6e95ed98bb6d47b5"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000077.gdbtable": {
+      "bytes": 16508,
+      "sha256": "dc4feb87731ce631c3f929faf5d82cc092a731bd285206b22b4db430597fff4e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000077.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "65b0d680dd2ad7efd30dbd2446e83972b6691610f4025d529f57b3512cedaf2e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000078.N_1_FloDir_0.atx": {
+      "bytes": 4118,
+      "sha256": "b1e84da267363e40f470ad09647d01fa3b17fd5f7ae2f64a8df676839e7baef4"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000078.gdbindexes": {
+      "bytes": 112,
+      "sha256": "e08a82014f4813f242cb50586112b5bd7e322a669fb21bc91342072dd8627db6"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000078.gdbtable": {
+      "bytes": 16508,
+      "sha256": "876a9204db07c6690e811d1e85663a7dbde057ef7fc3dbf0c43cf082e94c5224"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000078.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "65b0d680dd2ad7efd30dbd2446e83972b6691610f4025d529f57b3512cedaf2e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000079.freelist": {
+      "bytes": 520536,
+      "sha256": "c6c5997e9cc14aa64742c336eb3df8257799049649efad5ae5ac703a2ec71e16"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000079.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000079.gdbtable": {
+      "bytes": 2297941,
+      "sha256": "52002db0948c31761c5c4c39df47938c6a61e7766efc34e28170d35d073179bd"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000079.gdbtablx": {
+      "bytes": 291872,
+      "sha256": "af9052876d5699508105e3097d546b57e83e6c223320772381f34f0a0bb1bb45"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/a00000079.spx": {
+      "bytes": 696342,
+      "sha256": "2ea9e78e782c9c47d3ffebee746a510c08a03609306b1fbe695e70a6c399891e"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/gdb": {
+      "bytes": 4,
+      "sha256": "2594b6a92ebfb1c3312deb7d01c015fb95e9fbe9bd7bc6b527af07813ec7b910"
+    },
+    "allegheny_0501/hydrography/extracted/NHDPLUS_H_0501_HU4_GDB.gdb/timestamps": {
+      "bytes": 400,
+      "sha256": "94cc22981ce76781072655a79bb926040513876b67091c4696c0bd5e6811fb97"
+    },
     "allegheny_0501/station_metadata/allegheny_0501_daily_discharge_series_inventory.csv": {
       "bytes": 21752,
       "sha256": "63bd1d766a0df7f425314dd1a3a9e856532697592d9f2f7855e600e6a7a62158"
@@ -735,6 +2207,1474 @@
     "allegheny_0501/streamflow/retired/allegheny_0501_retired_pre1990_daily_discharge_batch_02.rdb": {
       "bytes": 3332400,
       "sha256": "60daaad72a31f533fbd569ee72e31391c3989cc696092abb7aa4661aaf4c44d1"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000001.TablesByName.atx": {
+      "bytes": 28694,
+      "sha256": "ee25443052fa81896dcfe1fdbd53915d7bc76132991262f6cbab4213bf4b92f3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000001.freelist": {
+      "bytes": 4440,
+      "sha256": "321b6fa2e4cab349f6662021868904d37c03a0d409cc0e97dea94a7351746032"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000001.gdbindexes": {
+      "bytes": 110,
+      "sha256": "80ba95b873e151074244f7655f9e29ce8967aab1bd57ff4c06a329b723a3d46c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000001.gdbtable": {
+      "bytes": 2401,
+      "sha256": "7519de435cb7e335b4b626882bd17981651c191427bb68b798ca87b843a6962d"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000001.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a020e9daa1ef16fe9d7368239cb5501cdd8906ce1387f64e83d68af18004c7dd"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000002.gdbtable": {
+      "bytes": 2055,
+      "sha256": "9efa50dc62a40e109a546054943ae5ad4b3d41aa81ece0dfa026b7b23cb09da8"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000002.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "f3ac9865dec6ab40e73d91dd1f5c2eef0248e66e359d4abb1d97edba92b5df88"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000003.gdbindexes": {
+      "bytes": 42,
+      "sha256": "de0911d18e2f304380c04ae123ea18057d262d788301f7cc3148298231c7c618"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000003.gdbtable": {
+      "bytes": 1290,
+      "sha256": "d938cc491c219bee809bee2c914b4f4cdcab70d3ae5380c64a64d2a0968bdf93"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000003.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "5eda5cc94f25e4485c0afb1410f980237cf0204574d12d2982acfb5a159bdd85"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.CatItemsByPhysicalName.atx": {
+      "bytes": 40982,
+      "sha256": "8b0d663479d05516a4dcdfc4509f1fef6279562b25a074526830329c663cd8a9"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.CatItemsByType.atx": {
+      "bytes": 12310,
+      "sha256": "955fa9e4880d9c8601405a7240fc07617e9ad8bbbd9e88b3ccd542d16e1b89fa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.FDO_UUID.atx": {
+      "bytes": 12310,
+      "sha256": "ef11aa6c78e723a8f7569fb8972b2886d568afdb330df78a27f1f79b7ed4eb72"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.freelist": {
+      "bytes": 24920,
+      "sha256": "fbb6b23b3974f2b998471193c806d9ef4f839431f182e0216972e9ca28926a97"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.gdbindexes": {
+      "bytes": 310,
+      "sha256": "f29887c93b126a3feb0e20958cd73cc774f76ab79284b9c7286dc12eb05db858"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.gdbtable": {
+      "bytes": 5295027,
+      "sha256": "198e25cb04a064a78ad8fd60d8e5a3b5055783598401291a517af4e09f8cafc5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "144124223ef143aa519764c665efe51c4fa214a2d1fc9b5961b2dc5b74f04202"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000004.spx": {
+      "bytes": 4118,
+      "sha256": "abcbeaa8f4131f01e8f38d14c1707daf95c70b80b319027751d8d5149a799f80"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000005.CatItemTypesByName.atx": {
+      "bytes": 12310,
+      "sha256": "f31f6cf2e5bb58d3449f6bbf67e174a1679ccdc88e540ff04c83ffa72da8ab5f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000005.CatItemTypesByParentTypeID.atx": {
+      "bytes": 4118,
+      "sha256": "2964400d7e2f150ab43d105582c0f71068cf68a2db3b9605c7750dd0f30da63c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000005.CatItemTypesByUUID.atx": {
+      "bytes": 4118,
+      "sha256": "8935429b31e2e84e5d758939fe1ab21dfca397c2291a9dfa6743fed51ff4401f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000005.gdbindexes": {
+      "bytes": 296,
+      "sha256": "c21e650994b48cc72d174b3caf2ac1bd19e2d7305c8087aaae97e24caecf98a5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000005.gdbtable": {
+      "bytes": 1803,
+      "sha256": "b2475fe82f1782a4495b70601f253a94b20a253c3fb21382a83ce42a8e4a44c4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000005.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "ff21f6fb5b06d99a194e261c452a1aa244eb54fe737e0ea8a319ee8cb105b801"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.CatRelsByDestinationID.atx": {
+      "bytes": 16406,
+      "sha256": "a6426478b33fe143b56e9caaea5e5be72ee58110010a25d130cc8e76238482be"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.CatRelsByOriginID.atx": {
+      "bytes": 16406,
+      "sha256": "4a50f4d5a8fa0270fc79e083b4f60f7ab512eebde77128a21cc59b6c2e31d855"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.CatRelsByType.atx": {
+      "bytes": 16406,
+      "sha256": "3e6d8b1d847ea9374811861d981f108b05a26cb9064b6fe99765c9c4dbf1f760"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.FDO_UUID.atx": {
+      "bytes": 16406,
+      "sha256": "777d7f1ed281e92c6964b0b22bd2204558aa9665b15f56f652747b8c28f976f5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.freelist": {
+      "bytes": 4440,
+      "sha256": "131841ae3ad244b2bab938437c27fbae65abfeb09661bade662994406c199517"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.gdbindexes": {
+      "bytes": 318,
+      "sha256": "1919a00326f198a90dc97545ec448c10b2b90d367020222212f7b00433fe09b5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.gdbtable": {
+      "bytes": 15440,
+      "sha256": "39631213de736db7f4192353c6ebcda3f6d16b5e68b4ba370b6b17e60cd3fe70"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000006.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a952994b81e0c154c8aeb3c42381102ce4648ebeb21a1ad24cd27bbabfa5bc6c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.CatRelTypesByBackwardLabel.atx": {
+      "bytes": 4118,
+      "sha256": "5d6c2cf21d24d43dfbc36c477f871e20ed12f67a35ae4c60cbe6b599ae9631b0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.CatRelTypesByDestItemTypeID.atx": {
+      "bytes": 4118,
+      "sha256": "bc97a30bd85e3b016deb32cbdbe9972ac7c0043b21abc168f1eff099b9a4dc38"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.CatRelTypesByForwardLabel.atx": {
+      "bytes": 4118,
+      "sha256": "c1548b21eadd8a7ead1a46143c90feaf0163783a192d60f4c46c5dbcd4880d7f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.CatRelTypesByName.atx": {
+      "bytes": 4118,
+      "sha256": "7194aefaf6f64971a65970f1e63472eb8d6f765bcc37960710d4c1caee34b252"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx": {
+      "bytes": 4118,
+      "sha256": "a98e40e8f967cbfad528d6eab228d797fd75a2d9ab08680afacc633e2a451d96"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.CatRelTypesByUUID.atx": {
+      "bytes": 4118,
+      "sha256": "cdf38522654261e648907bf3268380944d810948f8d29b8968120c0dc9575ebd"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.gdbindexes": {
+      "bytes": 602,
+      "sha256": "dc98e24d04eddd7f38905d176c1ea43c547a3a2daa0c80091a20d3443c726621"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.gdbtable": {
+      "bytes": 2504,
+      "sha256": "7a43a0f640f908b1a191296092a5325433ea51c27df86df92180868f7d0a7cc4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000007.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "7d12d3d1bcb54b42461ea63ba53293cb2adb29bf2580d7b629efbc891dd8460a"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000009.I5PERM_ID.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000009.gdbindexes": {
+      "bytes": 146,
+      "sha256": "ebc2978193dcaf28948ff6587655867a1d52a4c418490cc5ed98eaa574606e64"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000009.gdbtable": {
+      "bytes": 331,
+      "sha256": "d04458372060d41240b9233a08b6b74dbc0c305f3711f8b1fc77867f734754b6"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000009.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000a.G78MetaProcessID.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000a.gdbindexes": {
+      "bytes": 146,
+      "sha256": "512c81eb363a89744f92a14cd03d6ee9e72da904a9ce4cb38a35b231ed95a58f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000a.gdbtable": {
+      "bytes": 129,
+      "sha256": "85faf8782f474c498ff3f29df27b0e1329e9a92ed08b00f1f6a79f02ed2a20ea"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000a.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000b.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000b.gdbtable": {
+      "bytes": 958,
+      "sha256": "47c624749f9936ccd39bb8abbbbc7e23a88849b55bf5820f974559deee0f1e22"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000b.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "ff7ae0f3dae44f45387ae8629b91056a2fb430f4274a83a7b3de8f9133bdc8a1"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000e.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000e.gdbtable": {
+      "bytes": 9750,
+      "sha256": "1979ffc1a00be7253f190d3039d1156ccb406687f32ec623b18e8a1fd5128500"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000e.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "fc765854bbdd8d431852cf17fcbd1bd3e752b4b0899634746a5b29ec61a6eada"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000f.G3METAPROCESS_ID.atx": {
+      "bytes": 26107926,
+      "sha256": "01cacf5661c3543c30d7900e9ff5b790ba020e3584e535f3fb716819d53bb708"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000f.G83Meta_ProcessI.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000f.gdbindexes": {
+      "bytes": 148,
+      "sha256": "18c5783c7944ddf4e9dd96e869e9a3970d9b24a53e52266d2def6c0f1b010df9"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000f.gdbtable": {
+      "bytes": 7637649,
+      "sha256": "f5570a7a24b7e42f70f2ae09c193cce9ea6ae76edcea3e7cbd036d844db7712c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000000f.gdbtablx": {
+      "bytes": 1090592,
+      "sha256": "9b1cc55ac92f1f4c5911c2cfecff1cfae2c922ffa71db49af56e06817253027d"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000012.G7METAPROCESS_ID.atx": {
+      "bytes": 20502,
+      "sha256": "8fb24a187679d1c07f35fd7e568d3adaae05fbd910afae6612b73fbadb5bb022"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000012.gdbindexes": {
+      "bytes": 148,
+      "sha256": "b3e7ebe6e90d73fa1f2268a1c5960c23d67e289497c8f34512991cdda80bc405"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000012.gdbtable": {
+      "bytes": 651142,
+      "sha256": "9a1341840fc3e8a332645202574fa3c5990a75e5e3525d449f3fbf1b330cf203"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000012.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "6450e4aee0cd2cf6db93612f66b056c6d7bbffb99c8437e97348107771cc3060"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000013.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000013.gdbtable": {
+      "bytes": 36265,
+      "sha256": "5591e3336e1a9870687992b4b90c4b44938ad68cb6789db3f8638e6239fb184a"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000013.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "3d920176ab02cca95dd1d84034b9c450f3be2c4f441e9fb5cb20244f5637845e"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000014.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000014.gdbtable": {
+      "bytes": 16299402,
+      "sha256": "82168828bddab4544965cc5b497e713421d5e716c6a5d9039e4c7b96d0cf3ecd"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000014.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "da2d80a897619e5ecec2e9d66827511879eda3b2eeabfce9bc57ea44efbb53e0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000015.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000015.gdbtable": {
+      "bytes": 8955,
+      "sha256": "b3f6ffa3ebdc7ebeb05922dd5f59d5797ad7237a7fc0019c94abe821463ac224"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000015.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "abae623e942fe2a83c4c002b49301d1f8e22c14f9a830600d72959df47dd35aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000016.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000016.gdbtable": {
+      "bytes": 1750,
+      "sha256": "ce3bd04beb7552aae1bdc68aaf1dd5e0414f06e2098be23d83f01d0c13427afa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000016.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "5b52f6a2db36aefb54fec0ddc985b107c1dcd38d7c0a5a038e8eabede0894ff0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000017.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000017.gdbtable": {
+      "bytes": 7169550,
+      "sha256": "5871c00242e452a55c1783a986c31d30c9432a1d43b7da7ea9ed8c37942a44ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000017.gdbtablx": {
+      "bytes": 517152,
+      "sha256": "cc0952aab9d7b89008f5831540e09007c11b95ea7611bc3d137866ee041ca39a"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000018.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000018.gdbtable": {
+      "bytes": 18897712,
+      "sha256": "8b0b31edf2e78b16e9360f30046f655e25b54b778e2265778280100288eef64f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000018.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "3e77484a941596185320bb77cec21fea7d506c2cfe6de38dec7a8dd3b982671d"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000019.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000019.gdbtable": {
+      "bytes": 3142626,
+      "sha256": "d0f3650295e6b6e58feb5c27ad79713874550304151cc39af41b3a587c814782"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000019.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "7e548a7a415e1eb825508e77316ed3beb255ab5f7121bfe4cd8985237010c18c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001a.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001a.gdbtable": {
+      "bytes": 334,
+      "sha256": "ce859f5999a74662570300df5549a39bc01489714f7004f435ab57fff4fa8629"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001a.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001b.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001b.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "c48f84f1230a14e8dfebca11283b5c4ac1ea62de7a1eae399f3587181ba98eb9"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001b.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001c.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001c.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "3a8cfedfd3c7a30ea49c092bf4e8c25e57a3c1ce2f20bc5e6a0324ebdd89c0a4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001c.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001d.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001d.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "21bc52dbbf97b888b4075973cc5f8a55f1a87e2b374b92eb014fcbb8d8f9996e"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001d.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001e.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001e.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "a03a00f616bea6993f1ddfc5affd582f31ec07676c3e2f38634bab9ed03493a4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001e.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001f.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001f.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "28d092135251be2fdb315b93b74dd24185fce4f2674cc5e1f107385c7b34bf0d"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000001f.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000020.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000020.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "f568836223e98cbdaa9a538818871fce552a4860abfbdd997bb40cce945a5cac"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000020.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000021.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000021.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "f0057e226a02287412e6ebe6f95a157ad3a1fa8c89c6c0d4004c181392ea297c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000021.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000022.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000022.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "13f1260cd36229fe097538f7634985aeddc331c70438b2cd5e38892734be1118"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000022.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000023.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000023.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "c2223f4e67b7c92a6dcec0dcafb5f81b3953962c1f41c27375cedcd72b7d93d1"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000023.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000024.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000024.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "7944b076940e895d78b794b9dc7f796438e553635b6e8726a904d4be50a2c18e"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000024.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000025.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000025.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "e8d6e401bb4f6f97dfdb3196fadc673580daec539bbad3a74cdaef08035945ce"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000025.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000026.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000026.gdbtable": {
+      "bytes": 3142650,
+      "sha256": "5cb5498db2d0660cf15a2d46aeb9a1df5b5579d6f659ab27b5e2ed311b73856a"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000026.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "89426a01c444211831533daa4d96d24aaaad1877ec7febfed8a07b06350c6266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000027.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000027.gdbtable": {
+      "bytes": 3142620,
+      "sha256": "448d267bae51ac99c4ce7dbe80f29e93a644a07cbca27aaba2f97419b4e7943b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000027.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "c8b852763cff7e0763e1839e3d0b371ffb19b7022389bca5570fcde1cac14823"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000028.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000028.gdbtable": {
+      "bytes": 322,
+      "sha256": "865fa86efed00b41edae25e17a9726fa3b928d8a051856c25fd0679ce0116bc3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000028.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000029.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000029.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "4d8b48aabcbe78ce7b9fc2c6c3e2c1bb78d83e82e7fab162f7c2585ab510a20a"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000029.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002a.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002a.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "b1c48f0e3ee357d449b2a16b2ae69a67ddfd8f70bddfc2b2039cd5222575a3b7"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002a.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002b.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002b.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "eb7bf282a21af1307f8f2632243c50b49007d9bb492b99c45f03dc9a7c23a2e8"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002b.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002c.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002c.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "c05d314b67b5df9cdee218994697a75a0d31ded7b6d1a1beeddbdeb2d9ee20ec"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002c.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002d.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002d.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "d8495fd8def6dbfef1752baef2691c316c6da4a07f913818ddb88b0e01ddcf45"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002d.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002e.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002e.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "b80620135d6a6b890a819f6918d273b7ae00ccc4476cab03d309f76fe2c90410"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002e.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002f.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002f.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "465e34af9e6da0b5e5dc584fc93b27ce43d6303e417514378477d90019b738b9"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000002f.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000030.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000030.gdbtable": {
+      "bytes": 3142654,
+      "sha256": "69dade31e5b76bac6e7f258797c5e87d1a373b094534b583f60488ffa4176d1f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000030.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "4973f93c498eb35fa85ad80f3e936af8e0713af921fb070e4b9fd65d336c0363"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000031.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000031.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "fc5bc9f4a9ae2fe59cf37cfbfe1a45a6e3fe971309a0c91bc5e0cb068d633db4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000031.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000032.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000032.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "4cbd3006fba8d0b15fa39c374be660990bc3c7cc86aaeb23dc33ac7093b88862"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000032.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000033.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000033.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "c81214a3bb4fdcbfd81ac11fa13511f7e79d080801e0d03aff23ec1137f189e3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000033.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000034.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000034.gdbtable": {
+      "bytes": 3142652,
+      "sha256": "8a4c5e3c6aba3ce4c7da9eaa330863ea977ce8f86ef1ced1781a264ee291b08b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000034.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "ae72722d253279e18927386e607ddaf44f6cd415cd7c0bd905fbcea6c6b702ba"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000035.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000035.gdbtable": {
+      "bytes": 424,
+      "sha256": "b1f6f6066bfcdebaa4005c236a62403d7c440173a70d5a90986c915847de4bc3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000035.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "da12df800de9f3e81b2a83fa6a47fda13dba09f1168a679e5bb9c566f1747336"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000036.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000036.gdbtable": {
+      "bytes": 3220987,
+      "sha256": "c61b1557fe5fc72956cd89a45ea4ce779f16d1fb072801e81c7890774dc836eb"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000036.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "965b2402f3d4899c6f5d0123b1a462142c0a74a69fbf178595573f9f185a0568"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000037.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000037.gdbtable": {
+      "bytes": 275,
+      "sha256": "d0baad89b7c6ca0ab29b3d8fe73aa6744f826beae2d9b1cec4cd865d76054b69"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000037.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "f92dcd3b72ba999f3a42715b4118f2d1f08ea894ea5f2716cc2ba52acbbda1bf"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000038.I1PERM_ID.atx": {
+      "bytes": 7544854,
+      "sha256": "ba74545e17ad456479417a4fa55f2e58c62a0342bfaf9f17149c76723f9a1481"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000038.I1REACHCODE.atx": {
+      "bytes": 2818070,
+      "sha256": "9154519fca997fcee071a0425ead27328c9b572f14a55b25bc8c135a0b38e593"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000038.gdbindexes": {
+      "bytes": 208,
+      "sha256": "9dc34f22238738aacadc59e21201a0112952989e4c713c74d5f34c6e69a3e1a7"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000038.gdbtable": {
+      "bytes": 3228197,
+      "sha256": "16d7fb43547f942debbc5863734fd920a070d4565f9513532e87dd963b6a5f42"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000038.gdbtablx": {
+      "bytes": 358432,
+      "sha256": "5dbeff48179b011ad705ac1b340c2b3e997f22b7a48ed5b88d22b844581324cb"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000039.I2NEWREACHCODE.atx": {
+      "bytes": 4079638,
+      "sha256": "eb3b8f2131ecc190854655ff891b6c2649b334a62fad680d68abdf53b5d410a2"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000039.I2OLDREACHCODE.atx": {
+      "bytes": 929814,
+      "sha256": "0e6b7146f25d9afc84a32e72efc25b02d4abaf6ab80d347b03744f03bbf94c3c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000039.gdbindexes": {
+      "bytes": 214,
+      "sha256": "804b9a1ef7c85f48f3677ac5ba5e28fe8e4954a0689b167808aba49bfb78780d"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000039.gdbtable": {
+      "bytes": 6727444,
+      "sha256": "665a56fba14e54cb630baec011b857db42d372cb5c9b91c7e6f1c0878f511e7c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000039.gdbtablx": {
+      "bytes": 435232,
+      "sha256": "63ca2d0ceda9d621eeeccb847a14de7ac1e2123c8742d49d58cc622851fb5bcf"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003a.G126Meta_Process.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003a.G8METAPROCESS_ID.atx": {
+      "bytes": 28694,
+      "sha256": "8620ad2c5eedf6b4bae02525b0696b26c74be7aac547acd6452ec550fbfe5318"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003a.gdbindexes": {
+      "bytes": 148,
+      "sha256": "a51add571cadba596735dd1e35ccddc3aa6b5597610d5d0f08ad7da2ecfcab4f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003a.gdbtable": {
+      "bytes": 47162,
+      "sha256": "5f4f112a09d7efe04dc5fb79cc6ec20106eda7bc771bd464d95ea57f0ecb1349"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003a.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "b3cdb7ebf7374cae2bc0be4c0d019e61bda71167ac27a99a89a0332427524944"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003c.I6ABOVE_PERM.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003c.I6BELOW_PERM.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003c.I6PERM_ID.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003c.gdbindexes": {
+      "bytes": 342,
+      "sha256": "004523a58096769a71ec33d5aebfa4141b453d991385ef3fff0911f50658be0a"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003c.gdbtable": {
+      "bytes": 246,
+      "sha256": "90b02204646212cf647a5f9546a9a57a9ff269cb56391e021c8d99e211a3de74"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003c.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003d.gdbindexes": {
+      "bytes": 66,
+      "sha256": "f783c7cdca04f92be11d622f5ed3e7be6dc871316a6d7932b7ea4add7540845b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003d.gdbtable": {
+      "bytes": 191,
+      "sha256": "c6bd823f596f193821d11be520f8b39e49669ba7e5d104fbe5af8c89b17823e8"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000003d.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "2e821f569ccd62a3002e6f33b6f64ca05e0fe69c2a09cebde38716d28a098c24"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000043.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000043.gdbtable": {
+      "bytes": 26019421,
+      "sha256": "2a09c8b44e16674c13937c2691424af40cfbf3be3a9281ee2a9204a050b9c952"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000043.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "60f89adc6b50446f69476ad9b53d9adb5f4cc9c45c1dd80c8dec7e6ca9e639e5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000043.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000044.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000044.gdbtable": {
+      "bytes": 11013921,
+      "sha256": "01e3e08877184730ac47ccfe8158206452f15fa29b2a1bcd47a87f8697f21426"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000044.gdbtablx": {
+      "bytes": 158752,
+      "sha256": "0c547e7a973e9926bac4f6cd27dc97b20a1397443420da5edb1cdaeba975703a"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000044.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000045.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000045.gdbtable": {
+      "bytes": 102894858,
+      "sha256": "3dd4c22e9c87c6f0aba57f2c3e4d8948bd5ea66f94ad0179b44cd5666c0df3d0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000045.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "61ff3df5aa00d80cb05f58492c608d086d6c4d3750709f967eac63eb51693ae6"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000045.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000046.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000046.gdbtable": {
+      "bytes": 667,
+      "sha256": "b0539566b99087cd8a3bbc55d8e74e55639b69d7192fe011fd98944a2ff7f6d3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000046.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000046.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000047.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000047.gdbtable": {
+      "bytes": 10491,
+      "sha256": "ca1d07a383c751b27aec334e11db0b619624f3daf680134f8966c95d98c492ce"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000047.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "b89c33b61481a56798bcf20d5e8388c5ab81488dc7be98e4f23726f12253f1b6"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000047.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000048.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000048.gdbtable": {
+      "bytes": 2257327,
+      "sha256": "830bca877c6593e79eba2ead5d376713984cd6ae4aebf1c755e6cd3a6b5cefbe"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000048.gdbtablx": {
+      "bytes": 10272,
+      "sha256": "e98afc05d499946709264fe7e171128fc013b14def3c64f00347ab34579ed9a4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000048.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000056.G9GNIS_ID.atx": {
+      "bytes": 4118,
+      "sha256": "8671979b0c0e8c4a2239362d1085118b6ebaea465eedf1f481c19a772b195124"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000056.G9PERM_ID.atx": {
+      "bytes": 36886,
+      "sha256": "7a8b796fb1a7d60deb5701fd823dea8a88ca65c36ed313f8a173a504dbf82bb5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000056.gdbindexes": {
+      "bytes": 250,
+      "sha256": "8f967dfd0006baafbe50cd833977deb959b7060fc63c4235ab065cec9928469f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000056.gdbtable": {
+      "bytes": 4748068,
+      "sha256": "b186c046ac3b6b079e8171297c6032dbbb66335f26531fcb43b965b0b0fa5146"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000056.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "f1c5fa904206556e903023d256a98aea3578f472c227563258c3f7b080222fda"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000056.spx": {
+      "bytes": 4118,
+      "sha256": "e3b4eff34e197ff228fab9085470cf38cc4339929426f153b7d8e26f9488eaf7"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.G13BAREAREA_PERMID.atx": {
+      "bytes": 2064406,
+      "sha256": "444a84ea1fb449fa97473cde1aeb2cd4fa7b5eb160ed6e084c5782aa4e85fbce"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.G13GNIS_ID.atx": {
+      "bytes": 827414,
+      "sha256": "34b513a668a8f3a307bf8f7ea8bce8211d500afbe9e34ede2c9a3c80ebf4c8d3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.G13GNIS_ID_1.atx": {
+      "bytes": 4118,
+      "sha256": "b69299be34cba0bde636b4d1cd0a7a7c2bc7733e54c05a232ba179bead7785de"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.G13REACHCODE.atx": {
+      "bytes": 2973718,
+      "sha256": "87a2731e92cf302c17676e81616effdbdc25c9c7e30b344995ac249904d07721"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.G13_PERM_ID.atx": {
+      "bytes": 7946262,
+      "sha256": "935f729fd07f30096740024cd2198b03a8b555a55da3c6003854ac932c3e808f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.G159Permanent_Id.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.freelist": {
+      "bytes": 475480,
+      "sha256": "02d08dc4561835c1f41769f703721a9d52c154afd09bfa9fa0459b38caf5be52"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.gdbindexes": {
+      "bytes": 432,
+      "sha256": "0022811899811ba8f149b712797ac01676c1307cbd3ef0671da2391b2bba27bc"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.gdbtable": {
+      "bytes": 43916881,
+      "sha256": "f00a95cecd4853791f92deebe0e55033ae66e355c5d0f1a617d3e1f559fe8cd4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.gdbtablx": {
+      "bytes": 378912,
+      "sha256": "077b47b3d9c9a986d3acfdb9ece92a6d6e5773621f56c4180cd66433f101dc4d"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000058.spx": {
+      "bytes": 1818646,
+      "sha256": "7cced753aeef798cd65b7524acbc6ee9805470fd60b7244c27e614d8b2470916"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000059.G16GNIS_ID.atx": {
+      "bytes": 4118,
+      "sha256": "48a33d18ce3652501e367cc84834bb9313c0156f0175d2dc985fd37c49a5305f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000059.G16PERM_ID.atx": {
+      "bytes": 114710,
+      "sha256": "4d337cc70a4b414a9f5122fbf0bd3933d4244284e44cdac91339fdb2f3f87b1d"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000059.gdbindexes": {
+      "bytes": 254,
+      "sha256": "1677a26ef620b54fc10927c8738adef062587353c99711b40dff8de1c7d06936"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000059.gdbtable": {
+      "bytes": 161226,
+      "sha256": "f8b952a6f7c33165bf2af8b40f378f5f0358cad1b63d486b6adeb8226c87ea32"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000059.gdbtablx": {
+      "bytes": 10272,
+      "sha256": "ed8fd92ea40bb139fe7e55f47a69e780700b25133fe3f33fc67b767239956a51"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000059.spx": {
+      "bytes": 28694,
+      "sha256": "f7bbfd5dd36d0b876142b1f898662abf3de938ac6585de7accff7ddfb4cdeb96"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005b.G11GNIS_ID.atx": {
+      "bytes": 4118,
+      "sha256": "65540a2d2fcf5ce52d348ad204004a398ceb4c962715fe12c55ccb30c4f3ab23"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005b.G11PERM_ID.atx": {
+      "bytes": 24598,
+      "sha256": "f2f9bbdf1636b53f722d6e7c3dfd87eaebdbed47924d1da1925abc85dc5b9607"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005b.G11REACHCODE.atx": {
+      "bytes": 4118,
+      "sha256": "ce7d3ecd77c04c000b0fb157829255649d6a5574db4e8cf108769f3b1cf459ff"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005b.gdbindexes": {
+      "bytes": 318,
+      "sha256": "e7bad2ac253c03515e9efe0e662ed3b2c2be086baeb172ef0267d3f15ba13493"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005b.gdbtable": {
+      "bytes": 12122,
+      "sha256": "7e7fd4d4e1ee9e19549080bd59243f58312dd89017a1334d93555a9d3789e8f0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005b.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a534917a50286c6c491da05baf75fa6c58a718edfda12ff5058e83686e1ff23c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005b.spx": {
+      "bytes": 4118,
+      "sha256": "c8ebc4227041f225b8fe075a4daf8f8a58d95240a95c8d09f0f8148aa062d140"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005d.G14GNIS_ID.atx": {
+      "bytes": 16406,
+      "sha256": "9dcce11a07937a8650bce17bc6edcfada58417eb3949a6fd8bcac89f8c0bd378"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005d.G14PERM_ID.atx": {
+      "bytes": 3743766,
+      "sha256": "c0c823eacebeaa745645b25b3b4f17601f50a624a076a5857b2ed504b9d6a78f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005d.G14REACHCODE.atx": {
+      "bytes": 1191958,
+      "sha256": "1730212072c7561642dae0b985881a6eaa09c9ba50a548b6584de5d00be295d1"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005d.gdbindexes": {
+      "bytes": 318,
+      "sha256": "e55a358f9ec89f1680ce0a2ff5b8ca15af5e90f53e3ad36799d6a21454985af4"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005d.gdbtable": {
+      "bytes": 10646185,
+      "sha256": "3c8f9096bfcf7e261566aa615fbdec3f78943f9f339aa628c3823cf20c3a1731"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005d.gdbtablx": {
+      "bytes": 179232,
+      "sha256": "d66407938a0f080b0f2406477c099a11f3a41f02c6efe24944f9ec10b5769141"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005d.spx": {
+      "bytes": 851990,
+      "sha256": "046ffa17ea0ce1cec114936e2d8afbfd795c42b6d00d8d156c723f97469f048f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005f.G171MetaProcessI.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005f.gdbindexes": {
+      "bytes": 146,
+      "sha256": "ed0fa12516ea0b7ff90c81a55a07f5a66f552106f4e00dca1a0beedd5a69e0c6"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005f.gdbtable": {
+      "bytes": 591,
+      "sha256": "7d4c8e723de300b66c2156f83814269580fdaeb879b49730954ba92ebbeb5aea"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000005f.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000060.G172MetaProcessI.atx": {
+      "bytes": 4118,
+      "sha256": "2e829ed8ec23bbe5520273fffe07c4aaade709e725398a63d8399d75a41e4a78"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000060.gdbindexes": {
+      "bytes": 146,
+      "sha256": "b550743f9674256ac6023838ea70309c16231a8686693de75745e5f369def299"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000060.gdbtable": {
+      "bytes": 1152,
+      "sha256": "cb59e971a1737b9858243826da6f819834b52a8cafb96ad35fce204a74911150"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000060.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000062.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000062.gdbtable": {
+      "bytes": 896,
+      "sha256": "9033b5a12f58da5153ea3121e43b3496ed1185ebfac548d7d0313602f11eadc6"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000062.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000062.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000063.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000063.gdbtable": {
+      "bytes": 824,
+      "sha256": "d3396ec3042e2e7a163c6f53c71887203eab6ed74b9bd33846d84fd771bd396e"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000063.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000063.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000064.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000064.gdbtable": {
+      "bytes": 1174,
+      "sha256": "d92364860581745770781cf3f083b044e3e6d8db9d9bdca9099f011a0cd84266"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000064.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000064.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000065.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000065.gdbtable": {
+      "bytes": 882,
+      "sha256": "8c97d6c5771b937bf50794eef12c315b49149366ae6e62a8d4e5f64f4b9ef9ea"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000065.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000065.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000066.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000066.gdbtable": {
+      "bytes": 5820359,
+      "sha256": "9c6a4ea24695953a12dfa42b7dd16981b2dc43b873eb6b35738632f06cc7b17e"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000066.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "3d5368a7bf84fdd436b942df09473037c771708bbdab12d154514e0a0ccdb2e2"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000066.spx": {
+      "bytes": 4118,
+      "sha256": "b9d0d163be1cee38ef114ca908bfcc713d1bfc89f9d9d47ddd495751c7162d63"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000067.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000067.gdbtable": {
+      "bytes": 12126932,
+      "sha256": "02abe307bd91446ff26c28bbb3870322135dfe96a4b44d8714586bf3d89f5d16"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000067.gdbtablx": {
+      "bytes": 10272,
+      "sha256": "63504a26279da0f3a093273e16251fa453b9520c5ce4b8ee3a9127e22d28afda"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000067.spx": {
+      "bytes": 32790,
+      "sha256": "4228ace2df4be153cc6fdf50366871c6c6d1bcf72482d8a144f288d69e75df67"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000068.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000068.gdbtable": {
+      "bytes": 1068,
+      "sha256": "6073893027a1338af3879ecf8ddd409cec4310c38195ae419f2fb59388b277fb"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000068.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000068.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000069.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000069.gdbtable": {
+      "bytes": 1068,
+      "sha256": "11a1175af7d07860eb4b1d7e9c11679009bc8e1a548d64d99018daa43623eeed"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000069.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000069.spx": {
+      "bytes": 4118,
+      "sha256": "027866f78134de031571290fab2599ab7879bd7df84030ee324b233b891058aa"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006a.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006a.gdbtable": {
+      "bytes": 1468826,
+      "sha256": "71feb81d71e0edda3c97bd57e433ea7085e6bf24031f8d4fb2e08433445482ac"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006a.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "8219a7d29e470c639b9be46e74d51c90458aa79a67eb2d6d0b083b22dde4d7e7"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006a.spx": {
+      "bytes": 4118,
+      "sha256": "056945e073cbf37807f5e87ecb925b64833fef1dcf984ab808c9abeffc36e9d2"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006b.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006b.gdbtable": {
+      "bytes": 705852,
+      "sha256": "ddcbb95f517e15c76d3074dc6da65fd5e23a03dcb3da10e788722750ebd24d05"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006b.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "ac376e14861007dafb38762aec11a2bd5303962e227560f2ee462eb2f00cb83b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006b.spx": {
+      "bytes": 4118,
+      "sha256": "056945e073cbf37807f5e87ecb925b64833fef1dcf984ab808c9abeffc36e9d2"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006c.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006c.gdbtable": {
+      "bytes": 774390,
+      "sha256": "f12d244fcff2aba0d5eab04a30a101ff648916de8aecdb6dda8a185ef9d74bf1"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006c.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "c32dbee3fba522db1f6087fa1e87a715d064363580062b4649fa5b98a5c6fdd9"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006c.spx": {
+      "bytes": 4118,
+      "sha256": "ee582739b29e7a0a4e144cec45222b67b94a53e5082f3d8a5137b0585619317f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006d.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006d.gdbtable": {
+      "bytes": 1375632,
+      "sha256": "d4751f7f308780951506cdc221d5c9392986bfd60366842bd930654488092f4e"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006d.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "51e8e298667b6637d5b8e9354a1f1131a2b6bda38ee90bc9a242c85a878e3204"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006d.spx": {
+      "bytes": 4118,
+      "sha256": "c39c95b202b252228254503b86002a62d358b58fcb7607386042a6d137ae2884"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006e.gdbindexes": {
+      "bytes": 116,
+      "sha256": "760bd4864717c60d5e7c0c6461a622062680e6f79f51250f49456aa609b43774"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006e.gdbtable": {
+      "bytes": 2333075,
+      "sha256": "495ec59c9fecfdcc955c4744ada08fd7f68281a4ef9ffc74f2b67ab83e65ac5c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006e.gdbtablx": {
+      "bytes": 10272,
+      "sha256": "0e9dbfdc9efcc29546fef5f5d74327e2cb7858765bda6eefc62a6acd777950eb"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006e.spx": {
+      "bytes": 36886,
+      "sha256": "ef825da5b3dfbec89a9ba515db7a7727cbb39c48193e44e8d75aab96028fbf86"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006f.gdbindexes": {
+      "bytes": 74,
+      "sha256": "147295389660d8ed91ae30ad61d77247a06cec75fd9888a24cbaef80a9782e76"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006f.gdbtable": {
+      "bytes": 346,
+      "sha256": "33e1debd49921ef776ad25fea22bf52a0b03c4e90f0fb0f8cb414d507880deb0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a0000006f.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "1cd3203f84a855e3f5f74e1b05707f34e8e2ee696995779c91d778e2253ae8c7"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000070.N_1_Desc_0.atx": {
+      "bytes": 1818646,
+      "sha256": "cea8beeb72bfd2df0528fd3fbe9222145d928988ee02fc213875dbbd1c351483"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000070.N_1_Desc_1.atx": {
+      "bytes": 1208342,
+      "sha256": "d45b91f17312618157e785273b3028b3f858aefe6efef2d27c713a0a6fe40cb1"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000070.gdbindexes": {
+      "bytes": 176,
+      "sha256": "d8a85a0ba5113551b1d3a6140f1e82114fd9ac9f6ac56e4b17ab1e1bf453cb1c"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000070.gdbtable": {
+      "bytes": 3296831,
+      "sha256": "b4e986cb187c7c1bc6f3153cd186cad8fa0487f7b01f08022d9a4a0cf16d3928"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000070.gdbtablx": {
+      "bytes": 752672,
+      "sha256": "c1bc24b33d694a7ce41e22369a8b19d951b50b32a0d5a65bb734eb331ad88839"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000071.N_1_JTopo_0.atx": {
+      "bytes": 4118,
+      "sha256": "50f9efc208c7540ae2178380bf7560e3b50e2b4814f6f247c7370248fa3e1aa3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000071.gdbindexes": {
+      "bytes": 110,
+      "sha256": "3778eb5adca8753bc9f507bcb2a39a74b5ea232fcc46d37d4ff85edaef139a96"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000071.gdbtable": {
+      "bytes": 2393928,
+      "sha256": "5963d64b90a85fef2529df9daab8b4b1406d8ca85f142e903613032d68ba23a3"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000071.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "911f3e462401825bdc3ec2e533ea2ed34b04d8c7c63a9b07dd7eaa11fb53f9b9"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000072.N_1_JTopo2_0.atx": {
+      "bytes": 4118,
+      "sha256": "0a4180bd20fb59d6efad8273f43d9bb4d69b5615a989c5521202dfc25758fee6"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000072.gdbindexes": {
+      "bytes": 112,
+      "sha256": "4658603984379d51e18eb694fafb3aa4c20452e01e29eee4c20b9f749f9932ce"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000072.gdbtable": {
+      "bytes": 112,
+      "sha256": "eb9d6b70958dec887c9fab759eb177b77a95ff25e48264f3eaad433447db37f0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000072.gdbtablx": {
+      "bytes": 32,
+      "sha256": "4e0a9f371d483e96ff8d083ada7aa0d5a23c1da5472b6509a44b9514ba1ed2ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000073.N_1_JDesc_0.atx": {
+      "bytes": 4118,
+      "sha256": "bc13a750208dbfdb79dd8b3bfde0878e9ee6360274b005a7c2c74c5042dffa9f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000073.gdbindexes": {
+      "bytes": 110,
+      "sha256": "7c4e46e06ca478dd042bfd26b8cfbe037e71d5e99cd9d796b6e30cce1495d077"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000073.gdbtable": {
+      "bytes": 901892,
+      "sha256": "c5711fa7a8089606faa7ba3f639ba827100a555b157a774b9a1bbbfaa8f1d43f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000073.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "8ac92ec84662d54569de55a7f4d2908677c410300ae9aadae8d0307886c295a0"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000074.N_1_JStatus_0.atx": {
+      "bytes": 4118,
+      "sha256": "cd3a97bb93d5720951ce0ef606fded09c1daa272683ade0ddbdcdf720a6eb480"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000074.gdbindexes": {
+      "bytes": 114,
+      "sha256": "3d7a255360bfdbd840c65424a66dc5ddb0e49a44f67c9be4a308d2cf6285e02b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000074.gdbtable": {
+      "bytes": 32904,
+      "sha256": "ab150bea4f77fc2723070393465c84bda2ab437b0fd1ec461284f75d2d640ccf"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000074.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a899ad32a13f1a5355ca40b84ef88d4250aa289e8dda38267e354b76fa2a9b4b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000075.N_1_ETopo_0.atx": {
+      "bytes": 4118,
+      "sha256": "11fe665a45e26060cc569fec3a60179e1f626b7044387e8aa272093c6b470f5b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000075.gdbindexes": {
+      "bytes": 110,
+      "sha256": "362432a1cab9b51f4e3863523ee2a7c346fb12315cc2f56cbd873ef21f13b640"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000075.gdbtable": {
+      "bytes": 311636,
+      "sha256": "0f02eae01bfa06de9e851fa9939d0d7a724c87674635a04e0d9d7feb4adb4785"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000075.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "5e4e55198131d621cb5b711d9e8aa1625bfac4bee02a7988813fc2c52c0af24f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000076.N_1_EDesc_0.atx": {
+      "bytes": 4118,
+      "sha256": "558efc775140361f3047dd8fa4d4a76780e351b8bdb6d43c7ecdf6f0ab3b7b7b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000076.gdbindexes": {
+      "bytes": 110,
+      "sha256": "35ab656ffba5c9e62fbd36b3b09e1ae7e3f3ab376467d4631f9df2f56c3281b9"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000076.gdbtable": {
+      "bytes": 918288,
+      "sha256": "d96104d151a1c8aabdafc1b9ea1dd56e99d138064fee9848090bbb628052caaf"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000076.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "95dd92006252151ccf59686fb0934e9fb293167556fa539758da0983f3221bc5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000077.N_1_EStatus_0.atx": {
+      "bytes": 4118,
+      "sha256": "cd3a97bb93d5720951ce0ef606fded09c1daa272683ade0ddbdcdf720a6eb480"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000077.gdbindexes": {
+      "bytes": 114,
+      "sha256": "0fa124a2c453765bbb5f9660132ebf5b70b9eeae91b4fcfd6e95ed98bb6d47b5"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000077.gdbtable": {
+      "bytes": 32904,
+      "sha256": "8c7433226a1ed012c4a19faf6872bbc6d598bb82b790be16849df9042df9c68f"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000077.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a899ad32a13f1a5355ca40b84ef88d4250aa289e8dda38267e354b76fa2a9b4b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000078.N_1_FloDir_0.atx": {
+      "bytes": 4118,
+      "sha256": "cd3a97bb93d5720951ce0ef606fded09c1daa272683ade0ddbdcdf720a6eb480"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000078.gdbindexes": {
+      "bytes": 112,
+      "sha256": "e08a82014f4813f242cb50586112b5bd7e322a669fb21bc91342072dd8627db6"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000078.gdbtable": {
+      "bytes": 32904,
+      "sha256": "0ec761357461c5165d38755066b7bd079647f9a90ed30af6bf19a7b017204315"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000078.gdbtablx": {
+      "bytes": 5152,
+      "sha256": "a899ad32a13f1a5355ca40b84ef88d4250aa289e8dda38267e354b76fa2a9b4b"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000079.freelist": {
+      "bytes": 676184,
+      "sha256": "4c1d50ed9219b7625afd3d43659c22dacb1d5aa291859e2bf4f6db8b514702da"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000079.gdbindexes": {
+      "bytes": 116,
+      "sha256": "c12bbe6b47cd58d64a4d9b93ce7a015938308b01a7483f5b8680064ca552eeef"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000079.gdbtable": {
+      "bytes": 2990341,
+      "sha256": "d558e26b18b724da49c5813031135385ce2dd4af5765ce294cae6e239160e6ca"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000079.gdbtablx": {
+      "bytes": 373792,
+      "sha256": "0daa9b886456f2f3442fc0445bd7c258cb2161b4af515ddf57d8dd2bbbe46260"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/a00000079.spx": {
+      "bytes": 905238,
+      "sha256": "638cd7a580f664e8b545ab8c539314269cd492e4e14b0f214e5f2ac6f279bf50"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/gdb": {
+      "bytes": 4,
+      "sha256": "2594b6a92ebfb1c3312deb7d01c015fb95e9fbe9bd7bc6b527af07813ec7b910"
+    },
+    "upper_ohio_0503/hydrography/extracted/NHDPLUS_H_0503_HU4_GDB.gdb/timestamps": {
+      "bytes": 400,
+      "sha256": "94cc22981ce76781072655a79bb926040513876b67091c4696c0bd5e6811fb97"
     },
     "upper_ohio_0503/station_metadata/upper_ohio_0503_daily_discharge_series_inventory.csv": {
       "bytes": 29039,

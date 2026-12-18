@@ -20,5 +20,9 @@
   "policy": "PEMS03 12 observed cache slots, annual catalog first hour, no filled full_year",
   "role": "annual_diagnostic_only",
   "start": "2021-01-01",
-  "prior": "PEMS03 geographic distance, full_year/catalog.json annual membership"
+  "prior": "PEMS03 geographic distance, full_year/catalog.json annual membership",
+  "prior_kind": "geographic_distance",
+  "prior_parameters": {
+    "threshold": 0.1
+  }
 }

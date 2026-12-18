@@ -16,6 +16,7 @@ def run(source, output, names, verify_only=False, *, strict=False):
         raise ValueError("Input and output trees must be disjoint")
     if verify_only:
         verify(output, names)
+        check_inputs(source, names, True)
         return
     if output.exists():
         raise FileExistsError(f"Use --verify-only or choose a fresh --output: {output}")
@@ -35,7 +36,7 @@ def main():
     parser.add_argument("--source", type=Path, default=ROOT.parent / "datasets")
     parser.add_argument("--output", type=Path, default=ROOT / "processed")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--verify-only", action="store_true", help="Verify published files only")
+    mode.add_argument("--verify-only", action="store_true", help="Verify snapshot and raw hashes")
     mode.add_argument("--check-inputs", action="store_true", help="Check raw inputs without building")
     parser.add_argument("--strict", action="store_true", help="Also hash raw inputs before building or checking")
     args = parser.parse_args()

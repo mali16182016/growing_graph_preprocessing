@@ -24,5 +24,11 @@
   "policy": "first finite aligned daily value; upstream dedup not independently verified",
   "role": "engineering_replay",
   "start": "2012-07-26",
-  "prior": "E#S# element/segment, joint/intra/regime in preprocessing_support/hzmb_design_prior.py"
+  "prior": "Joint, intra-element and foundation regime",
+  "prior_kind": "multi_channel_structural",
+  "prior_parameters": {
+    "segment_m": 22.5,
+    "joint_m": 1,
+    "degree": 4
+  }
 }

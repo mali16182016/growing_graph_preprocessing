@@ -25,4 +25,4 @@ def build(name, source, output):
     frame, known = READERS[name](source / name, dates)
     if not frame.index.equals(dates):
         raise ValueError("Grid does not match the configured timeline")
-    publish(output, name, config, frame, known)
+    publish(output, name, config, frame, known, source / name)
