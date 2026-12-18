@@ -22,6 +22,25 @@ python build_dataset.py --dataset usgs_nhdplus --output ../usgs_snapshot --verif
 
 输入需要已解压。运行期间先写临时目录，全部指定数据集成功才发布。目标已存在即停止，不合并或覆盖。验证检查配置、文件集合与 SHA-256。默认输出及大体积本地文件不提交。自定义路径请选在工作树之外。
 
+## 原始输入检查
+
+每次新建快照前，程序自动检查所选数据集的相对路径集合、数量和文件字节数。缺失、改名、新增匹配文件或大小变化时，程序在创建输出目录前停止。普通检查不读取观测内容，不能识别同大小替换。
+
+```bash
+# 单独检查，不生成快照
+python build_dataset.py --check-inputs
+# 首次部署、原始数据变更或论文复现时，逐文件核对 SHA-256
+python build_dataset.py --check-inputs --strict
+# 只核验一个数据集
+python build_dataset.py --dataset london_smart_meters --check-inputs --strict
+```
+
+生成命令也可加 `--strict`。严格模式会额外通读所选原始文件一次。`--verify-only` 仅验证已发布产物，不要求原始数据在场，不能与输入检查选项合用。
+
+[原始输入清单](configs/raw_manifest.json) 仅记录数据集内相对路径、字节数和 SHA-256，覆盖 London 168、USGS 45、EvoXXLTraffic 6、HZMB 1、UCI 1 个文件。仅核验读取器使用的文件，忽略未使用的压缩包和说明文档。初始摘要取自实验一文件记录。运行时无需访问历史归档。
+
+若检查失败，先核实原始数据版本和解压目录。确需更换数据源时，独立复核变更文件、读取范围和协议，重新计算受影响条目的大小与摘要，审阅清单差异后再发布新快照。程序不会自动接受变更或重写清单。
+
 ## 阅读顺序
 
 1. [数据集说明](docs/Dataset_Description.md) 给出各数据源及其限制。对应配置在 configs，读取实现在 preprocessing/readers。

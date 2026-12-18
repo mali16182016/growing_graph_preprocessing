@@ -1,0 +1,896 @@
+{
+  "evoxxltraffic": {
+    "caches/pems03/2021/data.npz": {
+      "bytes": 185387818,
+      "sha256": "7da1a086cdc63c071468c463de504e5d13907f1aa47ad95a17e858ee7d0d9368"
+    },
+    "caches/pems03/2022/data.npz": {
+      "bytes": 207816238,
+      "sha256": "aae31cb236a76f8dca6c80477ce2084c19163e4cc427af705a644ef5a7fd86a4"
+    },
+    "caches/pems03/2023/data.npz": {
+      "bytes": 234387446,
+      "sha256": "17834d51b66263afeed6163ddbb82736d788987a0de11bae53293819f0d49f31"
+    },
+    "caches/pems03/2024/data.npz": {
+      "bytes": 256815842,
+      "sha256": "b35dbf16d1eded7b9c39b704c7fb06494168bbb0767d07b0d9c2704115f12d43"
+    },
+    "caches/pems03/2025/data.npz": {
+      "bytes": 265672914,
+      "sha256": "b2f744acdb0f47b9307bcadbc5ce9b7d93d5d7bfbe09ba1c40fb5df5621d2175"
+    },
+    "full_year/catalog.json": {
+      "bytes": 2949455,
+      "sha256": "ee86428342fc02e9666bc1a229f96c7525406dd0c4ea16f6cebc4ea506538d2d"
+    }
+  },
+  "hzmb": {
+    "aligned_absolute_wide_deduplicated.csv": {
+      "bytes": 2210364,
+      "sha256": "4aa1178f1d8098e485a1e38708476dc84cf75e71ec71174d622511d0fcde9616"
+    }
+  },
+  "london_smart_meters": {
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_0.csv": {
+      "bytes": 50755532,
+      "sha256": "4997141df1efb62488305936c3d2aee395c456f475542bfbdcd5a2145479bd61"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_1.csv": {
+      "bytes": 50736845,
+      "sha256": "e2d9a8b89289edc7c6a25290b90635ac744cef347b7e0164f8c4bc2b8c0b55bd"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_10.csv": {
+      "bytes": 50901009,
+      "sha256": "b331bd5d216d02d0a17e2fef63ad7c14a84170dc0cb8be0c661acfcd66b1c844"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_100.csv": {
+      "bytes": 50869633,
+      "sha256": "3b27bcb63aca48dcd97b520930b8c3c7c8d6f5f76bf1da66f7050e350f2f2dd0"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_101.csv": {
+      "bytes": 50866022,
+      "sha256": "301d4070e9409924d4283300a2c16c1dee18e9450e3fcaa437926f486580aead"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_102.csv": {
+      "bytes": 50878056,
+      "sha256": "e266174e084b5719d94689b7ab5d95e07527eb469c7badbf1b2bdda7bd72638d"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_103.csv": {
+      "bytes": 50914005,
+      "sha256": "9c0d1a436e03f04a1b4629c9537916233bc27320a09e2fca0b1db7ebe4f90fa8"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_104.csv": {
+      "bytes": 50856066,
+      "sha256": "75ba54218d0646710e9de8c01fe8d1853aed19713b8f3f1af5fedeb1f70528ed"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_105.csv": {
+      "bytes": 50922092,
+      "sha256": "1587e36dc4cb51eb3614e397fa991d112c21d51a2121b53586b98371b4621c07"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_106.csv": {
+      "bytes": 50882467,
+      "sha256": "3cf71caada3b91373d406bf8c1c3eb770546775e99b9ae9e3fb1d6fddd0ccd94"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_107.csv": {
+      "bytes": 50874549,
+      "sha256": "e12c8e56219a2473dc1cfd173f27f07c1526e1399e33343ceb6bd44f865ad507"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_108.csv": {
+      "bytes": 50919802,
+      "sha256": "fae93d99e4ad41a456f8307f34b14073aa3da9450c5b6d9a6afed35bbb583c41"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_109.csv": {
+      "bytes": 50885735,
+      "sha256": "bc6e42bfa130ac573b6ab663df5d30226f5a4bf172fd18921680eec7527e7fce"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_11.csv": {
+      "bytes": 50900958,
+      "sha256": "cdcac7e23a253aeeec61c45271b2ad15eced5a067a82647aa1cc521f8cd498f2"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_110.csv": {
+      "bytes": 50826297,
+      "sha256": "d613640e01a51a0cc9ace46bb6edbc5fd1fcf4aa0dc771200a4b1a90ef0f312c"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_111.csv": {
+      "bytes": 50826346,
+      "sha256": "da73121775305b1c0d99613160bf5936111837cbf3b99f65879529479489938d"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_112.csv": {
+      "bytes": 50769737,
+      "sha256": "82af5f19713d468775a961b9e01b64fd06d0ef75066fde7d331481444489da01"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_113.csv": {
+      "bytes": 50891402,
+      "sha256": "624a2871c338a9bca41c6311ef2f2ef608ce6a1ddd69327d4a56684ecc5fc458"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_114.csv": {
+      "bytes": 50793521,
+      "sha256": "89acededaa1391471b04c740a227b839d4dc558ca5929b485170b1451aaa1170"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_115.csv": {
+      "bytes": 50897099,
+      "sha256": "d3ffd64cafd8d0c3bad8e92813289ea18361c55a0fa00e3bcd26625dc7a05a72"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_116.csv": {
+      "bytes": 50942763,
+      "sha256": "24d00e7e7f9723e14745fd64842a9d06a11e5ce557656f5ae918a8519b95e704"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_117.csv": {
+      "bytes": 50836989,
+      "sha256": "67215d044173b70be7712bca1de59ef5ab41a738d1d3c3a1fb46a47b6eb6bc7e"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_118.csv": {
+      "bytes": 50904583,
+      "sha256": "f22bb6fe69919e32459ca68da047532139464bba299e21fd32b26b75b042daa5"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_119.csv": {
+      "bytes": 50835329,
+      "sha256": "c387083b881ee450b11adcf6b320f639b08445365aa1004ed24a0b68ea4b9bb1"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_12.csv": {
+      "bytes": 50812014,
+      "sha256": "538d29ee4dc1d6bcb3b68efeee990bf7c2a9bbfdb75bb62757c7d644684175cb"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_120.csv": {
+      "bytes": 50775113,
+      "sha256": "aeab62d4ba15d460064369b39b25dd9f39bffbdc9fe677e21ef33ed3a85203ae"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_121.csv": {
+      "bytes": 50860162,
+      "sha256": "ab48d6d87817248834cdab567ff9467680f5d967dd6ab4eee64f8f2ebbedc22a"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_122.csv": {
+      "bytes": 50895017,
+      "sha256": "c35640eef7fac8241b8a415a72a2d24903841e933d5b24f651d88b85a5f5c43c"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_123.csv": {
+      "bytes": 50900930,
+      "sha256": "9942212b95286ef48d5c1b586ee5a4a85614e8f314502c601ae1b4beb632a84e"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_124.csv": {
+      "bytes": 50907315,
+      "sha256": "5a67f75c5b1191cde7a9c6a1742ebc16711231e0a79398d49165dc982ad590be"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_125.csv": {
+      "bytes": 50836483,
+      "sha256": "7396f2341357244597225d728418e3a774801343ebfb63e2ba9d7c846d1c50ca"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_126.csv": {
+      "bytes": 50897580,
+      "sha256": "9d4b16c5c7599627e1761fd720039b763964093c2927b0fb146748099d9b7c15"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_127.csv": {
+      "bytes": 50801872,
+      "sha256": "bb2ecc5d2b98e715839075cb9110fb765b9364ad4f35c9006718499facdd6e10"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_128.csv": {
+      "bytes": 50934985,
+      "sha256": "66025f7aaa41782879487b5f85007e54ea0a4a9bf0043839b3ea56d56741ba6a"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_129.csv": {
+      "bytes": 50922904,
+      "sha256": "4ff63ab8891e26f6e4b2f00f508f83c6ce7745991f3aac0d03ca5e13261a3281"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_13.csv": {
+      "bytes": 50930108,
+      "sha256": "22afea449d9f670bf368841ca229315642aabec060feff804afa471c5f7401d3"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_130.csv": {
+      "bytes": 50962578,
+      "sha256": "adc0d6f0acc645d1d789504089570ee19bfaa101146e431a29eba9849ef3f220"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_131.csv": {
+      "bytes": 50874068,
+      "sha256": "308887ae868fd9095844c78ffa57b8a79ec320b357ce43f0916733e236d4d3b6"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_132.csv": {
+      "bytes": 50895237,
+      "sha256": "ed2fd198a57bcb00e4d231c0da4c251fb374e5de88928d5e3253aaf0d5cd36a9"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_133.csv": {
+      "bytes": 50888272,
+      "sha256": "97fced5430fa14e0cb8ae05ae155d810c52b3d882dfd666ff6db69d4c49de9bd"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_134.csv": {
+      "bytes": 50875206,
+      "sha256": "bdb85d3ed8dafb94a09d6d2e67bb08d802570d64d9acc505d8016b1bf218ef02"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_135.csv": {
+      "bytes": 50901897,
+      "sha256": "9c18c4f2ceb58a0dcc863f506cae3bf848f382a0e6a6020e6fbc80408a920f63"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_136.csv": {
+      "bytes": 50817644,
+      "sha256": "f9d7a3e3dcdfa603bb64bacb1bbdb2e22939e5d34c5fb7523ddc128b76ba79b8"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_137.csv": {
+      "bytes": 50884241,
+      "sha256": "78c5b1d59a473bcadad736805ca9c88c553dbbfddef9ce9a26365207ef40d4ec"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_138.csv": {
+      "bytes": 50881173,
+      "sha256": "03349532de7ac6f0d2a7857f056db2641e35fe7cdcc368433719b3d0aba19312"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_139.csv": {
+      "bytes": 50816606,
+      "sha256": "3a8d67d89cd37f9a07ee407d8cafa9b2fc11016ff5c2bd9c7a083821172faa7a"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_14.csv": {
+      "bytes": 50884549,
+      "sha256": "b2b2f8762a069bee825f14b56593ad6989e2c2f38dab406addaed907e73bb31b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_140.csv": {
+      "bytes": 50888697,
+      "sha256": "73af593201cce829295fdbbfec998a46dc9c86c05de15b9b0c94eed7859c6959"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_141.csv": {
+      "bytes": 50863171,
+      "sha256": "595957f9bc70e4640c1d0b7568982af059c9d1332641a8433f9f79ecb78bb77a"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_142.csv": {
+      "bytes": 50893160,
+      "sha256": "85fbc2cc2ba7d8b2b888c3042df4d4718aa263814707f81841bb2a98f7b490cd"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_143.csv": {
+      "bytes": 50869381,
+      "sha256": "6e45bafb58a8b439f4a42041573a13bc35a0461f7d7201c3ceb5214a2e301af1"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_144.csv": {
+      "bytes": 50897911,
+      "sha256": "d0ebb59dd1c84f2913badf437e5a6963892004c330f1395084c3f1f3a7882f85"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_145.csv": {
+      "bytes": 50851765,
+      "sha256": "e65c7c4abf339446d98cdb3e76e62d3861f51e27a1c978970f5cc6325cd0bdfe"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_146.csv": {
+      "bytes": 50724016,
+      "sha256": "b36ef685a486eb246e539fce1f77d468d851194c2dcd803c6fc6e6873f024b73"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_147.csv": {
+      "bytes": 50887350,
+      "sha256": "14e45cac6cf607478e60bc6695e3463de28f7550ee3275dd320681d2a6bb3de0"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_148.csv": {
+      "bytes": 50841200,
+      "sha256": "1622f0246d9793362a1898e3f0336473f9996a55e33380a8e422d3f61418c686"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_149.csv": {
+      "bytes": 50806477,
+      "sha256": "00c0ec3f369f34d69841a7a774264cc7eefea2a5386201a814fa436fc2cd0c05"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_15.csv": {
+      "bytes": 50893164,
+      "sha256": "ced0ff5d484a91753f344de13c42d91913aad22f8d2e42a543912a2c2e56d33f"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_150.csv": {
+      "bytes": 50894128,
+      "sha256": "74fe2907c34769c49d831e3ce320c39185886295e2861b244d041ecd9b13028e"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_151.csv": {
+      "bytes": 50863015,
+      "sha256": "5b7772b4166bd383fd42adead01dbf8693bbb9041256795a12356c1bdf8969d8"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_152.csv": {
+      "bytes": 50868496,
+      "sha256": "f4f5684c7922bf170c77dd784afa81bc4be62edc9e0362f21e1df781af836a0f"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_153.csv": {
+      "bytes": 50771311,
+      "sha256": "f9b6cfa126a8ed7c739226f96072a72f3e0436094af4494fc1fb10ffeea17a29"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_154.csv": {
+      "bytes": 50907971,
+      "sha256": "2fcc1c039de9c87005b2f4b438e0a419881b88165c72169cc7def123a58c9a80"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_155.csv": {
+      "bytes": 50898078,
+      "sha256": "09eca9df114de21020c0a72825de446fcecc5ecaad740f58d40c54a4f8e8a003"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_156.csv": {
+      "bytes": 50909920,
+      "sha256": "24090b16639939040728a12a01edea8a4b0f5e15bf04f4edb6c3be4632a9f86b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_157.csv": {
+      "bytes": 50900515,
+      "sha256": "02285ba9496e57f80d7e778e217ab9cbe9bb743b54006f7e11a3084d106926e6"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_158.csv": {
+      "bytes": 50883555,
+      "sha256": "919179475de04044b9393f67f3e3223db084ca56c2db5c5f96e83085c00a0afb"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_159.csv": {
+      "bytes": 50902055,
+      "sha256": "574545ca7b80826e1374f9f36adef30d45a051cd32df40713359ec14da9e634b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_16.csv": {
+      "bytes": 50925106,
+      "sha256": "2684e9d77efdf0a86be50cc94a4afffb7fb1f668e9ff031356cbfa0b37a2a4b9"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_160.csv": {
+      "bytes": 50917490,
+      "sha256": "68e050de7bb5527b2fdea09603c00c5f3b15a8f3c1795a07959df8dd7b24d7ea"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_161.csv": {
+      "bytes": 50912484,
+      "sha256": "4c10d063c09aa5ef63f378c9cc573f57c976053853213942f5cb671e652a5459"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_162.csv": {
+      "bytes": 50823294,
+      "sha256": "b4a159b28638e85caf09c7f46ccdc27dafa526402b9d7e188224db2edd040486"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_163.csv": {
+      "bytes": 50897957,
+      "sha256": "3385a1ab0a9498368aae83a21686768809622e2f1815cf3503f4d259a494a5d1"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_164.csv": {
+      "bytes": 50798090,
+      "sha256": "1a14d43bc453465b957774b3b6956572312586968fb59bfd4562d7e2587f992e"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_165.csv": {
+      "bytes": 50903117,
+      "sha256": "7f923ebf4a40fe3e5cf5c989f75b0ad8f09df320b995c6b4b9851d6b44752837"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_166.csv": {
+      "bytes": 50910939,
+      "sha256": "9878912ca395a020b4f85720b4792d295ae04215d2f813b276fa14cdce60a4bf"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_167.csv": {
+      "bytes": 47441437,
+      "sha256": "6b4b951f1ab95a9846b37d462eadc619c9fbf479bf350c8941adf8694e34ee51"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_17.csv": {
+      "bytes": 50817969,
+      "sha256": "a807c6c3b35490b53caa851f51ea85db7963c1dd90879104caf2dc935961d364"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_18.csv": {
+      "bytes": 50871026,
+      "sha256": "8e79b2a10e9d24b95c5168112ed7b2549dc8a6588045db842e405f83ec421e78"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_19.csv": {
+      "bytes": 50867119,
+      "sha256": "ee00ab1913579dc371a06a4c24bf6ccd15d209eb545cced1d261dabc3095748f"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_2.csv": {
+      "bytes": 50880880,
+      "sha256": "07516831f44ff2cc0a1647d3e9cfcbac92415890d3666cdc0d658bcef73a14b9"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_20.csv": {
+      "bytes": 50888818,
+      "sha256": "50d7c654b32f197c6b4a745e4b69f47dadf355e521ada67f3730458b0d4cf1c8"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_21.csv": {
+      "bytes": 50867991,
+      "sha256": "e4a9b6b51c70dca5574b52ed7dd984f92503e09073e9630e33fddf343ea47fe2"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_22.csv": {
+      "bytes": 50842196,
+      "sha256": "32e92ff71011b68427d4fcf440a5db3f1f701bf00ee72871cb88bcaa4250d84a"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_23.csv": {
+      "bytes": 50902847,
+      "sha256": "fc791b23b0b8d9ef2cca0d584e3f2bdfeb11db1645f6dfece9b954972641102a"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_24.csv": {
+      "bytes": 50867811,
+      "sha256": "fcf0c24fc37d96c25486da78ddadc54de168d69e6a3b80782d82782bb04b89d7"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_25.csv": {
+      "bytes": 50896495,
+      "sha256": "0e53bf79eae8432b0700f641565c85bd8c947e9430f20e07d59b1b60de48bd2c"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_26.csv": {
+      "bytes": 50896352,
+      "sha256": "b8e6e12fc6be9f6b4d1a3a29d7fff1bc591a3fffed6e08a49e1bd65dad5d46b3"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_27.csv": {
+      "bytes": 50861182,
+      "sha256": "525a33129b0c04242a31c24e84935d3a2a235675abc80598a7734aa4fc25708d"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_28.csv": {
+      "bytes": 50856855,
+      "sha256": "389615adf4dd1463674484f973b4dcc8b17c80abfcae9cec332592cc424d4ae4"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_29.csv": {
+      "bytes": 50836540,
+      "sha256": "833379b4a731636e746498f3333638eb776c60959518f10fff1bea2fb9a48df5"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_3.csv": {
+      "bytes": 50920497,
+      "sha256": "75c7d9c67a93f1e3b462e7300de22e83631fde009e170db9025923ba72cfd581"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_30.csv": {
+      "bytes": 50876324,
+      "sha256": "10555358ed52d52017b4a877ecff80c2efc64f5c127ad65366744dc62b42e909"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_31.csv": {
+      "bytes": 50920568,
+      "sha256": "95638c553539659637e2d45c23830cfe1c0dfca495a268075723abbeeb256d14"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_32.csv": {
+      "bytes": 50898824,
+      "sha256": "a7cde8a2cb7df5bf1b16471184a11ae14253e2d182fe0949473ae102ca5539a4"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_33.csv": {
+      "bytes": 50859002,
+      "sha256": "578c5ac0eaf167c556cf4045f03112475324af4f74751d3deb9d9a7e79c66b26"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_34.csv": {
+      "bytes": 50634562,
+      "sha256": "794e182bfd80bd8766c286ae2291cc44586a7681e69e145edd9630065820c27d"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_35.csv": {
+      "bytes": 50815761,
+      "sha256": "d83100722fdc788393056315e3cabde12d86d664a47f41ff876f4c7d9aa01c56"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_36.csv": {
+      "bytes": 50895764,
+      "sha256": "c7df9a43aab1d4b8f2bab90cd5ca25908a1970b46ca553a26d0f358050dcdf1c"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_37.csv": {
+      "bytes": 50838942,
+      "sha256": "0ff2ed389a9002455dde46249ffb820d3d0438840af4029682e44cb93ea0a6d5"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_38.csv": {
+      "bytes": 50894361,
+      "sha256": "e9839ddf5f06a33fbc8817a1a6bcb92cc725e2868b64a65dabc9882c1f9af0e7"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_39.csv": {
+      "bytes": 50884989,
+      "sha256": "ad0b75a8829ac79b8ba451ee1304897510ca2b6db44af5d72f59d8a36b5165fb"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_4.csv": {
+      "bytes": 50849847,
+      "sha256": "bae7435ff10f52336341328569af56f963f7625bb9340eb867397249647d9d81"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_40.csv": {
+      "bytes": 50914194,
+      "sha256": "21e58ee9d8e61cec60f6e9f5b573054b0b011621431bfb21d36fdaf2a7d7970d"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_41.csv": {
+      "bytes": 50866256,
+      "sha256": "191a1d69d06a63a92a088be7b4654a3be237fd988df51df2408a5594c4e66737"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_42.csv": {
+      "bytes": 50875375,
+      "sha256": "1262d296315e5635d576c0e26e86920eed6f8d2c622edde99f848a737eb1efc4"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_43.csv": {
+      "bytes": 50915734,
+      "sha256": "117b48e7919c63d13a9d97b04c4e171c45c17a2f1f67b9fd66d90942cdca87ce"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_44.csv": {
+      "bytes": 50953897,
+      "sha256": "4a8859c7cde91329100c42d90f515975ef863a7b46e6e3f7fb9ae2b816977927"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_45.csv": {
+      "bytes": 50891197,
+      "sha256": "1ba37fae00c27da30ba63a03a2a758dadc8766103088767365726aecc8f2708b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_46.csv": {
+      "bytes": 50893114,
+      "sha256": "fa5d4cb7cf840982468ba2163ecd57790bac2f38e1faf6e3aa86aeb36831a946"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_47.csv": {
+      "bytes": 50883810,
+      "sha256": "5a2699fdef3d23d1441187c77f36448eab81ac4ecd3d96a685be3ea5db9bd4ea"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_48.csv": {
+      "bytes": 50894252,
+      "sha256": "4e634c45138ab854b63a53033c35700ebbbce202dd0fd6a4f0787873d905b0ac"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_49.csv": {
+      "bytes": 50908694,
+      "sha256": "5eacf424774e1cae170dab86f3e7f2c57c206c648b86ad3e100118f07cd79741"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_5.csv": {
+      "bytes": 50736760,
+      "sha256": "7a93bc68d9a454533bc290c41bf73e70451543d12cc52decf944c5c8c7ac233d"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_50.csv": {
+      "bytes": 50921801,
+      "sha256": "1a05084a5d2c1377c4a5a62eca8c743bff7b5af06d35b3a2265817dd9e50bc4d"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_51.csv": {
+      "bytes": 50825852,
+      "sha256": "d9497e86e1840608335fb3e68536e0dae7133fd731122653955958b1b3744916"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_52.csv": {
+      "bytes": 50798473,
+      "sha256": "d228692cae6bbfb492c8b403e4fa4137784d06f26d4e9b2458ba2c6fef6e7d64"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_53.csv": {
+      "bytes": 50807801,
+      "sha256": "078a1b50147b2aa9ddd3dd881d4137d05854ae4b98345d0f9f337a3e2b8bfe14"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_54.csv": {
+      "bytes": 50902631,
+      "sha256": "c29144c579387ff04c53ea7f58c28b04119ea49894d381d53640609bb984517a"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_55.csv": {
+      "bytes": 50867009,
+      "sha256": "d08846a960965a6373ce3f3ce9086e45df4ceda5521ce25c0a7b6426978e2cbd"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_56.csv": {
+      "bytes": 50854853,
+      "sha256": "1171f5fc18c194f436f57c02b36049303bbca1e8a558037cec37388d5942a3a8"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_57.csv": {
+      "bytes": 50866045,
+      "sha256": "1fdc66fa1966255904e6601ca66a96d4114c29aee8edd4df8d63ceed90ebadc5"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_58.csv": {
+      "bytes": 50900600,
+      "sha256": "f3e0a5768ff18ae9c72dcdadf3101b8adb2e5cb2a0b65b10a5839ba3116877a4"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_59.csv": {
+      "bytes": 50824997,
+      "sha256": "3138f639822e9a789a28be3b40d9c44494afa4a3c16f0dc40d51939d5d1bdd8c"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_6.csv": {
+      "bytes": 50905358,
+      "sha256": "88f1fd5489a4727418c889c7d33bb2f6c6f28548a5ab8d91377f869bc8174c32"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_60.csv": {
+      "bytes": 50893848,
+      "sha256": "f30ef6dea76ff0df1f13665747647eb2321616458e288e80c7a56213a99cb494"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_61.csv": {
+      "bytes": 50856595,
+      "sha256": "e2080971712ce5f09015d48f826b6631926cdf0d54769557bfdb73cae93dd14b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_62.csv": {
+      "bytes": 50891548,
+      "sha256": "72b1c2bcc5fffec889c5e748b37050ce43d1d036abd8db705ca8c3f12e4daa5b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_63.csv": {
+      "bytes": 50811924,
+      "sha256": "05d007a50d094f5da4bc21085cb9392470c0503f689ecfd37be8d9b875f40897"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_64.csv": {
+      "bytes": 50740790,
+      "sha256": "eefcc8df05800fa0372f9fb1f8760a7fadb96592fe1f92e50cb5ed9b6014d247"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_65.csv": {
+      "bytes": 50894800,
+      "sha256": "10d92b4ef83bcc2727ffecb72ffba87cc3fcfbdc348a854cb708b2e41ce8f072"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_66.csv": {
+      "bytes": 50885963,
+      "sha256": "7d7ae6312d99fea23a8336dcbf79d25b557594490b842ae313276c9f12e835f6"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_67.csv": {
+      "bytes": 50862466,
+      "sha256": "a03b9e4a297678028fc8ca909f9c39ff0f7be80cd1736b4bf53b78ea70baab61"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_68.csv": {
+      "bytes": 50861885,
+      "sha256": "bc43837234838eea84b78984dca0e3bd4e35fdd63298be027644d71557b93921"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_69.csv": {
+      "bytes": 50890228,
+      "sha256": "dd084d9efe769bea4f9e86c5dfcd2b9540fd02cecf862c6be4a1e082111c5d35"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_7.csv": {
+      "bytes": 50873085,
+      "sha256": "0462cc80c7e2f52c4922ab157a9ae7d1274dab23a7ca001cd1e1118e5e6c36a4"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_70.csv": {
+      "bytes": 50733216,
+      "sha256": "700dcec7790b260d1dec20860b2fdda73068e933bbd5daeba5b60f06b5b81318"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_71.csv": {
+      "bytes": 50848207,
+      "sha256": "0536576273ff6c0eebe6d205bdf7d1becd549752b041ca640ba8b5be3b934ebd"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_72.csv": {
+      "bytes": 50897513,
+      "sha256": "5c0f1be59afa9e57d2f23862d961bf5ca49674bda7efd17e1f3736b77495a959"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_73.csv": {
+      "bytes": 50866221,
+      "sha256": "cd83bf7b0c52aab03624048d2bada9507ff1111fb5e5b224a8fa4d3f0dff3475"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_74.csv": {
+      "bytes": 50841974,
+      "sha256": "68fbd04f80e3ecef4a18dccbb40b0ba14367315b461f3aa9192a5e6028bb6331"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_75.csv": {
+      "bytes": 50889822,
+      "sha256": "b9518c7ebffef3cca5d93a5e6261178d2aee2d087579f2edcfd3cbb8e4b3cc61"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_76.csv": {
+      "bytes": 50890387,
+      "sha256": "f34a425c830406ee07bfa3913bb2898f2178106234c98fba5d8f8342819373c6"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_77.csv": {
+      "bytes": 50888362,
+      "sha256": "02096112cb8baf37f9272f45c0860f8d5a03b1d870811c79f215e4be2a001897"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_78.csv": {
+      "bytes": 50901844,
+      "sha256": "11db1f0eee9a0eda2cbc8b723eb52dce0213d3cdbdc5a96f828c6c51ddc99a40"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_79.csv": {
+      "bytes": 50901887,
+      "sha256": "f828ad4e03687a3c94d60b2fcca611ad722bff04e561a923a244101af8863e42"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_8.csv": {
+      "bytes": 50856226,
+      "sha256": "da7551ac8a2daae9e1601e93ebffad7b424812c28d081f2e0baf5692d093e85b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_80.csv": {
+      "bytes": 50858603,
+      "sha256": "0fcdfe70a778ab63d433b124c99de6f4874e490b2badcef0c5ab456015ef7a79"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_81.csv": {
+      "bytes": 50913682,
+      "sha256": "78bb72e3e70a6aa15fd755b6d05e8283da80f4b3ee543d025b3749221e1f4fe3"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_82.csv": {
+      "bytes": 50910400,
+      "sha256": "a73809b69b8f5f54627569d86f829a218a1b54102430a9c63be894e981246cdd"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_83.csv": {
+      "bytes": 50889132,
+      "sha256": "5f548a91fd3dd379a11674c26813f0d42bae53a5179a93ab26d4aa4ce3fe6a9c"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_84.csv": {
+      "bytes": 50860776,
+      "sha256": "14730e141e810a7da0e31dbd07391ef9503f5d5533d49d5262b0599cf9947576"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_85.csv": {
+      "bytes": 50917212,
+      "sha256": "940696fa3e9c646442f47581ddb7e9f73d7bc5706588fcfe6601e9eadb36a244"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_86.csv": {
+      "bytes": 50807075,
+      "sha256": "b3b0ebd933a02becbe6bdcfb85bf348cd7076849bd1e0f68b288d3a783cb5241"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_87.csv": {
+      "bytes": 50895508,
+      "sha256": "152b107b3904bcc849ad99b19cdf6122e29969059575fabba297458b3b4b4b2b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_88.csv": {
+      "bytes": 50931020,
+      "sha256": "6f3c1c35a5b15e51e2fc077670f80d3a6a348c85a149e221f11ec30946a1a87e"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_89.csv": {
+      "bytes": 50874421,
+      "sha256": "0b74f566b75fa126e3547f24d6f87bd2c23fc252fd9f93fecfcaf9a38772934e"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_9.csv": {
+      "bytes": 50860642,
+      "sha256": "33668e96bd1af5b37a09e8fb6e54beebe7f6bb537d2c73d730d11b40a90af5b9"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_90.csv": {
+      "bytes": 50914846,
+      "sha256": "5ef28bbd84399470c897159f785e64ce0ec49af08ce0d751525bd735d2a3e673"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_91.csv": {
+      "bytes": 50899311,
+      "sha256": "8540d724f5ab5f21a13456119639475d3d7a7f8a1e7f6a2a274b38707989ef67"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_92.csv": {
+      "bytes": 50891493,
+      "sha256": "9dd21aeef7aa9bd8688c0c182f7221e6741e0c91a6561c40741afba3a949735b"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_93.csv": {
+      "bytes": 50924525,
+      "sha256": "89f984509bbbd79e76ceb338afddc0b6c81b02fa759402626f48a0f8b5d86192"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_94.csv": {
+      "bytes": 50761193,
+      "sha256": "41cb2997af09dbe265d6acb2391e43b597546524f81217640ac443ebb170d921"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_95.csv": {
+      "bytes": 50871293,
+      "sha256": "f7fc2708ba950515e576a81e701582d6b495f9690ef49a7f5b9998608d3db25c"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_96.csv": {
+      "bytes": 50901416,
+      "sha256": "d5be14c0c3d9233601a9f225ef22110860eb42727619cc0521c855f72b041eed"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_97.csv": {
+      "bytes": 50913466,
+      "sha256": "c82d0ae19935db798f04828ee0070d3969eb218291f51da0f3c4068b514dc6c1"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_98.csv": {
+      "bytes": 50913652,
+      "sha256": "ae8e73c65dfeac70fb77e2bfcbf252f0d9d07229e9b21db0092192c0b08cf074"
+    },
+    "raw/partitioned_csv/Small LCL Data/LCL-June2015v2_99.csv": {
+      "bytes": 50897698,
+      "sha256": "d2cf082376150d8942989c5babf935882b25be0b5ec28179afe6f32c94f8b302"
+    }
+  },
+  "uci_electricity": {
+    "raw/extracted/LD2011_2014.txt": {
+      "bytes": 710998915,
+      "sha256": "d51565f2cb5a6b768d06ba1bbd3c084c6e2f3aab07f00c6f2dcb80e90175124b"
+    }
+  },
+  "usgs_nhdplus": {
+    "allegheny_0501/station_metadata/allegheny_0501_daily_discharge_series_inventory.csv": {
+      "bytes": 21752,
+      "sha256": "63bd1d766a0df7f425314dd1a3a9e856532697592d9f2f7855e600e6a7a62158"
+    },
+    "allegheny_0501/streamflow/main/allegheny_0501_daily_discharge_1990_2025_batch_01.rdb": {
+      "bytes": 5940644,
+      "sha256": "cfc755d6e3fcbc92d2318e9ce4683fc001a8501ae18a38cc61310f6428f4ac23"
+    },
+    "allegheny_0501/streamflow/main/allegheny_0501_daily_discharge_1990_2025_batch_02.rdb": {
+      "bytes": 7110658,
+      "sha256": "87a559e816b44e4a53a27a280cf728bd22d242bda25418a9d069785f3912b9bf"
+    },
+    "allegheny_0501/streamflow/main/allegheny_0501_daily_discharge_1990_2025_batch_03.rdb": {
+      "bytes": 5464393,
+      "sha256": "34ad6760e81f1b7e57ea033d395d0787ed841e73d91c15354e1e2575231b8062"
+    },
+    "allegheny_0501/streamflow/retired/allegheny_0501_retired_pre1990_daily_discharge_batch_01.rdb": {
+      "bytes": 3714933,
+      "sha256": "3116f52a55bf25aca553a3adb62802610d59985d38c4d786ecb2992cc1c5ee04"
+    },
+    "allegheny_0501/streamflow/retired/allegheny_0501_retired_pre1990_daily_discharge_batch_02.rdb": {
+      "bytes": 3332400,
+      "sha256": "60daaad72a31f533fbd569ee72e31391c3989cc696092abb7aa4661aaf4c44d1"
+    },
+    "upper_ohio_0503/station_metadata/upper_ohio_0503_daily_discharge_series_inventory.csv": {
+      "bytes": 29039,
+      "sha256": "0f7d6122e76fc05583c57e487b10d4a0f1baa251d6e40b643adce29d04bb9301"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2008-01-01_973a3be9d04a.csv": {
+      "bytes": 4247043,
+      "sha256": "5bcbff009df41c7484712cc3f212a0f34d9df41625e97d7a3710f37fa3a7b76a"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_3631ffa2ccd9.csv": {
+      "bytes": 4549238,
+      "sha256": "9b1b5f4be81a8e01d06a4c5c9fefda119966f28b1c348c77f1700d1b978ce57b"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_36344adc85cd.csv": {
+      "bytes": 3625262,
+      "sha256": "6192fe85f2854fe1f4122ad5a4803f1d389574a82af6521c61dbd6bd63905474"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_51fab6d7743a.csv": {
+      "bytes": 1828197,
+      "sha256": "e5c7d4948fd4f64d93cc5f1abd785fc552d72d81321ef8a7c73c971b5d2bb5c5"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_5e9df26a1c7c.csv": {
+      "bytes": 3354118,
+      "sha256": "6ed7a29622b947e1cd6a13d5f041a46223caec669eb4fda53d4e0e097dfafdcf"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_61bd907259b3.csv": {
+      "bytes": 4173487,
+      "sha256": "7bfe244580fbd68ae8e809feb62848a0ec4f95bf03cfddfce63d61aad17292ec"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_6dcd87b1d289.csv": {
+      "bytes": 4212658,
+      "sha256": "83de97937093e054fff43e177614a5fcf779a56ab4c749c42ccbeafb3d5a14f1"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_759ebf76f8c8.csv": {
+      "bytes": 4431248,
+      "sha256": "26ec9c6d2a97a131d8ad492f99baa28c0d8e5c6540b5536b775b78f106ad98bf"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_75f6ece3ef98.csv": {
+      "bytes": 3886,
+      "sha256": "e9d807225c4804f46c6fc1f059dcad2af9d1286a92b78458d4ece5cd25e39373"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_838287f8c23e.csv": {
+      "bytes": 3816412,
+      "sha256": "9b7d3181079fc06117f31930d7605b35d6bf63380c8fc28663a572ac7a565bb3"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_8bd17fa651f4.csv": {
+      "bytes": 3107641,
+      "sha256": "7cefa591713b55b0176c12ab8bb1d3024894ab1ac31e69efa71296dbc46b3c9f"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_8f9c5a2f76b6.csv": {
+      "bytes": 4737653,
+      "sha256": "529ab37e610e1d5689fbca2addd60e24f2cc30148afe2aa9acbd0a8c379e4401"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_9fbd5e4f26d8.csv": {
+      "bytes": 7239538,
+      "sha256": "31de6e8079c0c7ed3303d7861a8f5c0a8746cfe9a043806ec0a078cb81f957c6"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_9ff7bd3993c5.csv": {
+      "bytes": 5607136,
+      "sha256": "eacc6c957cab469a28c7d0304ca245b8301280e8b03fabd3f81575bbc92ac5d7"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_a77447e335ed.csv": {
+      "bytes": 3717931,
+      "sha256": "6fc9efcba47625628dcb81e6989885baaf62ae8f4150daa37041effd86773c83"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_b20a15fe14a0.csv": {
+      "bytes": 2470114,
+      "sha256": "0dc60c88be9e91418a3174cbee7b90fde1079a29d3d8aeb7336c117ef0a3ba0f"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_b43809e641ea.csv": {
+      "bytes": 3501304,
+      "sha256": "a056b7f6e22a5c0af8935ffa3d2eaec910d12d7af0a304f99ac8b8ce88638a7d"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_c885ce29c982.csv": {
+      "bytes": 5491052,
+      "sha256": "ad43b90bc6b65c6d5e2bf946f4508a7273f3478924b407d62dd7e11214c72a2c"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_ca9914e236bf.csv": {
+      "bytes": 3638405,
+      "sha256": "821617a571c5d7a1ea844ccc43a70c7a50e7910304d873a2d83873539f5221b6"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_d307fce04c04.csv": {
+      "bytes": 1331286,
+      "sha256": "fe71ddf100784defeca8f49b7545d4dcf31b8f89c8a808d1130c460c1aa0023d"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_f893079ce7fa.csv": {
+      "bytes": 2556229,
+      "sha256": "a9b8aed94ffb2a8ef097909dfecad7334705cb9484b7a03892ec53fbdc6807ae"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_1990-01-01_2025-12-31_fc7727875706.csv": {
+      "bytes": 2666510,
+      "sha256": "c6a029eebc9026eef2db682b786ce03f11e8ad2f77386105e07317f22de02c30"
+    },
+    "upper_ohio_0503/streamflow/main/upper_ohio_0503_main_2008-01-02_2025-12-31_973a3be9d04a.csv": {
+      "bytes": 4291171,
+      "sha256": "299b0825df6c055e2e97b973e7ae5720d5811485ce45ca2ac0b630aa53818b95"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_037f3a2de152.csv": {
+      "bytes": 2919987,
+      "sha256": "0d5d4f75aafd9bd0e035ddf4cccc0632c0085759fe9997534d88d706d5a27048"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_132b74638a91.csv": {
+      "bytes": 6589166,
+      "sha256": "974a0ccd1910e8fbb2c9f0e7147b27073e2601898f31a19c00264c37445c187f"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_18e9e9a6c15c.csv": {
+      "bytes": 4479079,
+      "sha256": "f8497142601bcdd968be532a74c252806d3e2e2ad7c90ef89d35ce5bb14814e2"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_2aef63d416c8.csv": {
+      "bytes": 5910673,
+      "sha256": "dcae9802f2dc5560228c9cd2327c6fb8c4667be1c7c20e5f6c258736b1ce74da"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_51de1eb2abba.csv": {
+      "bytes": 2772067,
+      "sha256": "fa5a1b0ab80af2200ec21b8d403ff07d5ef002235861cdfa99d692ec09bd3555"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_57c1a1c67268.csv": {
+      "bytes": 1452631,
+      "sha256": "fc9b0cf3b54daf92a797d1c794c36c9ef42e4b0776025cbd578f783e75b391bc"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_5b3fbd02454f.csv": {
+      "bytes": 2391817,
+      "sha256": "35ec64aef1b72873a7820494d08a6914baa53bc3ba71f90a6cdcb88b1cb25458"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_7756e2c96607.csv": {
+      "bytes": 386215,
+      "sha256": "25fbbed8e5ce8a8278944382606b1369b37012084feb0203d72da18b9b6ec658"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_8ccd7c78f4e3.csv": {
+      "bytes": 5637044,
+      "sha256": "a647bedbc665a3e64b983f957bb74a08ecb85a642e85046ec20a932e83576ece"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_8ded639cfa53.csv": {
+      "bytes": 2886337,
+      "sha256": "bd522aa3a916e52e0c72b381600d104646e588165b9b4ddf9ebbdcda1391eb2d"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_9e3265bdbcb4.csv": {
+      "bytes": 5696747,
+      "sha256": "209cf5e42aeebafd5e34d97d7a2d91d984c3d1e25bfe85794853ffaf5507b192"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_9ec11cb78bba.csv": {
+      "bytes": 2203606,
+      "sha256": "f1e5674a10ad766da2f5538e7a3f29697a0fa42e8ed9bee9862971b324094482"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_b23b9b707ffb.csv": {
+      "bytes": 5596370,
+      "sha256": "0803a6f1cec9c740eef570d82e1f248bba28faa85ddf6f4cd7bced04fcfe899b"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_d424b030b5a6.csv": {
+      "bytes": 1566301,
+      "sha256": "2cae8463dec91e5fb751f544f27847a785c758be5cec6ae8d0d9a938927dd852"
+    },
+    "upper_ohio_0503/streamflow/retired/upper_ohio_0503_retired_1900-01-01_1989-12-31_f71a7ecef165.csv": {
+      "bytes": 2134939,
+      "sha256": "6a2e28d5d16a319f169424a1fd7f4611ffae7403afa8f7929f5f7d860ee3bf02"
+    }
+  }
+}

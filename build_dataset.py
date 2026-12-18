@@ -4,11 +4,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from preprocessing.export import write
+from preprocessing.inputs import check_inputs
 from preprocessing.pipeline import ROOT, READERS, build
 from preprocessing.validation import contract, verify
 
 
-def run(source, output, names, verify_only=False):
+def run(source, output, names, verify_only=False, *, strict=False):
     source, output = source.resolve(), output.resolve()
     protected = (source, (ROOT.parent / "datasets").resolve())
     if any(output.is_relative_to(p) or p.is_relative_to(output) for p in protected):
@@ -18,8 +19,7 @@ def run(source, output, names, verify_only=False):
         return
     if output.exists():
         raise FileExistsError(f"Use --verify-only or choose a fresh --output: {output}")
-    if not all((source / n).is_dir() for n in names):
-        raise FileNotFoundError(f"Missing raw dataset under {source}")
+    check_inputs(source, names, strict)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent, prefix=".building-") as tmp:
         stage = Path(tmp) / "snapshot"
@@ -34,10 +34,21 @@ def main():
     parser.add_argument("--dataset", choices=["all", *READERS], default="all")
     parser.add_argument("--source", type=Path, default=ROOT.parent / "datasets")
     parser.add_argument("--output", type=Path, default=ROOT / "processed")
-    parser.add_argument("--verify-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-only", action="store_true", help="Verify published files only")
+    mode.add_argument("--check-inputs", action="store_true", help="Check raw inputs without building")
+    parser.add_argument("--strict", action="store_true", help="Also hash raw inputs before building or checking")
     args = parser.parse_args()
     names = list(READERS) if args.dataset == "all" else [args.dataset]
-    run(args.source, args.output, names, args.verify_only)
+    if args.strict and args.verify_only:
+        parser.error("--strict applies to raw inputs only")
+    try:
+        if args.check_inputs:
+            check_inputs(args.source.resolve(), names, args.strict)
+        else:
+            run(args.source, args.output, names, args.verify_only, strict=args.strict)
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f"{exc}\n")
 
 
 if __name__ == "__main__":
